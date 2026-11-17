@@ -2862,7 +2862,21 @@
       "added_at": "2026-11-13T01:36:56.525Z",
       "status": "pending",
       "used_in": []
+    },
+    {
+      "id": "actuarial-dc1a5f86cb1e",
+      "interest": "actuarial",
+      "feed": "https://invisiblebalancesheet.substack.com/feed",
+      "kind": "article",
+      "title": "Everyone Has a Business Continuity Plan. It’s on SharePoint.",
+      "url": "https://invisiblebalancesheet.substack.com/p/everyone-has-a-business-continuity",
+      "excerpt": "Friday the 13th lived up to its reputation last week, with much of Australia discovering just how dependent we have become on Microsoft. Outlook stopped working for many users, Teams was disrupted, and access to other Microsoft services was affected. I imagine a few business continuity managers had a particularly frustrating morning trying to access their carefully documented plans, which were probably sitting somewhere on SharePoint. It reminded me of the CrowdStrike outage in July 2024, when a faulty software update brought down millions of computers around the world. Airports, banks, supermarkets and hospitals were affected. Microsoft estimated that fewer than 1% of Windows devices were impacted, which was apparently enough to cause chaos across much of the global economy. I couldn’t help thinking about the days of Windows 95. Back then, every organisation seemed to have its own servers, software installations and IT problems. The computers were slower, the software crashed regularly, and the IT department spent much of its time telling people to turn things off and on again. I guess they still do that. But at least when your computer stopped working, you generally weren’t taking half the Australian economy down with you. Over the past thirty years, we’ve centralised much of that infrastructure. Cloud computing, automatic updates, shared platforms and integrated authentication have delivered enormous efficiencies. Businesses no longer need to maintain everything themselves, and we benefit from technology capabilities that would have been unimaginable in the 1990s. The trouble is that we’ve traded thousands of relatively independent points of failure for a much smaller number of shared ones. We may have made individual organisations more reliable while making the system as a whole more fragile. Moving to the cloud is only part of the story. We’ve also become increasingly comfortable buying almost everything from the same technology provider. Microsoft has made this remarkably easy. Outlook, Teams, SharePoint, OneDrive and authentication all work together, and increasingly AI tools are being added to the same ecosystem. There are obvious advantages to having ev",
+      "enriched_at": "2026-11-17T00:13:31.315Z",
+      "published_at": "Mon, 16 Nov 2026 05:02:36 GMT",
+      "added_at": "2026-11-17T00:13:31.315Z",
+      "status": "pending",
+      "used_in": []
     }
   ],
-  "updatedAt": "2026-11-13T01:36:57.371Z"
+  "updatedAt": "2026-11-17T00:13:32.564Z"
 }
