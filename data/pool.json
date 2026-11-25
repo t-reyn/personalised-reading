@@ -2876,7 +2876,21 @@
       "added_at": "2026-11-17T00:13:31.315Z",
       "status": "pending",
       "used_in": []
+    },
+    {
+      "id": "actuarial-8257d43b7573",
+      "interest": "actuarial",
+      "feed": "https://invisiblebalancesheet.substack.com/feed",
+      "kind": "article",
+      "title": "Can AI Save Insurers From Themselves?",
+      "url": "https://invisiblebalancesheet.substack.com/p/can-ai-save-insurers-from-themselves",
+      "excerpt": "A few weeks ago, I took a phone call from an AI bot trying to sell me health insurance. I expected the usual script, with a few qualifying questions followed by a sales pitch. Instead, I found myself having a surprisingly natural conversation. It understood what I was saying, answered my questions and adjusted its approach when I raised objections. At one point, it even flirted with me. Who could blame it? What stayed with me was how well it could sell. We’ve had chatbots answering questions for years. This one built rapport, worked out what mattered to me and used that to steer the conversation towards a purchase. For years, insurers have invested in technology to make existing processes faster and more convenient. But AI offers something potentially more interesting: the opportunity to rethink how insurance businesses operate in the first place. The Customer Has Already Moved On While insurers are still working through how to bring AI into their businesses, customers have started using it themselves. In November 2025, the Geneva Association published research involving 6,000 insurance customers across six countries. It found that 68% had used general-purpose generative AI tools during their insurance purchasing journey, primarily to research products, compare coverage and understand policy terms. Consider a customer asking an AI assistant to compare TPD definitions across three life insurance products. They might arrive at their adviser with a reasonably sophisticated understanding of the differences, including exclusions and circumstances where a claim may not be paid. Rather than being the first source of information, advisers and insurers may increasingly be asked to validate or challenge conclusions customers have already reached. There is also a more uncomfortable possibility for insurers. Imagine a customer’s personal AI assistant reviewing their insurance arrangements, identifying gaps and negotiating with an insurer’s AI sales agent. The insurer may still provide the capital, manage the risk and pay the claims, but someone else could control the customer relationship. And the opportunity extends well beyond purchasing insurance. Imagine receiving a let",
+      "enriched_at": "2026-11-25T00:45:19.586Z",
+      "published_at": "Tue, 24 Nov 2026 05:34:32 GMT",
+      "added_at": "2026-11-25T00:45:19.586Z",
+      "status": "pending",
+      "used_in": []
     }
   ],
-  "updatedAt": "2026-11-17T00:13:32.564Z"
+  "updatedAt": "2026-11-25T00:45:20.933Z"
 }
