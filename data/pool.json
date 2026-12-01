@@ -2890,7 +2890,21 @@
       "added_at": "2026-11-25T00:45:19.586Z",
       "status": "pending",
       "used_in": []
+    },
+    {
+      "id": "actuarial-4243db4262e6",
+      "interest": "actuarial",
+      "feed": "https://invisiblebalancesheet.substack.com/feed",
+      "kind": "article",
+      "title": "Lightly upon many",
+      "url": "https://invisiblebalancesheet.substack.com/p/lightly-upon-many",
+      "excerpt": "I recently came across a clip in which the founder of an AI insurance startup described insurance as the single most important market on Earth. He argued that without insurance, good luck getting a house, getting a loan or doing much of anything in the modern economy. As someone who has spent much of his career in life insurance and reinsurance, I rather liked hearing that. Technology gets the attention, banking gets the money, and healthcare gets the public sympathy. Insurance generally gets mentioned when someone’s premium increases or their claim is declined. But is insurance really the most important industry in the world? Energy, agriculture and healthcare would all have something to say about that. Nevertheless, there is a surprisingly strong argument for insurance, and it has little to do with how much money insurers pay in claims. Its real value lies in the economic activity that would never have happened without it. 1601 The English Parliament passed legislation in 1601 concerning marine insurance. Its preamble explained that insurance allowed losses to fall more easily upon many rather than heavily upon a few. But the more interesting observation came immediately afterwards. Insurance encouraged merchants, particularly younger merchants, to venture “more willinglie and more freelie.” I love that observation because it recognises something economists still struggle to measure more than four centuries later. The value of insurance wasn’t simply that merchants could recover their losses when ships sank. It was that more merchants were willing to send ships to sea in the first place. Insurance encouraged investment, trade and entrepreneurship by changing people’s willingness to take risks. Four hundred years later, the principle hasn’t changed very much. Industrialising the taking of risk Another phrase from the clip caught my attention. Insurance was described as a way to “industrialise the taking of risk.” Consider someone starting a business. They might have the capital, customers and a perfectly sensible business plan. But a fire, major liability claim or workplace accident could wipe out everything they have invested. Without insurance, they must eith",
+      "enriched_at": "2026-12-01T23:00:08.820Z",
+      "published_at": "Tue, 01 Dec 2026 05:15:29 GMT",
+      "added_at": "2026-12-01T23:00:08.820Z",
+      "status": "pending",
+      "used_in": []
     }
   ],
-  "updatedAt": "2026-11-25T00:45:20.933Z"
+  "updatedAt": "2026-12-01T23:00:10.105Z"
 }
