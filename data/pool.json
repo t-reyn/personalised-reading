@@ -2904,7 +2904,21 @@
       "added_at": "2026-12-01T23:00:08.820Z",
       "status": "pending",
       "used_in": []
+    },
+    {
+      "id": "actuarial-b0f2641dc695",
+      "interest": "actuarial",
+      "feed": "https://invisiblebalancesheet.substack.com/feed",
+      "kind": "article",
+      "title": "When Weapons of Math Destruction Learn to Think",
+      "url": "https://invisiblebalancesheet.substack.com/p/when-weapons-of-math-destruction",
+      "excerpt": "The problem with mathematical certainty In 2016, mathematician Cathy O’Neil published Weapons of Math Destruction , a book about the growing influence of mathematical models over decisions that affect people’s lives. I think anyone working in insurance should read it, actuaries most of all. O’Neil explored how models were being used to determine everything from creditworthiness and employment prospects to teacher performance and criminal sentencing. The attraction was understandable. Models promised to replace subjective human judgement with something more consistent, objective and measurable. The problem was that many relied on incomplete information, questionable assumptions and proxies that did not measure what their designers intended. Their decisions were also difficult to challenge. One example involved teacher performance in American schools. Statistical models used changes in student test scores to estimate how much value individual teachers were adding. Teachers could receive poor evaluations even when other evidence suggested they were performing well, with serious consequences for their jobs. The model produced a number, and the number looked objective. The assumptions and uncertainty behind it were largely invisible to the people being judged. O’Neil identified three characteristics that made these models dangerous: opacity, scale and damage. Anyone who has built models knows they can be wrong. What struck me was that they could be wrong in exactly the same way, over and over again. A model I remember rather well I spent some time reviewing financial needs analysis models during my years working on advice remediation. One particular model has stayed with me. It was designed to assess a customer’s investment risk appetite using ten questions. Each answer attracted a score, and the total determined the recommended investment strategy. Score above a certain threshold, say 30, and the customer would be classified as suitable for a high-growth fund. Simple enough. Except some of the questions were quite important in their own right. One asked how comfortable the customer would be experiencing a negative investment return in a particular year. Another aske",
+      "enriched_at": "2026-12-08T11:29:49.415Z",
+      "published_at": "Tue, 08 Dec 2026 05:19:29 GMT",
+      "added_at": "2026-12-08T11:29:49.415Z",
+      "status": "pending",
+      "used_in": []
     }
   ],
-  "updatedAt": "2026-12-01T23:00:10.105Z"
+  "updatedAt": "2026-12-08T11:29:53.393Z"
 }
