@@ -2918,7 +2918,21 @@
       "added_at": "2026-12-08T11:29:49.415Z",
       "status": "pending",
       "used_in": []
+    },
+    {
+      "id": "actuarial-f382d32d319e",
+      "interest": "actuarial",
+      "feed": "https://invisiblebalancesheet.substack.com/feed",
+      "kind": "article",
+      "title": "What’s the Worst That Can Happen?",
+      "url": "https://invisiblebalancesheet.substack.com/p/whats-the-worst-that-can-happen",
+      "excerpt": "I’m not entirely sure why I started writing this year. I had a few ideas about the insurance industry, a few frustrations and a growing feeling that collectively we weren’t doing a particularly good job of telling our side of the story. So I started writing. I wasn’t sure who would read the articles, whether anyone would care or whether putting my name next to some of these opinions was particularly sensible. After all, it’s a relatively small industry. People know each other, work together and occasionally have to sit next to each other at conferences after disagreeing on LinkedIn. But some people read the articles. Some disagreed. Some got in touch. A few even approached me to discuss them. And importantly, not many people told me to stop. Maybe three, including my mother. So I kept going. Thirty-three articles later, I’ve spent a rather surprising amount of my evenings writing about life insurance. I’m not entirely sure that was the plan. An industry that needs someone in its corner If there’s one thing I’ve taken away from this year, it’s that I think our industry needs more advocates. Life insurance is harder to explain than most people realise. We make decisions today whose real consequences might not emerge for ten or twenty years. The consequences aren’t always obvious when those decisions are made. And fairness is rarely as straightforward as it first appears. What’s fair for one customer might not be fair for everyone else. What’s fair for the broader pool of policyholders might not feel fair to an individual making a claim. A regulatory change that appears to improve one customer outcome might ultimately make insurance less affordable or available to thousands of others. Yet the public conversation about our industry often seems to leave very little room for that nuance. When an insurer declines a claim, when a regulator makes a decision or when government makes a change, there is no shortage of people ready to explain what’s wrong with the industry. And sometimes they’re right. Insurers get things wrong and they should be held accountable when they do. But when an insurer accepts a difficult or borderline claim, perhaps making a judgement call in the",
+      "enriched_at": "2026-12-22T01:44:00.115Z",
+      "published_at": "Mon, 21 Dec 2026 05:21:29 GMT",
+      "added_at": "2026-12-22T01:44:00.115Z",
+      "status": "pending",
+      "used_in": []
     }
   ],
-  "updatedAt": "2026-12-08T11:29:53.393Z"
+  "updatedAt": "2026-12-22T01:44:01.153Z"
 }
