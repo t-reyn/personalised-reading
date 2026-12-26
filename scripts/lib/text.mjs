@@ -19,19 +19,6 @@ export function stripHtml(s = "") {
     .trim();
 }
 
-export function slugify(s = "") {
-  return String(s)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 64);
-}
-
-export function truncate(s = "", n = 200) {
-  s = String(s);
-  return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + "…";
-}
-
 export function humanDate(iso) {
   if (!iso) return "";
   const d = new Date(String(iso).length === 10 ? iso + "T00:00:00Z" : iso);
