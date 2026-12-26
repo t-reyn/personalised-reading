@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import zlib from "node:zlib";
-import { readJson as readJsonFile, writeJson as writeJsonFile } from "./lib/json.mjs";
+import { readJson as readJsonFile, readReplaceableJson, writeJson as writeJsonFile } from "./lib/json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DRY = process.argv.includes("--dry-run");
@@ -592,21 +592,23 @@ function seenIndex(entries, now) {
     if (typeof e === "string") ts.set(e, now); // legacy flat form
     else if (e && typeof e.k === "string") ts.set(e.k, e.t || now);
   }
+  let refreshed = 0;
   const ageDays = (t) => (Date.parse(now) - Date.parse(t)) / 86400000;
   return {
     has(k) {
       if (!ts.has(k)) return false;
-      if (ageDays(ts.get(k)) > SEEN_REFRESH_DAYS) ts.set(k, now);
+      if (ageDays(ts.get(k)) > SEEN_REFRESH_DAYS) { ts.set(k, now); refreshed++; }
       return true;
     },
     add: (k) => ts.set(k, now),
+    refreshed: () => refreshed,
     // An unparseable stamp gives NaN, which is never > the TTL, so the key is kept.
     entries: (ttlDays = SEEN_TTL_DAYS) => [...ts].filter(([, t]) => !(ageDays(t) > ttlDays)).map(([k, t]) => ({ k, t })),
   };
 }
 
 async function writePoolDigest(config, pool) {
-  const manifest = await readJson("data/manifest.json", { articles: [] });
+  const manifest = await readReplaceableJson(join(ROOT, "data/manifest.json"), { articles: [] });
   const groups = {};
   for (const it of pool.items) if (it.status === "pending") (groups[it.interest] ||= []).push(it);
   const interests = {};
@@ -790,12 +792,13 @@ async function main() {
   if (DRY) { log("  (dry-run: skipping pool-digest.json write)"); return; }
 
   // Drops keys no feed has served within the retention window, so seen.json cannot grow without bound.
-  seenState.seen = seen.entries();
+  // A feed that failed today could not refresh its keys, so they get one more refresh period first.
+  seenState.seen = seen.entries(failed ? SEEN_TTL_DAYS + SEEN_REFRESH_DAYS : SEEN_TTL_DAYS);
   pool.updatedAt = new Date().toISOString();
   // Pool before seen: if the second write never happens the items are offered twice, not lost.
   await writeJson("data/pool.json", pool);
   await writeJson("data/seen.json", seenState);
-  const health = updateFeedHealth(await readJson("data/feed-health.json", { feeds: {} }), fetchResults, new Date().toISOString());
+  const health = updateFeedHealth(await readReplaceableJson(join(ROOT, "data/feed-health.json"), { feeds: {} }), fetchResults, new Date().toISOString());
   await writeJson("data/feed-health.json", health);
   await writePoolDigest(config, pool);
 }

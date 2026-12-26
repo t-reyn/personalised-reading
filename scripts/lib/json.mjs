@@ -11,6 +11,12 @@ export async function readJson(path, fallback) {
   catch (e) { throw new Error(`${path} is not valid JSON, refusing to continue: ${e.message}`); }
 }
 
+// For files a later step rebuilds anyway (feed health, manifest): warn and carry on without the old copy.
+export async function readReplaceableJson(path, fallback) {
+  try { return await readJson(path, fallback); }
+  catch (e) { console.warn(`WARNING: ${e.message.replace("refusing to continue", "continuing without it")}`); return fallback; }
+}
+
 // Write beside the target, then rename over it, so a crash leaves the old file rather than half a new one.
 export async function writeJson(path, value) {
   const tmp = `${path}.${process.pid}.tmp`;

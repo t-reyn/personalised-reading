@@ -173,7 +173,10 @@ async function main() {
     patches.set(item.id, patch);
   }
 
-  if (!newItems.length && !patches.size) {
+  // Old items this machine's feeds still serve: only this run can keep their dedup keys from expiring.
+  const known = seenIndex(seenState0.seen, now);
+  for (const k of served) known.has(k);
+  if (!newItems.length && !patches.size && !known.refreshed()) {
     log(`nothing to do (${failed} feed(s) failed) — no write, no push`);
     return;
   }
