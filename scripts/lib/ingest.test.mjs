@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import zlib from "node:zlib";
 import { createServer } from "node:http";
-import { parseKontent, isKontentFeed, capRoundRobin, itemTime, isLegible, trimPdfLead, pdfToText, fetchFeed, daysSinceLastArticle, updateFeedHealth } from "../ingest.mjs";
+import { parseFeed, seenIndex, parseKontent, isKontentFeed, capRoundRobin, itemTime, isLegible, trimPdfLead, pdfToText, fetchFeed, daysSinceLastArticle, updateFeedHealth } from "../ingest.mjs";
 
 // An ISO date `n` days before now, for cadence assertions.
 const iso = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
@@ -356,4 +356,29 @@ test("updateFeedHealth: feeds removed from sources.json drop out of the health m
   const next = updateFeedHealth(prev, [{ interest: "finance", url: "https://kept/feed", ok: true, count: 3, newCount: 1 }], "2026-07-18T20:00:00.000Z");
   assert.equal(next.feeds["https://gone/feed"], undefined, "a cut source must stop being reported as failing");
   assert.ok(next.feeds["https://kept/feed"]);
+});
+
+test("an item its feed still lists is not forgotten after the dedup window and offered again", () => {
+  const day = (n) => new Date(Date.UTC(2020, 0, 1) + n * 86400000).toISOString();
+  let entries = [{ k: "evergreen", t: day(0) }, { k: "gone", t: day(0) }];
+  for (let d = 1; d <= 400; d++) {
+    const seen = seenIndex(entries, day(d));
+    assert.equal(seen.has("evergreen"), true, `forgotten on day ${d}`);
+    entries = seen.entries();
+  }
+  assert.deepEqual(entries.map((e) => e.k), ["evergreen"], "a key no feed serves is still pruned");
+});
+
+test("seenIndex: a normal run leaves recent stamps alone, so seen.json does not churn", () => {
+  const seen = seenIndex([{ k: "a", t: "2020-01-01T00:00:00.000Z" }], "2020-01-20T00:00:00.000Z");
+  seen.has("a");
+  assert.deepEqual(seen.entries(), [{ k: "a", t: "2020-01-01T00:00:00.000Z" }]);
+});
+
+test("parseFeed takes an Atom entry's article link, not its first link, and decodes it", () => {
+  const xml = `<feed><entry><title>T</title><id>1</id>
+    <link rel='replies' href='https://x.test/comments'/>
+    <link rel="alternate" href="https://x.test/post?a=1&amp;b=2"/></entry></feed>`;
+  assert.equal(parseFeed(xml)[0].url, "https://x.test/post?a=1&b=2");
+  assert.equal(parseFeed(`<rss><item><title>T</title><link>https://x.test/p</link></item></rss>`)[0].url, "https://x.test/p");
 });

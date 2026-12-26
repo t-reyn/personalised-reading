@@ -18,11 +18,12 @@
 // NOTHING is consumed unless an article actually published today. A research step that wrote a fine
 // brief followed by an author step that timed out must leave the pool untouched — otherwise the run
 // burns its own candidates and tomorrow re-picks the tab with the good items already gone.
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseBriefMeta } from "./lib/brief.mjs";
 import { scanArticles } from "./lib/articles.mjs";
+import { writeJson } from "./lib/json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
@@ -100,6 +101,6 @@ if (missing.length) console.warn(`! not found in pool.json (ignored): ${missing.
 if (DRY) {
   console.log("(dry-run — pool.json not written)");
 } else if (consumed.length) {
-  await writeFile(join(ROOT, "data/pool.json"), JSON.stringify(pool, null, 2) + "\n");
+  await writeJson(join(ROOT, "data/pool.json"), pool);
   console.log("wrote data/pool.json");
 }

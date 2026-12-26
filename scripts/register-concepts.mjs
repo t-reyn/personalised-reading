@@ -5,8 +5,9 @@
 // Run after the author step; health-check.mjs then verifies rather than fails the morning email.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url)); // .pathname keeps "%20", so a folder with a space was not found
 const KNOWLEDGE = join(ROOT, "data", "knowledge.json");
 
 const knowledge = JSON.parse(readFileSync(KNOWLEDGE, "utf8"));
