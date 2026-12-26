@@ -242,26 +242,11 @@ jobs:
 
       # 3f. Quarantine unpublishable drafts. A timed-out author step can leave a half-written
       #     article (e.g. no #meta block); --strict would then fail the Build and discard the WHOLE
-      #     issue, good articles included. Delete today's defective drafts so the rest publishes.
+      #     issue, good articles included. Repairs what it safely can and deletes the rest, judging
+      #     drafts with the same scan the build uses.
       - name: Quarantine defective drafts
         if: steps.guard.outputs.skip != 'true'
-        run: |
-          for d in "$(TZ=Australia/Sydney date +%F)" "$(date -u +%F)"; do
-            [ -d "articles/$d" ] || continue
-            for f in articles/"$d"/*.html; do
-              [ -e "$f" ] || continue
-              if ! node -e '
-                const html = require("fs").readFileSync(process.argv[1], "utf8");
-                const m = html.match(/<script[^>]*id="meta"[^>]*>([\s\S]*?)<\/script>/);
-                if (!m) process.exit(1);
-                const j = JSON.parse(m[1]);
-                if (!j.id || !j.title || !j.interest) process.exit(1);
-              ' "$f" 2>/dev/null; then
-                echo "quarantining unpublishable draft: $f"
-                rm -f "$f"
-              fi
-            done
-          done
+        run: node scripts/quarantine.mjs "${{ steps.guard.outputs.syd }}" "$(date -u +%F)"
 
       # 3g. Retire the pool items the brief drew on (status -> "used"). Deliberately AFTER the
       #     quarantine step: it no-ops unless an article actually published today, so a research run
@@ -298,51 +283,40 @@ jobs:
             echo "nothing new to commit"
           else
             git commit -m "write: $(TZ=Australia/Sydney date +%F) issue"
-            # Race-safe: the browser writes data/*.json to main via the Contents API at any time, so a
-            # mid-run sync would reject a bare push and lose the whole issue. Rebase-and-retry, then
-            # fail the step if all attempts lose the race.
-            URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-            pushed=false
-            for i in 1 2 3; do
-              if git pull --rebase --autostash "$URL" main && git push "$URL" HEAD:main; then
-                pushed=true
-                break
-              fi
-              sleep 10
-            done
-            if [ "$pushed" != "true" ]; then
-              echo "push failed after retries (persistent race or rejected update)"
-              exit 1
-            fi
+            # Race-safe: the 05:15 local ingest also pushes pool.json + seen.json, and it runs late when
+            # that machine was asleep. Losing that race used to lose the whole issue.
+            bash scripts/push-main.sh "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           fi
 
       # 5b. Push the updated knowledge graph back to cortex-state (the author + register-concepts
       #     write it; the public repo no longer carries it). Runs after the public Commit so the two
       #     repos can't diverge with an article live whose knowledge update was lost — if THIS push
-      #     fails, tomorrow's health check flags the unregistered concepts. Rebase-retry because the
-      #     browser can write the state repo at any moment.
+      #     fails, tomorrow's health check flags the unregistered concepts. The browser can write the
+      #     state repo at any moment, so every attempt merges into its latest knowledge.json; a rebase
+      #     would conflict there, and a failure here also skips the Pages deploy below.
       - name: Push knowledge to cortex-state
         if: steps.guard.outputs.skip != 'true'
         run: |
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/cortex_state -o IdentitiesOnly=yes"
           cd "$RUNNER_TEMP/cortex-state"
-          cp "$GITHUB_WORKSPACE/data/knowledge.json" data/knowledge.json
-          git add data/knowledge.json
+          git config user.name "reading-bot"
+          git config user.email "noreply@users.noreply.github.com"
           # Archive the day's brief alongside it. It is the only record of WHY a topic was chosen and
           # what facts the author was handed — the Claude steps hide their own output, so without
           # this there is no way to tell a bad article's research apart from its writing. It goes
           # here, not into the public repo, because it quotes the reader's feedback and read history.
-          if [ -s "$GITHUB_WORKSPACE/data/brief-today.md" ]; then
-            mkdir -p briefs
-            cp "$GITHUB_WORKSPACE/data/brief-today.md" "briefs/$(TZ=Australia/Sydney date +%F).md"
-            git add briefs
-          fi
-          if git diff --cached --quiet; then echo "knowledge + brief unchanged"; exit 0; fi
-          git config user.name "reading-bot"
-          git config user.email "noreply@users.noreply.github.com"
-          git commit -m "knowledge + brief: $(TZ=Australia/Sydney date +%F)"
           for i in 1 2 3; do
-            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git fetch --quiet origin main && git reset --quiet --hard origin/main
+            node "$GITHUB_WORKSPACE/scripts/merge-knowledge.mjs" "$GITHUB_WORKSPACE/data/knowledge.json" data/knowledge.json
+            git add data/knowledge.json
+            if [ -s "$GITHUB_WORKSPACE/data/brief-today.md" ]; then
+              mkdir -p briefs
+              cp "$GITHUB_WORKSPACE/data/brief-today.md" "briefs/$(TZ=Australia/Sydney date +%F).md"
+              git add briefs
+            fi
+            if git diff --cached --quiet; then echo "knowledge + brief unchanged"; exit 0; fi
+            git commit -m "knowledge + brief: $(TZ=Australia/Sydney date +%F)"
+            if git push origin HEAD:main; then exit 0; fi
             sleep 10
           done
           echo "cortex-state push failed after retries"; exit 1

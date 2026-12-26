@@ -44,6 +44,9 @@ scripts/
   ingest.mjs            fetch RSS per source → dedup (data/seen.json) → append to data/pool.json
   pick-interest.mjs     cadence rule in code → data/digest-today.json (today's tab + one fallback)
   consume-pool.mjs      brief's used_item_ids → data/pool.json statuses (pending → used)
+  quarantine.mjs        repair or delete today's drafts that the strict build would reject
+  push-main.sh          race-safe push of the run's commit (rebuilds on the new tip, never rebases)
+  merge-knowledge.mjs   add the run's new concepts to the state repo's current knowledge.json
   record-usage.mjs      both Claude steps' token counts → data/usage-log.jsonl (one row per run)
   lib/                  shared zero-dep helpers (text, articles, feed, interests, brief, backlog)
 data/

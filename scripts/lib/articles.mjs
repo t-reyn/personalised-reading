@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import { hasRawEntity } from "./text.mjs";
 
-const META_RE = /<script\s+type="application\/json"\s+id="meta">([\s\S]*?)<\/script>/i;
+export const META_RE = /<script\s+type="application\/json"\s+id="meta">([\s\S]*?)<\/script>/i;
 const REQUIRED = ["id", "slug", "interest", "title", "summary", "created_at"];
 
 async function walk(dir) {
