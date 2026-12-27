@@ -49,7 +49,8 @@
   const token = () => { try { return localStorage.getItem(LS.token) || ""; } catch { return ""; } };
 
   async function fetchJson(path) {
-    const r = await fetch(BASE + path, { cache: "no-store" });
+    // no-cache = always revalidate, but an unchanged file costs a 304 instead of a full download.
+    const r = await fetch(BASE + path, { cache: "no-cache" });
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
   }
@@ -58,12 +59,51 @@
      State syncs as a per-item union: an article/concept missing on one side
      never deletes it; on conflict the most recently touched entry wins. This
      makes an empty or stale device incapable of wiping another device's reads. */
-  const stamp = (e) => e?.t || e?.read_at || e?.archived_at || "";
+  const stamp = (e) => e?.t ?? (e?.read_at || e?.archived_at || "");
+  // Auto-archived by sweepExpired, not by the reader. It keeps the `t` of the entry it was made from, so
+  // a device that never saw the read (or star) cannot overwrite it by sweeping later.
+  const isSwept = (e) => e.status === "archived" && !!e.expired;
+  // One entry holds separate things the reader does: read/archive it, star it, vote on it. `ft` stamps each
+  // one, so reading an article here cannot erase a star made on another device. An entry from before `ft`
+  // existed, or since touched by a device still running the old app (its `t` is then ahead of every `ft`
+  // stamp), counts as changed all at once at `t`.
+  const PARTS = { status: ["status", "read_at", "archived_at", "expired"], starred: ["starred"], feedback: ["feedback"] };
+  function partStamp(e, part) {
+    const t = stamp(e);
+    return e.ft && (Object.values(e.ft).sort().pop() || "") === t ? e.ft[part] || "" : t;
+  }
+  // Call BEFORE changing the entry, so an older entry's stamp is carried over to the parts not touched.
+  function touch(e, part) {
+    e.ft = Object.fromEntries(Object.keys(PARTS).map((p) => [p, partStamp(e, p)]).filter(([, t]) => t));
+    e.ft[part] = e.t = now();
+  }
   function mergeEntry(x, y) {
     if (!x) return y; if (!y) return x;
-    const tx = stamp(x), ty = stamp(y);
-    if (tx === ty) return (y.status === "read" && x.status !== "read") ? y : x;
-    return ty > tx ? y : x;
+    const from = {};
+    for (const part of Object.keys(PARTS)) {
+      const tx = partStamp(x, part), ty = partStamp(y, part);
+      from[part] = tx !== ty ? (ty > tx ? y : x) : x[part] === undefined && y[part] !== undefined ? y : x;
+    }
+    if (partStamp(x, "status") === partStamp(y, "status")) {
+      from.status = x.status === "read" ? x : y.status === "read" ? y : isSwept(y) && !isSwept(x) ? y : from.status;
+    }
+    // Where the two sides agree, side with the status winner, so an entry nobody split stays as it was.
+    for (const part of ["starred", "feedback"]) {
+      if (from.status[part] === from[part][part] && partStamp(from.status, part) === partStamp(from[part], part)) from[part] = from.status;
+    }
+    // `keep` is only ever set, never cleared.
+    const keep = x.keep || y.keep;
+    if (from.status === from.starred && from.status === from.feedback) return keep && !from.status.keep ? { ...from.status, keep } : from.status;
+    const out = { ...(stamp(y) > stamp(x) ? y : x), t: [stamp(x), stamp(y)].sort().pop(), ft: {} };
+    for (const [part, keys] of Object.entries(PARTS)) {
+      for (const k of keys) { delete out[k]; if (k in from[part]) out[k] = from[part][k]; }
+      const t = partStamp(from[part], part);
+      if (t) out.ft[part] = t;
+    }
+    if (keep) out.keep = keep;
+    // The freshness sweep skips starred articles, but it ran on a device that had not seen this star yet.
+    if (isSwept(out) && out.starred && from.starred !== from.status) { out.status = "backlog"; delete out.archived_at; delete out.expired; }
+    return out;
   }
   function mergeStates(a, b) {
     const A = a || {}, B = b || {}, out = { version: 1, updatedAt: null, articles: {}, quizzes: {} };
@@ -76,18 +116,31 @@
       const x = (A.quizzes || {})[id], y = (B.quizzes || {})[id];
       if (!x || !y) { out.quizzes[id] = x || y; return; }
       if (x.passed !== y.passed) { out.quizzes[id] = x.passed ? x : y; return; } // best-ever wins: a pass never regresses to a fail
-      out.quizzes[id] = (y.taken_at || "") >= (x.taken_at || "") ? y : x;
+      out.quizzes[id] = (y.taken_at || "") > (x.taken_at || "") ? y : x;
     });
     out.updatedAt = [A.updatedAt, B.updatedAt].filter(Boolean).sort().pop() || now();
     return out;
   }
+  // Is concept entry y further along than x? learnt_at is set once and never moves, so it cannot order two
+  // reviews or two failed quizzes on its own; review_level and next_review_at can.
+  function furtherAlong(y, x) {
+    for (const key of [(c) => c.learnt_at || "", (c) => c.review_level || 0, (c) => c.next_review_at || ""]) {
+      if (key(y) !== key(x)) return key(y) > key(x);
+    }
+    return false;
+  }
   function mergeKnowledge(a, b) {
     const A = a || {}, B = b || {}, out = { version: 1, updatedAt: null, concepts: {} };
     new Set([...Object.keys(A.concepts || {}), ...Object.keys(B.concepts || {})]).forEach((id) => {
-      const x = (A.concepts || {})[id], y = (B.concepts || {})[id];
+      const x = (A.concepts || {})[id];
+      let y = (B.concepts || {})[id];
       if (!x || !y) { out.concepts[id] = x || y; return; }
+      if (y.label === id && x.label !== id) { // y is the blank a quiz makes when this device has not pulled the concept yet: only its result is news
+        if (x.is_learnt) { out.concepts[id] = x; return; }
+        y = { ...x, ...y, label: x.label, interest: x.interest, prerequisite_ids: x.prerequisite_ids, difficulty: y.is_learnt ? x.difficulty : y.difficulty };
+      }
       if (x.is_learnt !== y.is_learnt) { out.concepts[id] = x.is_learnt ? x : y; return; } // learnt always wins
-      out.concepts[id] = (y.learnt_at || "") >= (x.learnt_at || "") ? y : x;
+      out.concepts[id] = furtherAlong(y, x) ? { ...x, ...y } : x; // tie → x (remote), so the writer's metadata lands
     });
     out.updatedAt = [A.updatedAt, B.updatedAt].filter(Boolean).sort().pop() || now();
     return out;
@@ -99,7 +152,8 @@
     for (const it of [...(A.items || []), ...(B.items || [])]) {
       if (!it || !it.id) continue;
       const prev = by[it.id];
-      if (!prev || (it.t || "") >= (prev.t || "")) by[it.id] = it;
+      const [last, other] = !prev || (it.t || "") > (prev.t || "") ? [it, prev] : [prev, it];
+      by[it.id] = other?.note && !last.note ? { ...last, note: other.note } : last; // notes are never cleared, so a blank one just had not been pulled
     }
     return { version: 1, updatedAt: [A.updatedAt, B.updatedAt].filter(Boolean).sort().pop() || now(), items: Object.values(by) };
   }
@@ -143,6 +197,7 @@
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   }
 
+  const BOOT_SYNC_WAIT_MS = 2500;
   async function boot() {
     document.documentElement.style.setProperty("--brain", brainDataUrl());
 
@@ -161,7 +216,13 @@
     // If synced, pull remote and adopt if newer (cross-device).
     if (token() && apiBase()) {
       requestPersistentStorage();
-      await pullRemote().then(() => setSync("Synced ✓")).catch((e) => setSync(e?.auth ? AUTH_MSG : "Sync error — check token in Settings", true));
+      // Bounded: on a dead-slow connection show the local copy now and fold the remote in when it lands.
+      let rendered = false;
+      const pull = pullRemote()
+        .then((changed) => { setSync("Synced ✓"); if (rendered && changed) { sweepExpired(); reconcileQuizKnowledge(); renderTabs(); render(); } })
+        .catch((e) => setSync(e?.auth ? AUTH_MSG : "Sync error — check token in Settings", true));
+      await Promise.race([pull, new Promise((r) => setTimeout(r, BOOT_SYNC_WAIT_MS))]);
+      rendered = true;
     } else if (apiBase() && !token()) {
       setSync("Not syncing — add your GitHub token in Settings", true);
     }
@@ -241,7 +302,7 @@
       card.setAttribute("aria-expanded", String(!eg.hidden));
     };
     card.addEventListener("click", (e) => { if (e.target.closest(".term-x")) return; toggle(); });
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    card.addEventListener("keydown", (e) => { if (e.target !== card) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     el.querySelector(".term-x").addEventListener("click", (e) => {
       e.stopPropagation();
       try { localStorage.setItem(TERM_DISMISS_LS, day); } catch {}
@@ -403,7 +464,7 @@
   function bindCards(root) {
     root.querySelectorAll(".card").forEach((el) => {
       el.addEventListener("click", (e) => { if (e.target.closest(".star,.restore,.prereq,.fb")) return; openReader(el.dataset.id); });
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter") openReader(el.dataset.id); });
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === el) openReader(el.dataset.id); });
     });
     root.querySelectorAll(".fbb").forEach((b) => b.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -589,11 +650,20 @@
     try { localStorage.setItem("pr:discover-dismissed", JSON.stringify(arr)); } catch {}
     renderDiscover();
   }
+  // pool.json is ~320 KB and render() runs on every search keystroke, so hold it for a few minutes.
+  const POOL_TTL_MS = 10 * 60000;
+  let poolFetch = null, poolFetchedAt = 0;
+  function loadPool() {
+    if (!poolFetch || Date.now() - poolFetchedAt > POOL_TTL_MS) {
+      poolFetchedAt = Date.now();
+      poolFetch = fetchJson("data/pool.json").then((p) => p.items || []).catch(() => { poolFetch = null; return []; });
+    }
+    return poolFetch;
+  }
   async function renderDiscover() {
     const list = $("#list");
     list.innerHTML = `<div class="lib-summary">Loading fresh reads from your feeds…</div>`;
-    let pool = [];
-    try { pool = (await fetchJson("data/pool.json")).items || []; } catch {}
+    const pool = await loadPool();
     if (view !== "discover") return; // user navigated away during the fetch
     let dismissed; try { dismissed = new Set(JSON.parse(localStorage.getItem("pr:discover-dismissed") || "[]")); } catch { dismissed = new Set(); }
     let items = pool.filter((it) => it.status !== "used" && it.url && !dismissed.has(it.id));
@@ -705,16 +775,17 @@
 
   function toggleStar(id) {
     const a = (state.articles[id] ||= { status: "backlog" });
-    a.starred = !a.starred; a.t = now(); saveState(); renderTabs(); render();
+    touch(a, "starred"); a.starred = !a.starred; saveState(); renderTabs(); render();
   }
   // Taste signal for the daily author: "more like this" / "less like this". One value per article
   // (up | down | absent); tapping the active one clears it. Lives on the article entry so it rides
   // the existing per-entry sync merge, and the generator reads it from reading-state.json.
   function setFeedback(id, dir) {
     const a = (state.articles[id] ||= { status: "backlog" });
+    touch(a, "feedback");
     a.feedback = a.feedback === dir ? null : dir;
     if (!a.feedback) delete a.feedback;
-    a.t = now(); saveState();
+    saveState();
   }
   const fbHtml = (id, cls = "") => {
     const fb = state.articles[id]?.feedback;
@@ -722,11 +793,11 @@
   };
   function markRead(id) {
     const a = (state.articles[id] ||= {});
-    a.status = "read"; a.read_at = now(); a.t = now(); saveState(); renderTabs();
+    touch(a, "status"); a.status = "read"; a.read_at = now(); saveState(); renderTabs();
   }
   function restore(id) {
     const a = (state.articles[id] ||= {});
-    a.status = "backlog"; a.archived_at = null; a.keep = true; a.t = now(); // keep: the freshness sweep won't re-archive it
+    touch(a, "status"); a.status = "backlog"; a.archived_at = null; a.keep = true; // keep: the freshness sweep won't re-archive it
     saveState(); renderTabs(); render();
   }
   // Freshness: move unread, unstarred, un-kept items to the archive once they pass their expire_at.
@@ -738,7 +809,7 @@
       const st = state.articles[a.id];
       const status = st?.status || "backlog";
       if (status === "backlog" && !st?.starred && !st?.keep) {
-        state.articles[a.id] = { ...(st || {}), status: "archived", archived_at: now(), t: now(), expired: true };
+        state.articles[a.id] = { ...(st || {}), status: "archived", archived_at: now(), t: stamp(st), expired: true };
         changed = true;
       }
     }
@@ -808,11 +879,12 @@
   async function loadMeta(a) {
     if (metaCache[a.id]) return metaCache[a.id];
     try {
-      const html = await (await fetch(BASE + a.path, { cache: "no-store" })).text();
-      const m = /<script\s+type="application\/json"\s+id="meta">([\s\S]*?)<\/script>/i.exec(html);
-      metaCache[a.id] = m ? JSON.parse(m[1]) : {};
-    } catch { metaCache[a.id] = {}; }
-    return metaCache[a.id];
+      // no-cache (not no-store): the reader iframe loads the same URL next and can reuse this response.
+      const res = await fetch(BASE + a.path, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`${a.path}: ${res.status}`);
+      const m = /<script\s+type="application\/json"\s+id="meta">([\s\S]*?)<\/script>/i.exec(await res.text());
+      return (metaCache[a.id] = m ? JSON.parse(m[1]) : {});
+    } catch { return {}; } // not cached — a dropped connection must not hide the quiz for the whole session
   }
 
   async function openReader(id) {
@@ -849,7 +921,7 @@
       b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-label", on ? "Unsave" : "Save");
     });
     ov.querySelector('[data-act="read"]')?.addEventListener("click", () => { markRead(id); if (hasQuiz) openQuiz(a, meta); else { hide(ov); render(); } });
-    ov.querySelector('[data-act="unread"]')?.addEventListener("click", () => { const e = (state.articles[id] ||= {}); e.status = "backlog"; e.t = now(); saveState(); renderTabs(); hide(ov); render(); });
+    ov.querySelector('[data-act="unread"]')?.addEventListener("click", () => { const e = (state.articles[id] ||= {}); touch(e, "status"); e.status = "backlog"; saveState(); renderTabs(); hide(ov); render(); });
     ov.querySelector('[data-act="quiz"]')?.addEventListener("click", () => openQuiz(a, meta));
   }
 
@@ -881,7 +953,7 @@
       const pool = bank.questions[cid] || [];
       if (pool.length) {
         const lvl = knowledge.concepts[cid]?.review_level || 1;
-        const pick = pool[(pool.length - 1 - (lvl - 1)) % pool.length] || pool[pool.length - 1]; // rotate from newest
+        const pick = pool[pool.length - 1 - (lvl - 1) % pool.length]; // rotate from newest, wrapping
         return { ...pick, concept: cid };
       }
       return byConcept[cid];
@@ -981,6 +1053,7 @@
       try {
         await pushJson("reading-state.json", state);
         await pushJson("knowledge.json", knowledge);
+        if (corpus.items.length) await pushJson("corpus.json", corpus);
         status.textContent = "Synced ✓ — your reading now syncs to GitHub.";
         try { const se = $("#s-storage"); if (se && navigator.storage?.persisted) se.textContent = (await navigator.storage.persisted()) ? "Storage: protected ✓ — your token won't be evicted." : "Storage: not protected — install to home screen to keep your token."; } catch {}
       } catch (e) {
@@ -1027,9 +1100,11 @@
     if (!res.ok) throw new Error(`read ${res.status}`);
     const j = await res.json();
     remoteRef[file] = { etag: res.headers.get("etag") || null, sha: j.sha };
-    let obj = null;
-    try { obj = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((j.content || "").replace(/\n/g, "")), (c) => c.charCodeAt(0)))); } catch {}
-    return { obj, sha: j.sha };
+    if (j.size === 0) return { obj: null, sha: j.sha };
+    // Unreadable is NOT empty: treating it as empty would let the next push replace it with this device's
+    // copy alone. (GitHub also sends no content at all for a file over 1 MB.)
+    try { return { obj: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((j.content || "").replace(/\n/g, "")), (c) => c.charCodeAt(0)))), sha: j.sha }; }
+    catch { delete remoteRef[file]; throw new Error(`${file} on GitHub is unreadable`); }
   }
   // Push = pull-merge-push: fetch remote, union with local, adopt the merge locally, write it.
   // This can only ever ADD to the repo, so a stale/empty device can never wipe another's reads.
@@ -1048,16 +1123,23 @@
     }
     throw new Error("write conflict");
   }
+  // Just what syncs, normalised, so "do these two differ?" is a string compare.
+  const syncedParts = (file, o) => JSON.stringify(
+    isKnow(file) ? o?.concepts || {} : isCorpus(file) ? o?.items || [] : [o?.articles || {}, o?.quizzes || {}, o?.glossary?.seen_days || []]);
+  async function pullFile(file) {
+    // getFile sends If-None-Match; an unchanged file 304s (no body, no rate-limit cost) → skip its merge.
+    const { obj, notModified } = await getFile(file);
+    if (notModified) return;
+    const merged = mergeFor(file, obj, localFor(file));
+    adoptMerged(file, merged);
+    // `pending` lives in memory, so a read made just before the app was closed never got pushed. If this
+    // device knows something the repo doesn't, queue it now — the daily writer reads the repo's copy.
+    if (syncedParts(file, merged) !== syncedParts(file, obj)) scheduleSync(file, merged);
+  }
   async function pullRemote() {
     if (!token() || !apiBase()) return false;
     const before = JSON.stringify([state.articles, state.quizzes, state.glossary, knowledge.concepts, corpus.items]);
-    // Each getFile sends If-None-Match; an unchanged file 304s (no body, no rate-limit cost) → skip its merge.
-    const rs = await getFile("reading-state.json");
-    if (rs.obj) adoptMerged("reading-state.json", mergeStates(rs.obj, state));
-    const kn = await getFile("knowledge.json");
-    if (kn.obj) adoptMerged("knowledge.json", mergeKnowledge(kn.obj, knowledge));
-    const cp = await getFile("corpus.json");
-    if (cp.obj) adoptMerged("corpus.json", mergeCorpus(cp.obj, corpus));
+    await Promise.all(["reading-state.json", "knowledge.json", "corpus.json"].map(pullFile));
     return JSON.stringify([state.articles, state.quizzes, state.glossary, knowledge.concepts, corpus.items]) !== before;
   }
 
@@ -1180,7 +1262,7 @@
     }));
     const s = $("#search");
     s.addEventListener("input", () => { query = s.value.trim(); writeHashState(); render(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".overlay:not([hidden])").forEach(hide); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const open = document.querySelectorAll(".overlay:not([hidden])"); open.forEach(hide); if (open.length) render(); } });
     document.addEventListener("keydown", onShortcutKey);
     if ("serviceWorker" in navigator) navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});
   }

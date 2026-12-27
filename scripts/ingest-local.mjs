@@ -30,12 +30,12 @@
 //                                                the scheduled run — it would re-offer author-used items.
 // Scheduled via Windows Task Scheduler ("Cortex local ingest", 05:15 local + StartWhenAvailable,
 // log %LOCALAPPDATA%\cortex-ingest-local.log) — see HANDOFF.md.
-import { readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchFeed, parseFeed, decode, rawInner, hash } from "./ingest.mjs";
+import { fetchFeed, parseFeed, decode, rawInner, hash, seenIndex } from "./ingest.mjs";
 import { fetchTranscript } from "./lib/transcripts.mjs";
+import { readJson as readJsonFile, writeJson as writeJsonFile } from "./lib/json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUSH = process.argv.includes("--push");
@@ -46,9 +46,8 @@ const BODY_CHARS = 2200; // matches ENRICH_CHARS in ingest.mjs — the author-fa
 const MAX_TRANSCRIPTS = 8;      // per run; the backlog catches up across days
 const TRANSCRIPT_RETRY_HOURS = 48; // a just-uploaded video may not have ASR captions yet — retry later, not daily
 
-const readJson = async (p, fallback) => {
-  try { return JSON.parse(await readFile(join(ROOT, p), "utf8")); } catch { return fallback; }
-};
+const readJson = (p, fallback) => readJsonFile(join(ROOT, p), fallback);
+const writeJson = (p, value) => writeJsonFile(join(ROOT, p), value);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, stdio: "inherit" });
 const gitTry = (...args) => { try { git(...args); return true; } catch { return false; } };
@@ -70,6 +69,11 @@ function fullBodies(xml) {
 // Start from the latest main so the eventual commit is a fast-forward on top of the cloud's work.
 // Self-heals the states a crashed/raced previous run can leave behind.
 function syncRepo() {
+  // Every step below assumes main: on another branch the pull rebases that branch and the push at the end
+  // publishes its unfinished commits to the live site.
+  const branch = execFileSync("git", ["branch", "--show-current"], { cwd: ROOT, encoding: "utf8" }).trim();
+  // No branch at all = a rebase a crashed run left behind, which the self-heal below handles.
+  if (branch && branch !== "main") { log(`on branch "${branch}", not main — nothing fetched or pushed`); process.exit(1); }
   if (gitTry("pull", "--rebase", "--autostash", "origin", "main")) return;
   gitTry("rebase", "--abort");
   gitTry("merge", "--abort");
@@ -97,7 +101,8 @@ async function main() {
   // Everything this run wants to change, held as DATA so it can be re-applied onto a fresh
   // checkout if the push races the cloud run.
   const newItems = [];       // pool items to add (ids already present at apply time are skipped)
-  const newSeen = new Map(); // seen keys to union in
+  const newSeen = new Set(); // keys first seen this run
+  const served = new Set();  // every key the feeds listed, old or new
   const patches = new Map(); // pool item id → fields to set (transcript enrichment)
 
   let failed = 0;
@@ -113,13 +118,14 @@ async function main() {
       for (const it of items) {
         const key = hash(it.guid || it.url);
         const id = `${interestId}-${key}`;
+        served.add(key);
         if (newSeen.has(key)) continue; // another local feed already claimed it this run
         if (seen0.has(key)) {
           if (!RESEED || inPool0.has(id)) continue;
           const pubMs = Date.parse(it.published || "");
           if (!Number.isFinite(pubMs) || (Date.now() - pubMs) / 86400000 > RESEED_DAYS) continue;
         }
-        newSeen.set(key, now);
+        newSeen.add(key);
         if (newForFeed >= PER_FEED_CAP) continue;
         const body = bodies.get(it.guid) || "";
         newItems.push({
@@ -167,7 +173,10 @@ async function main() {
     patches.set(item.id, patch);
   }
 
-  if (!newItems.length && !patches.size) {
+  // Old items this machine's feeds still serve: only this run can keep their dedup keys from expiring.
+  const known = seenIndex(seenState0.seen, now);
+  for (const k of served) known.has(k);
+  if (!newItems.length && !patches.size && !known.refreshed()) {
     log(`nothing to do (${failed} feed(s) failed) — no write, no push`);
     return;
   }
@@ -177,8 +186,11 @@ async function main() {
   async function applyAndWrite() {
     const seenState = await readJson("data/seen.json", { version: 1, seen: [] });
     const pool = await readJson("data/pool.json", { version: 1, items: [] });
-    const have = new Set((seenState.seen || []).map(seenKey).filter(Boolean));
-    for (const [k, t] of newSeen) if (!have.has(k)) (seenState.seen ||= []).push({ k, t });
+    const seen = seenIndex(seenState.seen, now);
+    for (const k of served) if (!seen.has(k)) seen.add(k);
+    // Never prune here: this run only fetched the local feeds, so it cannot tell whether the cloud feeds
+    // still serve an old key.
+    seenState.seen = seen.entries(Infinity);
     const ids = new Set(pool.items.map((i) => i.id));
     for (const it of newItems) if (!ids.has(it.id)) { pool.items.push(it); ids.add(it.id); }
     for (const item of pool.items) {
@@ -186,8 +198,8 @@ async function main() {
       if (p) Object.assign(item, p); // an item the cloud pruned meanwhile is simply absent — fine
     }
     pool.updatedAt = new Date().toISOString();
-    await writeFile(join(ROOT, "data/seen.json"), JSON.stringify(seenState, null, 2) + "\n");
-    await writeFile(join(ROOT, "data/pool.json"), JSON.stringify(pool, null, 2) + "\n");
+    await writeJson("data/pool.json", pool); // before seen.json — see ingest.mjs
+    await writeJson("data/seen.json", seenState);
   }
 
   await applyAndWrite();
@@ -197,9 +209,10 @@ async function main() {
   for (let attempt = 1; attempt <= 3; attempt++) {
     git("add", "data/pool.json", "data/seen.json");
     let staged = true;
-    try { execFileSync("git", ["diff", "--cached", "--quiet"], { cwd: ROOT }); staged = false; } catch {}
+    try { execFileSync("git", ["diff", "--cached", "--quiet", "--", "data/pool.json", "data/seen.json"], { cwd: ROOT }); staged = false; } catch {}
     if (!staged) { log("nothing staged — skipping push"); return; }
-    git("commit", "-m", "ingest(local): substack + transcript supplement");
+    // Only these two files, whatever else happens to be staged in this checkout.
+    git("commit", "-m", "ingest(local): substack + transcript supplement", "--", "data/pool.json", "data/seen.json");
     if (gitTry("push", "origin", "HEAD:main")) { log("pushed"); return; }
     // main moved in the window (cloud run or browser sync). Never rebase the derived files —
     // rebuild on the fresh tip: move the branch, refresh ONLY pool/seen, re-apply, go again.

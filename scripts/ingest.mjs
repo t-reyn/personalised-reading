@@ -3,12 +3,12 @@
 // Zero dependencies (Node 20+ global fetch + stdlib). Usage:
 //   node scripts/ingest.mjs            fetch + update pool.json + seen.json
 //   node scripts/ingest.mjs --dry-run  fetch + report, write nothing
-import { readFile, writeFile } from "node:fs/promises";
 import { realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import zlib from "node:zlib";
+import { readJson as readJsonFile, readReplaceableJson, writeJson as writeJsonFile } from "./lib/json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DRY = process.argv.includes("--dry-run");
@@ -45,9 +45,8 @@ const PDF_TIMEOUT_MS = 15000;       // PDFs are bigger than pages; 8s isn't enou
 const PDF_MIN_WORDS = 150;          // below this the extraction is a failure, not a short document
 const PDF_MIN_LEGIBLE = 0.5;        // letters / total chars — see pdfToText
 
-const readJson = async (p, fallback) => {
-  try { return JSON.parse(await readFile(join(ROOT, p), "utf8")); } catch { return fallback; }
-};
+const readJson = (p, fallback) => readJsonFile(join(ROOT, p), fallback);
+const writeJson = (p, value) => writeJsonFile(join(ROOT, p), value);
 const log = (...a) => console.log(...a);
 const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
 
@@ -76,11 +75,14 @@ const tag = (block, name) => {
   const m = new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, "i").exec(block);
   return m ? decode(m[1]) : "";
 };
-// Atom <link href="..."/> vs RSS <link>text</link>
+// Atom <link href="..."/> vs RSS <link>text</link>. An Atom entry can list several links (replies, edit,
+// self, enclosure) in any order; the article is rel="alternate", which is also what no rel means.
 const linkOf = (block) => {
-  const href = /<link[^>]*\shref="([^"]+)"/i.exec(block);
-  if (href) return href[1];
-  return tag(block, "link");
+  const links = (block.match(/<link\b[^>]*>/gi) || [])
+    .map((l) => ({ href: /\shref=(["'])(.*?)\1/i.exec(l)?.[2], rel: /\srel=(["'])(.*?)\1/i.exec(l)?.[2] }))
+    .filter((l) => l.href);
+  const link = links.find((l) => !l.rel || l.rel === "alternate") || links[0];
+  return link ? decode(link.href) : tag(block, "link");
 };
 // YouTube channel feeds (https://www.youtube.com/feeds/videos.xml?channel_id=…) → tag items as video.
 const isYouTubeFeed = (u) => /youtube\.com\/feeds\/videos\.xml/i.test(u);
@@ -579,8 +581,34 @@ function daysSinceLastArticle(manifest, interestId) {
 // Author-facing pre-digested view of the pool: the freshest pending items per interest with trimmed
 // excerpts, plus recency signal. The author reads this small file instead of re-parsing all of
 // pool.json (only the excerpt is signal; the rest is bookkeeping), so cost stops scaling with pool size.
+// The dedup keys seen so far, as a Map of key → when. A key that is still being served has to stay
+// remembered, so has() refreshes a stamp once it is a month old (monthly, not every run, to keep the
+// committed diff small). Stamping only the FIRST sighting made every item forgotten after SEEN_TTL_DAYS
+// even while its feed still listed it, and the next run pooled it again as new.
+const SEEN_REFRESH_DAYS = 30;
+function seenIndex(entries, now) {
+  const ts = new Map();
+  for (const e of entries || []) {
+    if (typeof e === "string") ts.set(e, now); // legacy flat form
+    else if (e && typeof e.k === "string") ts.set(e.k, e.t || now);
+  }
+  let refreshed = 0;
+  const ageDays = (t) => (Date.parse(now) - Date.parse(t)) / 86400000;
+  return {
+    has(k) {
+      if (!ts.has(k)) return false;
+      if (ageDays(ts.get(k)) > SEEN_REFRESH_DAYS) { ts.set(k, now); refreshed++; }
+      return true;
+    },
+    add: (k) => ts.set(k, now),
+    refreshed: () => refreshed,
+    // An unparseable stamp gives NaN, which is never > the TTL, so the key is kept.
+    entries: (ttlDays = SEEN_TTL_DAYS) => [...ts].filter(([, t]) => !(ageDays(t) > ttlDays)).map(([k, t]) => ({ k, t })),
+  };
+}
+
 async function writePoolDigest(config, pool) {
-  const manifest = await readJson("data/manifest.json", { articles: [] });
+  const manifest = await readReplaceableJson(join(ROOT, "data/manifest.json"), { articles: [] });
   const groups = {};
   for (const it of pool.items) if (it.status === "pending") (groups[it.interest] ||= []).push(it);
   const interests = {};
@@ -603,7 +631,7 @@ async function writePoolDigest(config, pool) {
     };
   }
   const digest = { version: 1, generatedAt: new Date().toISOString(), interests };
-  await writeFile(join(ROOT, "data/pool-digest.json"), JSON.stringify(digest, null, 2) + "\n");
+  await writeJson("data/pool-digest.json", digest);
   log(`  wrote pool-digest.json — ${Object.keys(interests).length} interest(s)`);
 }
 
@@ -613,16 +641,7 @@ async function main() {
   const seenState = await readJson("data/seen.json", { version: 1, seen: [] });
   const pool = await readJson("data/pool.json", { version: 1, items: [] });
 
-  // seen.json dedup keys carry a timestamp so we can prune stale ones (it was an unbounded flat array,
-  // committed every run). Accept BOTH the legacy flat string form and the new [{k, t}] form on load;
-  // membership is still by key. `now` timestamps any legacy key + every newly-seen key.
-  const now = new Date().toISOString();
-  const seenTs = new Map();
-  for (const e of seenState.seen || []) {
-    if (typeof e === "string") seenTs.set(e, now);
-    else if (e && typeof e.k === "string") seenTs.set(e.k, e.t || now);
-  }
-  const seen = { has: (k) => seenTs.has(k), add: (k) => seenTs.set(k, now) };
+  const seen = seenIndex(seenState.seen, new Date().toISOString());
 
   let added = 0, fetched = 0, failed = 0;
   const freshlyAdded = [];
@@ -772,21 +791,19 @@ async function main() {
   log(`\n${fetched} feed(s) fetched, ${failed} failed, ${added} new pending item(s), ${enriched} enriched, ${pruned} pruned, ${pool.items.length} in pool${DRY ? " (dry-run — nothing written)" : ""}`);
   if (DRY) { log("  (dry-run: skipping pool-digest.json write)"); return; }
 
-  // Prune dedup keys not seen within the retention window, then persist the new [{k, t}] form. Keeps
-  // seen.json from growing without bound; membership semantics are unchanged (still keyed on k).
-  const seenCutoff = Date.now() - SEEN_TTL_DAYS * 86400000;
-  seenState.seen = [...seenTs.entries()]
-    .filter(([, t]) => { const ms = new Date(t).getTime(); return !Number.isFinite(ms) || ms >= seenCutoff; })
-    .map(([k, t]) => ({ k, t }));
+  // Drops keys no feed has served within the retention window, so seen.json cannot grow without bound.
+  // A feed that failed today could not refresh its keys, so they get one more refresh period first.
+  seenState.seen = seen.entries(failed ? SEEN_TTL_DAYS + SEEN_REFRESH_DAYS : SEEN_TTL_DAYS);
   pool.updatedAt = new Date().toISOString();
-  await writeFile(join(ROOT, "data/seen.json"), JSON.stringify(seenState, null, 2) + "\n");
-  await writeFile(join(ROOT, "data/pool.json"), JSON.stringify(pool, null, 2) + "\n");
-  const health = updateFeedHealth(await readJson("data/feed-health.json", { feeds: {} }), fetchResults, new Date().toISOString());
-  await writeFile(join(ROOT, "data/feed-health.json"), JSON.stringify(health, null, 2) + "\n");
+  // Pool before seen: if the second write never happens the items are offered twice, not lost.
+  await writeJson("data/pool.json", pool);
+  await writeJson("data/seen.json", seenState);
+  const health = updateFeedHealth(await readReplaceableJson(join(ROOT, "data/feed-health.json"), { feeds: {} }), fetchResults, new Date().toISOString());
+  await writeJson("data/feed-health.json", health);
   await writePoolDigest(config, pool);
 }
 
-export { parseFeed, parseKontent, isYouTubeFeed, isKontentFeed, capRoundRobin, itemTime, pdfToText, isLegible, trimPdfLead, fetchFeed, daysSinceLastArticle, updateFeedHealth, decode, rawInner, hash };
+export { parseFeed, parseKontent, isYouTubeFeed, isKontentFeed, capRoundRobin, itemTime, pdfToText, isLegible, trimPdfLead, fetchFeed, daysSinceLastArticle, updateFeedHealth, seenIndex, decode, rawInner, hash };
 
 // Run the pipeline only when invoked directly (node scripts/ingest.mjs), so tests can import
 // parseFeed without triggering a live fetch + file writes.

@@ -9,6 +9,7 @@
 //   node scripts/fetch-live.mjs            fetch + write data/live.json
 //   node scripts/fetch-live.mjs --dry-run  fetch + report, write nothing
 import { writeFile } from "node:fs/promises";
+import { realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,12 +38,20 @@ async function getJson(url, ms = 12000) {
   return res.json();
 }
 
+// Yesterday's close. meta.chartPreviousClose is the close before the chart's FIRST bar, so with range=2d
+// it is two sessions back and the "daily" change quoted to the writer covered two days.
+export function previousClose(result) {
+  const closes = (result?.indicators?.quote?.[0]?.close || []).filter((c) => c != null);
+  return closes.length >= 2 ? closes[closes.length - 2] : result?.meta?.chartPreviousClose ?? null;
+}
+
 async function fetchYahoo(it) {
   const j = await getJson(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(it.symbol)}?range=2d&interval=1d`);
-  const m = j?.chart?.result?.[0]?.meta;
+  const result = j?.chart?.result?.[0];
+  const m = result?.meta;
   if (!m || m.regularMarketPrice == null) throw new Error("no price in response");
   const price = m.regularMarketPrice;
-  const chg = changePct(price, m.chartPreviousClose ?? null);
+  const chg = changePct(price, previousClose(result));
   return {
     symbol: it.symbol, label: it.label, currency: m.currency || "", unit: it.unit || null,
     price: +Number(price).toFixed(it.dp),
@@ -88,4 +97,6 @@ async function main() {
   await writeFile(join(ROOT, "data/live.json"), JSON.stringify(out, null, 2) + "\n");
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}
