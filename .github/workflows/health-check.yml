@@ -1,8 +1,8 @@
 name: Health check
 
 # Daily integrity check of the generated site + state. Uses zero Claude/LLM budget.
-# Runs ~1.5h after the morning generate; if anything is broken or no fresh article
-# was produced, the job fails and GitHub emails the repo owner.
+# Runs ~1.5h after the morning generate; if anything is broken or the weekly
+# article is overdue, the job fails and GitHub emails the repo owner.
 on:
   schedule:
     # 22:30 UTC (8:30am AEST). MUST sit after the generate CATCH-UP cron (21:45 UTC), not just the
@@ -37,14 +37,5 @@ jobs:
           GIT_SSH_COMMAND="ssh -i ~/.ssh/cortex_state -o IdentitiesOnly=yes" \
             git clone --quiet --depth 1 git@github.com:t-reyn/cortex-state.git "$RUNNER_TEMP/cortex-state"
           cp "$RUNNER_TEMP/cortex-state"/data/*.json data/
-      # Ask the same question generate.yml asked this morning. If the reader is behind, today's
-      # missing article is the guard working, not the pipeline breaking — don't email about it.
-      - name: Is publishing paused by the backlog guard?
-        id: backlog
-        run: node scripts/backlog.mjs --github
-
       - name: Run integrity + freshness check
-        env:
-          HEALTH_REQUIRE_TODAY: "1"
-          HEALTH_PAUSED: ${{ steps.backlog.outputs.backlog_skip == 'true' && '1' || '0' }}
         run: node scripts/health-check.mjs

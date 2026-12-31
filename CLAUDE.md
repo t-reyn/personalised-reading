@@ -42,13 +42,14 @@ skills/GLOSSARY.md           glossary top-up contract (dev term of the day)
 scripts/
   generate-index.mjs    scan articles/ → build index.html, feed.xml, sitemap.xml, data/manifest.json
   ingest.mjs            fetch RSS per source → dedup (data/seen.json) → append to data/pool.json
+  cadence.mjs           weekly gate: is an issue due? (publish.minGapDays, zero tokens)
   pick-interest.mjs     cadence rule in code → data/digest-today.json (today's tab + one fallback)
   consume-pool.mjs      brief's used_item_ids → data/pool.json statuses (pending → used)
   quarantine.mjs        repair or delete today's drafts that the strict build would reject
   push-main.sh          race-safe push of the run's commit (rebuilds on the new tip, never rebases)
   merge-knowledge.mjs   add the run's new concepts to the state repo's current knowledge.json
   record-usage.mjs      both Claude steps' token counts → data/usage-log.jsonl (one row per run)
-  lib/                  shared zero-dep helpers (text, articles, feed, interests, brief, backlog)
+  lib/                  shared zero-dep helpers (text, articles, feed, interests, brief, cadence)
 data/
   config.json           interests (tabs), siteUrl, passThreshold, freshness, cadenceDays — single source of truth
   sources.json          feeds per interest (user-editable). Mostly RSS/Atom; a
@@ -80,13 +81,12 @@ authoring time, and the finished articles + synced state are what reach the phon
 never holds the profile. Cloud runs on the Claude subscription (no API key); keep them short (token
 limits). See `CLOUD_SETUP.md`.
 
-0. **Adaptive cadence gate** (`scripts/backlog.mjs`, deterministic + zero tokens). The run skips
-   entirely when `backlog.threshold` of the last `backlog.window` issues are still unread
-   (`data/config.json`, default 3 of 5) — writing daily into a backlog the reader isn't clearing
-   costs ~6.2M tokens a day to grow the pile. It resumes by itself once those issues are read, and
-   a `workflow_dispatch` always forces a run. A **rolling window**, deliberately, not a count of the
-   whole unread pile: on 2026-08-09 that pile was 37, so an absolute threshold would have paused
-   the product permanently. If `reading-state.json` is missing it writes rather than going quiet.
+0. **Weekly gate** (`scripts/cadence.mjs`, deterministic + zero tokens). The workflow checks every
+   morning and skips until `publish.minGapDays` (`data/config.json`, 7) have passed since the newest
+   issue, so there is one article a week and a failed run is retried the next morning. A
+   `workflow_dispatch` always forces a run. It ignores what has been read, deliberately: the
+   backlog guard it replaced (2026-08-09 to 2027-01-01) waited for reads that never came and
+   published nothing for almost five months.
 1. `node scripts/ingest.mjs` — refresh `data/pool.json` from feeds. Then
    `node scripts/fetch-live.mjs` — refresh `data/live.json` (keyless live market datapoints for
    grounding time-sensitive pieces; best-effort, never fatal).

@@ -502,7 +502,7 @@
     }
 
     if (!active.length) {
-      list.innerHTML = `<div class="empty"><div class="big">📭</div><p>${query ? "No articles match your search." : "Nothing here yet. New reading is written each morning."}</p></div>`;
+      list.innerHTML = `<div class="empty"><div class="big">📭</div><p>${query ? "No articles match your search." : "Nothing here yet. New reading is written once a week."}</p></div>`;
       updateToggles();
       return;
     }
@@ -520,7 +520,7 @@
       shelf("To read", buckets.normal) +
       shelf("Worth a review", buckets.review) +
       shelf("Locked until you learn the basics", buckets.blocked, { locked: true });
-    list.innerHTML = shelves || `<div class="empty"><div class="big">✓</div><p>${query ? "No unread articles match your search." : "You're all caught up. New reading is written each morning — your read articles live in Library."}</p></div>`;
+    list.innerHTML = shelves || `<div class="empty"><div class="big">✓</div><p>${query ? "No unread articles match your search." : "You're all caught up. New reading is written once a week — your read articles live in Library."}</p></div>`;
     bindCards(list);
     updateToggles();
   }

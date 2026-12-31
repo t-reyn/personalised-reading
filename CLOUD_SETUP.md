@@ -1,6 +1,6 @@
-# Cloud setup — daily writing without keeping your PC on
+# Cloud setup — weekly writing without keeping your PC on
 
-The site writes itself each morning via **GitHub Actions** on your **Claude subscription** (no API
+The site writes itself once a week via **GitHub Actions** on your **Claude subscription** (no API
 bill, no PC needed). Your phone just reads from GitHub Pages. One-time setup, ~10 minutes.
 
 ## What goes to the cloud (and what doesn't)
@@ -43,7 +43,7 @@ bill, no PC needed). Your phone just reads from GitHub Pages. One-time setup, ~1
    Then open your Pages URL and read today's issue. (Tune the cron time in
    `.github/workflows/generate.yml`, and `maxArticlesPerRun` / model to taste.)
 
-6. **Optional — daily Telegram nudge.** When these two secrets exist, the run ends by messaging you
+6. **Optional — Telegram nudge.** When these two secrets exist, the run ends by messaging you
    today's title + summary (`scripts/notify-telegram.mjs`); without them the step skips silently:
    - Message **@BotFather** on Telegram → `/newbot` → name it (e.g. "Cortex") → copy the token into a
      `TELEGRAM_BOT_TOKEN` secret.

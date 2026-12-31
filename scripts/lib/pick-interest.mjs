@@ -53,7 +53,7 @@ export function scoreInterests(interests = [], digestInterests = {}, { excludeId
 
 /**
  * The newest article's primary interest, by created_at (YYYY-MM-DD, so lexical compare is
- * chronological — same trick lib/backlog.mjs uses).
+ * chronological).
  * @param articles  manifest article records ({ id, interest, created_at })
  * @returns { interest, created_at } or null when there are none
  */

@@ -34,6 +34,7 @@ scripts/
   lib/render.mjs        the actual builders (buildIndexHtml, buildManifest, buildServiceWorker, feed)
   lib/{text,articles}.mjs, lib/*.test.mjs
   ingest.mjs            RSS/Atom → data/pool.json (browser UA, dedup via seen.json, per-interest cap)
+  cadence.mjs           weekly gate: is an issue due? (publish.minGapDays, zero tokens)
   pick-interest.mjs     cadence rule in code → data/digest-today.json (today's tab + one fallback)
   consume-pool.mjs      brief's used_item_ids → pool.json statuses (pending → used), post-publish
   record-usage.mjs      research + author token counts → one data/usage-log.jsonl row per run
@@ -85,6 +86,9 @@ Reshaped 2026-06-29 to be **profile-driven** rather than fixed-sources-per-topic
   helper; tab counts use unique-unread.
 - The **profile** (`data/profile.local.json`) is the steering wheel: per-interest mode/level/priority/
   want, plus goals + tone. The author reads it to choose topics, pitch, and write applied where asked.
+- **ONE article per WEEK since 2027-01-01** (`publish.minGapDays` = 7, gate in `scripts/cadence.mjs`). The
+  bullet below describes the daily era; its pick rule still applies, but `cadenceDays` values are now
+  relative weights, not real gaps.
 - **ONE article per day, chosen by cadence (2026-07-17).** The reader wasn't reading a 2/day feed, so
   `maxArticlesPerRun` = 1 and the freed budget goes into research + editing (bigger fetch budget, an
   11-point Editor pass incl. a "card test" — the title/summary must earn the open — and a mandatory
@@ -290,11 +294,11 @@ Reworked 2026-07-02 — reviews no longer resurface old articles; they're woven 
   `conceptLearntDue`, `REVIEW_INTERVALS`, and the Library "Review due" tier are all gone; Library now
   splits only into Learnt / Read.
 
-## How the daily run works — the split pipeline (2026-08-09)
+## How the run works — the split pipeline (2026-08-09)
 `.github/workflows/generate.yml` — cron `0 20 * * *` (6am AEST) + a 21:45 catch-up + manual dispatch:
 
 ```
-fetch cortex-state → guard (issue exists? reader behind?) → tests → ingest → fetch-live
+fetch cortex-state → guard (7 days since the last issue?) → tests → ingest → fetch-live
   → pick-interest.mjs        deterministic, 0 tokens  → data/digest-today.json
   → RESEARCH (Claude, WebFetch ON,  30 turns, 9m)     → data/brief-today.md
   → enforce research boundaries + check the brief
@@ -413,7 +417,7 @@ then regenerate. It MUST preserve (or update `app.js` in lockstep with) these lo
   push. `data/knowledge.json` is the usual rebase conflict (browser quiz commits) — keep BOTH sides
   (remote learnt-flags + your new concepts).
 - **health-check enforces** that every `concepts_taught`, `concepts_assumed`, and `concepts_reinforced`
-  id is registered in `knowledge.json` + freshness ≤ `HEALTH_FRESH_DAYS` (2).
+  id is registered in `knowledge.json` + freshness ≤ `publish.minGapDays` (override: `HEALTH_FRESH_DAYS`).
 - `data/pool.json` IS served on Pages (Discover needs it) even though it's in `deploy.yml`'s
   `paths-ignore` (ignore only affects which pushes TRIGGER deploy, not what's uploaded).
 - Shojin/SeatFlow note: a parallel session may hold port 4317 — use `reading2` (4319).

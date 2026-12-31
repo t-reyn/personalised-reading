@@ -1,13 +1,15 @@
 name: Generate
 
-# Writes today's issue on a schedule, billed to your Claude SUBSCRIPTION (no API key, no PC needed).
+# Writes one issue a week (data/config.json -> publish.minGapDays), billed to your Claude SUBSCRIPTION (no API key, no PC needed).
 # Kept short and bounded because headless OAuth tokens don't refresh mid-run (see CLOUD_SETUP.md).
 on:
   schedule:
+    # Checked daily, written weekly: the guard step below skips until an issue is due, so a failed
+    # run is retried the next morning instead of a week later.
     # 20:00 UTC = 6:00am AEST (Sydney). Adjust to taste.
     - cron: "0 20 * * *"
     # Catch-up: GitHub silently drops scheduled runs under load. A second attempt ~45min later
-    # re-authors only if today's issue is still missing (the guard step below short-circuits otherwise).
+    # re-authors only if the issue is still missing (the guard step below short-circuits otherwise).
     - cron: "45 21 * * *"
   workflow_dispatch: {}
 
@@ -42,7 +44,6 @@ jobs:
       #     cortex-state repo — they are no longer in this public checkout. Load-bearing: authoring
       #     personalisation and register-concepts read these, so a missing key HARD-FAILS the run
       #     (authoring blind would silently unpersonalise, and the knowledge push-back could clobber).
-      #     Runs BEFORE the guard because the backlog check below reads reading-state.json.
       - name: Fetch private state (cortex-state)
         env:
           STATE_DEPLOY_KEY: ${{ secrets.STATE_DEPLOY_KEY }}
@@ -57,31 +58,17 @@ jobs:
           cp "$RUNNER_TEMP/cortex-state"/data/*.json data/
           echo "state materialised from cortex-state"
 
-      # 0b. Guard. Two independent reasons to skip, both cheap and deterministic:
-      #     (1) today's issue already exists — makes the second (catch-up) cron a no-op;
-      #     (2) the reader is behind — see scripts/lib/backlog.mjs. Measured 2026-08-09: 22 of 70
-      #         articles read, 11 expired unread, last read a week earlier. Writing daily into a
-      #         backlog nobody clears burns ~6.2M tokens a day to grow the pile, so the run now
-      #         pauses when 3 of the last 5 issues are still unread and resumes by itself once
-      #         they're read. Tunable via config.json -> backlog.{window,threshold}.
-      #     workflow_dispatch always forces a run, bypassing both.
-      - name: Guard — skip if today's issue exists or the reader is behind
+      # 0b. Guard. Skips until publish.minGapDays (config.json) have passed since the newest issue. This
+      #     also makes the catch-up cron a no-op once the first one has published. It does not look at
+      #     what has been read: see scripts/lib/cadence.mjs for why.
+      #     workflow_dispatch always forces a run.
+      - name: Guard — skip unless an issue is due
         id: guard
         run: |
           skip=false
           if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
-            # Sydney date ONLY: issues are dated in AEST (the date step below pins the author to
-            # it). Checking the UTC date too would false-positive at the 20:00/21:45 UTC crons,
-            # where UTC is still "yesterday" and yesterday's issue of course exists.
-            d="$(TZ=Australia/Sydney date +%F)"
-            if ls articles/"$d"/*.html >/dev/null 2>&1; then
-              echo "today's issue already exists ($d) — skipping"
-              skip=true
-            fi
-            node scripts/backlog.mjs --github
-            if [ "$skip" != "true" ] && grep -q '^backlog_skip=true$' "$GITHUB_OUTPUT"; then
-              skip=true
-            fi
+            node scripts/cadence.mjs --github
+            if grep -q '^cadence_skip=true$' "$GITHUB_OUTPUT"; then skip=true; fi
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
           echo "syd=$(TZ=Australia/Sydney date +%F)" >> "$GITHUB_OUTPUT"

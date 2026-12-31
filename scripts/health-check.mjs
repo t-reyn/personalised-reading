@@ -1,22 +1,22 @@
 // Zero-LLM, zero-dependency integrity check for the generated site + state.
 // Exits non-zero on any problem so the GitHub Action fails and emails the owner.
-// Run: node scripts/health-check.mjs   (env: HEALTH_FRESH_DAYS default 2; HEALTH_REQUIRE_TODAY=1 to
-//                                       also require an article dated today, Sydney or UTC;
-//                                       HEALTH_PAUSED=1 when the backlog guard is intentionally
-//                                       holding publishing — see below)
+// Run: node scripts/health-check.mjs   (env: HEALTH_FRESH_DAYS overrides the allowed age of the newest
+//                                       article; default is publish.minGapDays from config.json)
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { minGapDays } from "./lib/cadence.mjs";
 
 const ROOT = process.cwd();
-// NOT `Number(x) || 2` — that maps HEALTH_FRESH_DAYS=0, the STRICTEST setting, to the default.
+const readConfig = () => {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, "data/config.json"), "utf8"));
+  } catch {
+    return {};
+  }
+};
+// NOT `Number(x) || default` — that maps HEALTH_FRESH_DAYS=0, the STRICTEST setting, to the default.
 const FRESH_RAW = process.env.HEALTH_FRESH_DAYS;
-const FRESH_DAYS = FRESH_RAW && Number.isFinite(Number(FRESH_RAW)) ? Number(FRESH_RAW) : 2;
-const REQUIRE_TODAY = process.env.HEALTH_REQUIRE_TODAY === "1";
-// Since the adaptive cadence guard (2026-08-09) a missing article is often CORRECT: generate.yml
-// skips when the reader is behind. Without this flag every paused day would email a false failure,
-// which is how you train someone to ignore the alert that matters. Integrity checks still run —
-// only the two freshness assertions stand down, because they carry no signal while paused.
-const PAUSED = process.env.HEALTH_PAUSED === "1";
+const FRESH_DAYS = FRESH_RAW && Number.isFinite(Number(FRESH_RAW)) ? Number(FRESH_RAW) : minGapDays(readConfig());
 const HARDEN_FROM = "2026-07-02"; // stricter source/length/spelling rules apply to articles created on/after this
 const problems = [];
 const notes = [];
@@ -25,10 +25,8 @@ const fail = (m) => problems.push(m);
 const ok = (m) => notes.push(m);
 const warn = (m) => warnings.push(m);
 
-// today's date (YYYY-MM-DD) in a given IANA zone — used to accept either the Sydney or the UTC date
-// around the day boundary, so a run straddling midnight isn't flagged as stale.
-const dateIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-const TODAY = new Set([dateIn("Australia/Sydney"), dateIn("UTC")]);
+// Issues are dated in AEST, so their age is counted from the Sydney date.
+const SYDNEY_TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 // Readable body text of an article: prefer the <article> region (falls back to full doc), drop
 // script/style blocks and comments, strip tags, decode nothing (word counts don't need it), collapse
@@ -153,23 +151,13 @@ if (manifest && Array.isArray(manifest.articles)) {
     }
   }
 
-  // 6. Same-day freshness (opt-in): after the morning run, at least one article should carry today's
-  //    date (Sydney or UTC, for the transition). A hard fail so a silently-skipped run is caught.
-  if (REQUIRE_TODAY && !PAUSED) {
-    const hasToday = arts.some((a) => TODAY.has(a.created_at));
-    if (hasToday) ok(`same-day freshness OK — an article is dated ${[...TODAY].join(" or ")}`);
-    else fail(`no article dated today (${[...TODAY].join(" or ")}) — today's run may have been skipped`);
-  } else if (PAUSED) {
-    ok("publishing paused by the backlog guard — a same-day article is not expected");
-  }
-
-  // 7. Freshness: the newest article should be recent, or the morning run likely failed.
+  // 6. Freshness: an issue is due every publish.minGapDays, and a failed run is retried each morning, so
+  //    an article older than that means the weekly run failed on its due day and again since.
   const newest = arts.map((a) => a.created_at).filter(Boolean).sort().pop();
   if (!newest) fail("no article has a created_at date");
   else {
-    const ageDays = Math.floor((Date.now() - new Date(newest + "T00:00:00Z").getTime()) / 86400000);
-    if (ageDays > FRESH_DAYS && !PAUSED) fail(`newest article is ${ageDays} days old (> ${FRESH_DAYS}) — the daily generator may be failing. Newest: ${newest}`);
-    else if (ageDays > FRESH_DAYS) ok(`newest article ${newest} is ${ageDays}d old — expected while publishing is paused`);
+    const ageDays = Math.round((Date.parse(`${SYDNEY_TODAY}T00:00:00Z`) - Date.parse(`${newest}T00:00:00Z`)) / 86400000);
+    if (ageDays > FRESH_DAYS) fail(`newest article is ${ageDays} days old (> ${FRESH_DAYS}) — the weekly generator may be failing. Newest: ${newest}`);
     else ok(`freshness OK — newest article ${newest} (${ageDays}d old)`);
   }
 

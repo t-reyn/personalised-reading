@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Send the day's issue as a Telegram message — the daily nudge for a one-article-a-day product.
+// Send the day's issue as a Telegram message — the nudge for a one-article-a-week product.
 // Called by generate.yml after Pages deploy (so the link is live). Zero-dep, and best-effort by
 // design: the workflow treats a failure here as non-fatal because the issue has already shipped.
 //   Usage: node scripts/notify-telegram.mjs [YYYY-MM-DD]     (defaults to today in Sydney)
