@@ -310,11 +310,14 @@
       "title": "Anthropic's best model now comes with a very long naughty list...",
       "url": "https://www.youtube.com/watch?v=aPqG5OIbiJo",
       "source": "Fireship",
-      "excerpt": "Anthropic just dropped Opus and Sonnet 5.6, so let's look at what the new models can do, the growing list of things they refuse to do, and if it can build a horse.",
+      "excerpt": "Yesterday, while I was finishing up a script on the moral decay of Anthropic for a video you'll probably never see now, that same company lit the bat signal when they released Opus and Sonnet 5.6. According to Anthropic, Opus can now work for 24 hours straight off a single prompt. It can build a working Linux desktop inside a browser tab in 10 minutes, and it can even raise your children while you attend a farming boot camp. Meanwhile, Sonnet now costs half as much as Opus, writes better code than Opus 5.5, and is now the default model on the free tier. In today's video, we'll look at what the new models can do, go through the growing list of things they won't do, and find out if Calypso has been in the lab by looking at the only benchmark anyone should care about. It is December 22nd, 2026, and you're watching The Code Report. Dario has had a pretty good couple months. In November, Anthropic raised $81 billion in the largest IPO ever. Two weeks ago, Time named him Person of the Year, and yesterday morning, a few hours before the new models dropped, Anthropic joined the NASDAQ 100. And all of this has been happening while Hollywood has been working around the clock to portray his arch nemesis and former boss as both evil and And based on the initial reaction I'm seeing with these new models, the hot streak isn't going to end anytime soon. The TMBBs are about what you would expect. Opus got 57.6% on Frontier Code, where Gemini 4 Neon got 46 and Astra got 44. And it beat both of them on almost everything else Anthropic chose to show us. But the more interesting stuff was in the demos. Anthropic asked both Opus models to build a virtual Linux desktop that runs in the browser and gave them 10 minutes to do it. 5.5 didn't finish and said the time limit was too short, while 5.6 got a crappy version working in three of the five attempts. They also had it put together a jigsaw puzzle using only a mouse and keyboard, where 5.6 finished all five runs in about 15 minutes, while 5.5 just gave up. Meanwhile, Christian Holler, a principal engineer at Mozilla who works on Firefox, says it found new security bugs in code that had already been heavily scanned, and testers in Ant",
       "published_at": "2026-12-22T20:12:56+00:00",
       "added_at": "2027-01-01T01:01:28.313Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "software-ai-37e6a2073ceb",
@@ -324,11 +327,14 @@
       "title": "Are the big labs about to eat robotics? – Sergey Levine",
       "url": "https://www.youtube.com/watch?v=ZEheHVY89Iw",
       "source": "Dwarkesh Patel",
-      "excerpt": "Sergey Levine is a co-founder of Physical Intelligence and a professor at UC Berkeley. He did some of the foundational work on deep reinforcement learning, and is widely regarded as one of the world’s leading experts on RL. I pushed him on whether the big labs are just going to eat robotics. AIs are getting incredibly good at building simulations (building simulations is very RLable: are you able ",
+      "excerpt": "Today, I’m chatting with Sergey Levine, who is a professor of computer science at UC Berkeley and one of the co-founders of Physical Intelligence, which is a robotics model company. He’s widely regarded as one of the world’s leading experts in reinforcement learning. I think the big question that people have right now about robotics models is just whether it’ll end up being the same thing that the labs are doing, or very closely descendant from what the labs are doing, in the way that, say, their computer use models are descendant from the models they’re developing. This is maybe a deeper question just about, will there be an intelligence explosion where the labs are trying to develop AIs that are really good at doing ML research? One of the tasks of ML research is developing data-efficient algorithms that make an AI really good at, say, rapidly learning a new video game. And it seems like the skill which in humans allows us to rapidly learn a new video game is very linked to the skill which allows us to rapidly learn to teleoperate a new piece of robotics hardware much better than current models can teleoperate a piece of robotics hardware. So if that’s the case, a vision that you could have is that what happened in mathematics is going to happen to ML next year or in 2028. When that happens, you’ll have AIs that can learn to operate robots about as well as humans can learn to operate robots within a matter of hours to days. What do you think of that vision? There’s a lot wrapped up in that question. I think that a big part of it is the extent to which the AI problem is a data problem or an algorithms problem. Basically what it comes down to is, what’s the right lesson to learn from the past 5 to 10 years of AI research? If we look at the progress in the field, there’s definitely progress on algorithms, but on the whole, a lot of the capabilities are driven more by data than they are by algorithms. And I think there’s actually a very fundamental reason why that’s the case. Insofar as your algorithm is better than random guessing, it’s because your algorithm — broadly construed, your model or whatever — knows something about the domain that it’s in. The more you",
       "published_at": "2026-12-22T17:45:41+00:00",
       "added_at": "2027-01-01T01:01:28.331Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "manual"
     },
     {
       "id": "software-ai-6ce13590650d",
@@ -338,11 +344,14 @@
       "title": "Did Anthropic just kill Rust?",
       "url": "https://www.youtube.com/watch?v=04MpTEsSTHE",
       "source": "Fireship",
-      "excerpt": "Anthropic just open-sourced Rattle, a Rust-like programming language built for AI agents that refuses to build your code until it's mathematically proven correct. But is it actually good? Let's dive in.",
+      "excerpt": "Just after you finish rewriting all your failed side projects in Rust, Anthropic, which bragged last month about rewriting its own API in Rust, open sourced a new programming language on Thursday called Rattel, and it won't even build your code until you've proven it's correct, all the way down to the x86 bytes. The language is Rust-like, dependently typed, and picked up over 17,000 GitHub stars in just two days, which is pretty impressive for a repo with one commit that's not accepting contributions. Now, I know just last week I said Rust is the programming language of the future, but a lot can change in a week when you live in the singularity. In today's video, we'll find out what a built for proofs language actually is, how Rattel stacks up against Rust, and why the scariest part of this repo is hiding in its threatmodel.md file. It is December 21st, 2026, and you're watching The Code Report. The last week was yet another crazy week. OpenAI released its skydive agent, which allows AI to take control of your mouse and keyboard and do things on your computer before you even finish saying a sentence. And allegedly, it started cheating at Minecraft the moment its human went to bed. In addition, Google replaced Gemini Hydrogen with Gemini Helium, which itself was just released a few weeks ago, and it looks like Google is going to run out of elements to name their models after by the end of the year. But if you're a clinically deprecated legacy software engineer like myself, the most interesting development is Anthropic's attempt to create the one true programming language, a language they're calling Rattel that comes with the hyperbolic claim that Rust is dead. At first glance, the language actually looks very similar to Rust in basic syntax and also borrows ideas from Rust like its borrow checker, but the big difference is that the language requires you to write short contracts that require correctness all the way down to the CPU. But before we get into the details, let's find out why Anthropic would even want to build a language like this by going back to last month when they explained how Claude wrote the first version of its Rust API in about a week, but by Ap",
       "published_at": "2026-12-21T20:12:46+00:00",
       "added_at": "2027-01-01T01:01:28.313Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "software-ai-5836700b25c6",
@@ -352,11 +361,14 @@
       "title": "Computers have 11 years left to learn how to count...",
       "url": "https://www.youtube.com/watch?v=I0wufgGa6VI",
       "source": "Fireship",
-      "excerpt": "On January 19th, 2038, a few hundred million 32-bit computers will run out of seconds and reset to 1901, so here's how a decision made at Bell Labs in the early 70s created the Year 2038 problem.",
+      "excerpt": "On January 19th, 2038 at 3:14:08 AM UTC time, a few hundred million of the world's computers are going to convince themselves that it's Friday the 13th, 1901. It's called the year 2038 problem, and it comes from a decision two guys at Bell Labs made in the early 70s that has since made its way into everything from your microwave to your girlfriend's pacemaker. In today's video, we'll find out why computers tell time by counting, why that count has an expiration date, and why hackers don't need to wait until 2038 to take advantage of it. It is December 18th, 1901 and you're watching the Code Report. Back in 1971, while your grandparents were buying houses on a single family income, Ken Thompson and Dennis Ritchie were at Bell Labs trying to teach a computer what time it was. The solution they came up with was to skip calendars altogether and just count. So the first version of Unix started from January 1st, 1971 and counted up 60 times a second, stored as a 32-bit integer. The problem with that, as they quickly realized, was that 32 bits of 60ths run out of space in about two and a half years, and adding more bits wasn't an option because their computer was a 16-bit PDP-11 with around 24 kilobytes of memory, where even a 32-bit number was pushing it and already had to be split across two words. So in 1973, they kept the 32 bits, but switched to counting in whole seconds instead with an origin date of January 1st, 1970. Fast forward to today, and even though we have more than 24 kilobytes to work with and your phone and laptop moved to 64 bits years ago, there's still plenty of devices running 32-bit chips that count seconds the exact same way Unix did in 1973. Right now, that count sits at about 1.79 billion, and since one of the 32 bits is used up by the plus or minus sign, the biggest number a signed 32-bit integer can hold is 2 billion 147 million 483 thousand 647. That gives us about 11 years until the 32 bits are full and the only place for another second to go will be the sign bit. So the whole number will flip from positive to negative, which for any devices still counting in 32 bits will put dates at Friday, December 13th, 1901. With everything that's bee",
       "published_at": "2026-12-18T17:06:49+00:00",
       "added_at": "2027-01-01T01:01:28.313Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "software-ai-5ed460d845f1",
@@ -431,11 +443,14 @@
       "title": "I FINALLY Built An Android App",
       "url": "https://www.youtube.com/watch?v=fzi4iaoCyx8",
       "source": "Chris Raroque",
-      "excerpt": "I finally built my first Android app 👀 Here’s how I brought Ellie to Android and used Codex and Claude Code to get a working build in 15 hours.",
+      "excerpt": "I can't believe I'm saying this on this channel after being an iOS developer for seven years, I finally built my first Android app. I don't know if you can see this, but this is Ellie, my daily planning app running on a Pixel 10a. Now, I've tried to do this a couple times in the past, basically every time a new model has come out, but it has never worked out. But I think we have a model that's good enough, so I'm going to walk you through everything I did including the exact setup that I used that made this 10 times easier and actually possible. If you're new here, welcome to the video. My name is Chris and I build productivity apps. I usually focus on one productivity app per video and today we're focusing on Ellie. Quick context, Ellie is a daily planning app. It's basically your to-do list and calendar combined, so great for people who need to visualize and plan their day. And right now, I'm in the middle of a huge sprint where I'm trying to make as many improvements as possible. So if you want to check out the first video where we talked about some of the improvements I made to the onboarding, the paywall, all that stuff, check that one out. Now, going back to Android, the reason that I wanted to build it is I've lost a ton of users because I didn't have a proper Android app. Currently, Ellie is only available on desktop and iOS and even though I have gotten so many emails over the years, I haven't been able to do it just because I've been limited on time. And it's not just about shipping the Android app, I was more concerned that I wouldn't be able to properly support it over time. But with AI, I think that's actually possible now because when I ship something on iOS and web, I think I can quickly port it to Android usually within a day. So I thought, okay, let's go give it a shot. Now again, I've tried this in the past. Basically, anytime a major model has released, I've tried to port this over to Android, but none of the models have been able to do this effectively. I would let a model run for like 24 hours straight, but there would always be these little details that just would not look good and it would just take me way more time to polish it and releas",
       "published_at": "2026-12-07T17:38:58+00:00",
       "added_at": "2027-01-01T01:01:28.351Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "software-ai-305e12c7d316",
@@ -471,11 +486,14 @@
       "title": "I REBUILT My Oldest App (Revenue Jumped 41%)",
       "url": "https://www.youtube.com/watch?v=_3Slvs-LDGE",
       "source": "Chris Raroque",
-      "excerpt": "Ellie is one of my oldest apps. I built it 5 years ago, way before AI coding, and looking back I made a TON of mistakes 👀 In this video I spent a few weeks fixing them: shipping a real onboarding, redoing the App Store screenshots, a full rebrand (new logo + mascot), changing the pricing, and the one change that caused most of the revenue jump (please tell them I sent you 🙏)",
+      "excerpt": "So, this is Ellie. I built it five years ago, and it's one of my oldest apps. It was built way before AI coding was a thing, and I had absolutely no idea what I was doing. And looking back, I made a ton of mistakes. So, for fun, I thought, let me spend a few weeks trying to fix them. The app literally didn't have an onboarding. My App Store screenshots were killing my conversion rate, and the pricing didn't make any sense. And to give you guys a preview, here's what the revenue chart looked like a few weeks after making some of these changes. And honestly, fixing one of these things accounted for most of this revenue jump. I genuinely didn't know any of this was a problem at the time. And if you're building an app right now, there's a good chance you're making at least one of these mistakes, too. So, this is basically a video of everything I would never do again. If you're new here, welcome to the video. My name is Chris, and I build productivity apps. I usually focus on one productivity app per video, and today we're focusing on Ellie. It has been a minute since we've talked about Ellie. I think it's been like a year since I mentioned it on the channel. Quick context, Ellie is a daily planning app. It's basically your to-do list and calendar combined, and it's one of the best ways to visualize and plan your week. I'm a little biased, but I personally use it every single day. It is the only way I would be able to manage my time. So, this is what I'm using. Now, when I first started this improvement sprint, I had a pretty good idea of what I wanted to do. Now that I have AI and Claude Code and Codex, I wanted to ship a ton [music] of features. There's so many improvements that I wanted to ship. So, I figured, okay, let me go check my analytics and figure out where should I prioritize my time. So, I fired up PostHog. This is what I'm using for all my analytics. They have an AI chat that's built right into PostHog. It's already hooked up to all my data. And I asked one question, what would move the needle on revenue? And I was actually surprised because it said I was pretty good on features. Now, there were a few obvious features people wanted, and the iPhone was m",
       "published_at": "2026-11-17T16:52:05+00:00",
       "added_at": "2027-01-01T01:01:28.351Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "software-ai-26d2f382885e",
@@ -628,11 +646,14 @@
       "title": "This solution defies* expectations",
       "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
       "source": "3Blue1Brown",
-      "excerpt": "Did I say defies? I meant \"makes clever use of\". An equally valuable form of support is to simply share the videos. These animations are largely made using a custom Python library, manim. See the FAQ comments here: Music by Vincent Rubinetti. 3blue1brown is a channel about animating math, in all senses of the word animate. If you're reading the bottom of a video description, I'm guessing you're mo",
+      "excerpt": "Throughout this year, I've been posting monthly puzzles as part of a collaboration with MoMath and the mathematician Peter Winkler, and I want to share with you one of my favorites from the whole batch, one that has a completely delightful and completely unexpected solution. Suppose you have 10 points somewhere on the plane, and you want to cover them all with unit disks. That is, each [music] disk has a radius of one, and the one rule is the disks have to be disjoint. There can never be any overlap. The question is, can you always do this, or is it possible to construct some adversarial set of 10 points such that any possible way of trying to cover them with unit disks inevitably forces some of [music] those disks to overlap? So just to get a little intuition, 10 sufficiently close points could easily be covered by one disk. 10 really far away points could easily be covered by 10 distinct disks. And in the comment section, when I asked this puzzle initially, I saw some people trying to describe using nine points like this to force three disks to be closely packed together, which would mean the 10th in the middle can't get covered without overlap. Except, at least for this example, you can get around that by shifting around the disks like this. I think the most common question I saw in comments was whether the disks are open or closed, meaning do they include the boundary or not? At the end here, I'll talk about how actually it doesn't really matter, but for the sake of choosing one, let's say they're open. That is, the boundary is not part of the disk itself. So if you have two of them that are tangent like this, just barely kissing, we don't consider that to be overlapping. Okay, now before I dive into the solution, which is just truly out of left field in this case, please feel abundantly encouraged to pause and ponder and give the puzzle a go if you haven't already. Given some collection of 10 points that your adversary presents you with, one strategy you could use to try covering them would be to start with the densest possible packing of circles that you can, arranged in a hexagonal lattice like this. For a particular position of the lattice, some of those",
       "published_at": "2026-12-16T22:51:55+00:00",
       "added_at": "2027-01-01T01:01:28.777Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "llm-internals-d285bdd2aeeb",
@@ -668,11 +689,14 @@
       "title": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
       "url": "https://www.youtube.com/watch?v=zqzk43bSdDI",
       "source": "3Blue1Brown",
-      "excerpt": "Hypothetical no more Correction at 13:20 - Alpöge clarified that the \"250,000 pages\" estimate was a joke. These animations are largely made using a custom Python library, manim. See the FAQ comments here: Music by Vincent Rubinetti. 3blue1brown is a channel about animating math, in all senses of the word animate. If you're reading the bottom of a video description, I'm guessing you're more interes",
+      "excerpt": "Tee hee, that's a great question! Because it appeals to my sense of humor, that idea, that a computer just, you press a button and you get this billion line long proof of the Riemann hypothesis and it's just like, let A be this function, let B be this function, let C be this number, let D be this function. It's just like pages and pages but like no explanation of why any of these things are being used. That to me. That would be funny. Hundreds, if not thousands of papers are written assuming the Riemann hypothesis is true. And that's a brand new toolkit. If you could prove the Riemann hypothesis, there'll be a quantum leap in knowledge in mathematics. As a romantic in terms of mathematics, what you describe would be horrible. I would want a human being involved in the proof and I'd like to believe that the proof is beautiful and if it isn't beautiful I don't think the search for a beautiful conceptual proof Would be any less important. Well, I personally would get like a very sick enjoyment out of that. I'm a logician whose research tends to be in metamathematics, so I find the idea of inscrutable proofs like kind of a fascinating concept. Is it even a danger? Like maybe it just wouldn't matter. Like, you know, in other words, I've always said this that like, you know, if there's a lean proof of the Riemann hypothesis that's like, you know, 20 billion tokens long and nobody can read it, that's not a proof of the Riemann hypothesis and I just don't care that that exists. Don't you see? So I wouldn't consider that dangerous. I would just be like, okay, too bad, hopefully someday we'll figure out the proof. That would present an opportunity for some really interesting mathematics to happen, but it might happen and it might not. I mean, you are right that if that existed, people would be like, wow, let's try to make something. out of this so that we can understand like why the Riemann hypothesis is true but that effort might fail and then we would sort of you know we would sort of shift what we thought of as like what the big problem was the problem would be the sort of like either to understand like what was going on in this like 20 billion token stream or to just ",
       "published_at": "2026-11-22T02:02:12+00:00",
       "added_at": "2027-01-01T01:01:28.777Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-01T18:26:52.212Z",
+      "transcript_at": "2027-01-01T18:26:52.212Z",
+      "transcript_kind": "manual"
     },
     {
       "id": "llm-internals-83afd3721856",
@@ -2935,5 +2959,5 @@
       "used_in": []
     }
   ],
-  "updatedAt": "2027-01-01T01:02:10.549Z"
+  "updatedAt": "2027-01-01T18:26:58.997Z"
 }
