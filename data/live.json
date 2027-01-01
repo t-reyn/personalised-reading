@@ -1,80 +1,80 @@
 {
   "version": 1,
-  "updatedAt": "2026-08-08T20:18:25.102Z",
-  "asOf": "9 Aug 2026, 6:18 am AEST",
+  "updatedAt": "2027-01-01T01:02:11.241Z",
+  "asOf": "1 Jan 2027, 12:02 pm AEST",
   "markets": [
     {
       "symbol": "^AXJO",
       "label": "ASX 200",
       "currency": "AUD",
       "unit": null,
-      "price": 9263.6,
-      "changePct": 0.39,
-      "display": "9,263.6 (+0.4%)"
+      "price": 8994.5,
+      "changePct": -0.9,
+      "display": "8,994.5 (-0.9%)"
     },
     {
       "symbol": "^GSPC",
       "label": "S&P 500",
       "currency": "USD",
       "unit": null,
-      "price": 7757.6,
-      "changePct": 0.44,
-      "display": "7,757.6 (+0.4%)"
+      "price": 7265.6,
+      "changePct": -0.9,
+      "display": "7,265.6 (-0.9%)"
     },
     {
       "symbol": "AUDUSD=X",
       "label": "AUD/USD",
       "currency": "USD",
       "unit": null,
-      "price": 0.7071,
-      "changePct": 0.2,
-      "display": "0.7071 (+0.2%)"
+      "price": 0.6478,
+      "changePct": 0.1,
+      "display": "0.6478 (+0.1%)"
     },
     {
       "symbol": "GC=F",
       "label": "Gold",
       "currency": "USD",
       "unit": "USD/oz",
-      "price": 4399.7,
-      "changePct": 3.72,
-      "display": "4,399.7 (+3.7%)"
+      "price": 3588.9,
+      "changePct": 1.56,
+      "display": "3,588.9 (+1.6%)"
     },
     {
       "symbol": "CL=F",
       "label": "WTI",
       "currency": "USD",
       "unit": "USD/bbl",
-      "price": 78.18,
-      "changePct": 1.15,
-      "display": "78.18 (+1.2%)"
+      "price": 80.64,
+      "changePct": 5.61,
+      "display": "80.64 (+5.6%)"
     },
     {
       "symbol": "^VIX",
       "label": "VIX",
       "currency": "USD",
       "unit": null,
-      "price": 14.9,
-      "changePct": -1.65,
-      "display": "14.90 (-1.7%)"
+      "price": 17.69,
+      "changePct": 5.17,
+      "display": "17.69 (+5.2%)"
     }
   ],
   "crypto": [
     {
       "id": "bitcoin",
       "label": "Bitcoin",
-      "aud": 92027,
-      "usd": 65035,
-      "changePct": 0.17,
-      "display": "A$92,027 (+0.2%)"
+      "aud": 75997,
+      "usd": 49225,
+      "changePct": -4.09,
+      "display": "A$75,997 (-4.1%)"
     },
     {
       "id": "ethereum",
       "label": "Ethereum",
-      "aud": 2715.41,
-      "usd": 1918.98,
-      "changePct": 0.14,
-      "display": "A$2,715 (+0.1%)"
+      "aud": 2459.49,
+      "usd": 1593.08,
+      "changePct": -3.18,
+      "display": "A$2,459 (-3.2%)"
     }
   ],
-  "summary": "ASX 200 9,263.6 (+0.4%) · S&P 500 7,757.6 (+0.4%) · AUD/USD 0.7071 (+0.2%) · Gold 4,399.7 (+3.7%) · WTI 78.18 (+1.2%) · VIX 14.90 (-1.7%) · Bitcoin A$92,027 (+0.2%) · Ethereum A$2,715 (+0.1%)"
+  "summary": "ASX 200 8,994.5 (-0.9%) · S&P 500 7,265.6 (-0.9%) · AUD/USD 0.6478 (+0.1%) · Gold 3,588.9 (+1.6%) · WTI 80.64 (+5.6%) · VIX 17.69 (+5.2%) · Bitcoin A$75,997 (-4.1%) · Ethereum A$2,459 (-3.2%)"
 }

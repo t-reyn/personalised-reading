@@ -4,7 +4,15 @@
     <title>Cortex</title>
     <link>https://t-reyn.github.io/personalised-reading/</link>
     <description>A reading list that writes itself, and learns what you know.</description>
-    <lastBuildDate>Tue, 11 Aug 2026 06:31:46 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:04:50 GMT</lastBuildDate>
+    <item>
+      <title>A language model hides most facts across many neurons, and only famous ones get a tidy home</title>
+      <link>https://t-reyn.github.io/personalised-reading/articles/2027-01-01/a-model-hides-most-facts-in-shared-neurons.html</link>
+      <guid isPermaLink="true">https://t-reyn.github.io/personalised-reading/articles/2027-01-01/a-model-hides-most-facts-in-shared-neurons.html</guid>
+      <category>llm-internals</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>In a 550B-parameter model, about half of famous people&#39;s birth years sit in one neuron, but obscure people&#39;s years are spread over dozens or hundreds. Here is why.</description>
+    </item>
     <item>
       <title>Oil Stopped Pricing the Hormuz War Months Ago</title>
       <link>https://t-reyn.github.io/personalised-reading/articles/2026-08-09/oil-stopped-pricing-the-hormuz-war-months-ago.html</link>
@@ -396,14 +404,6 @@
       <category>software-ai</category>
       <pubDate>Sat, 04 Jul 2026 00:00:00 GMT</pubDate>
       <description>Retrieval-augmented generation depends on one mechanism to decide what counts as relevant: turning meaning into vectors you can measure the distance between. Here&#39;s how that works, and where it lives in a Next.js/Supabase stack.</description>
-    </item>
-    <item>
-      <title>Aperture, ISO, and the Shutter Speed Rule Unique to Video</title>
-      <link>https://t-reyn.github.io/personalised-reading/articles/2026-07-03/exposure-triangle-for-video.html</link>
-      <guid isPermaLink="true">https://t-reyn.github.io/personalised-reading/articles/2026-07-03/exposure-triangle-for-video.html</guid>
-      <category>videography</category>
-      <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
-      <description>The three controls that expose every shot — and the one rule, specific to video, that photography tutorials rarely mention.</description>
     </item>
   </channel>
 </rss>

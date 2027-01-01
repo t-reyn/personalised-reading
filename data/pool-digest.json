@@ -1,642 +1,697 @@
 {
   "version": 1,
-  "generatedAt": "2026-08-08T20:18:23.584Z",
+  "generatedAt": "2027-01-01T01:02:10.560Z",
   "interests": {
     "software-ai": {
-      "days_since_last_article": 5,
+      "days_since_last_article": 151,
       "items": [
         {
-          "id": "software-ai-a07de9ea8c64",
-          "title": "8 Predictions for the Era of Continual Learning",
-          "excerpt": "I've explained elsewhere why I think actual continual learning is needed. I don't think you can have AIs that perform whole jobs as competently as humans if they are forced to just write markdown files from session to session. Just to give an illustrative example, imagine if this is the way that…",
-          "url": "https://www.youtube.com/watch?v=iewm45atodE",
-          "kind": "video",
-          "source": "Dwarkesh Patel"
-        },
-        {
-          "id": "software-ai-ff1f5ee38ebe",
-          "title": "Decoupling in Software Architecture Moves Complexity",
-          "excerpt": "What happens when someone clicks the Place Order button? To the end user, it is pretty simple. It is a button click. But in a large system, there can be a lot going on behind that button. We have to save the order, record the payment, charge the customer’s credit card, reserve inventory, send a……",
-          "url": "https://codeopinion.com/decoupling-in-software-architecture-moves-complexity/",
+          "id": "software-ai-5f91ff083220",
+          "title": "What PostgreSQL has to say about 2027",
+          "excerpt": "This has been a great - really great - year. AI has risen, Postgres 19 has been delayed, and we stand to expect 2027 to be one of the most seismic... oh, who am I kidding :) Let's just ask Postgres what 2027 actually looks like. Every built-in object has a hardcoded Object Identifier (OID) and 2027…",
+          "url": "https://boringsql.com/posts/postgres-2027/",
           "kind": "article"
         },
         {
-          "id": "software-ai-5ecaf210235d",
-          "title": "Making navigations instant in v0",
-          "excerpt": "The case study behind Instant Navigations in Next.js 16.3, and how we made v0's navigations instant using tests and a coding agent.",
-          "url": "https://nextjs.org/blog/making-v0-navigations-instant",
-          "kind": "article"
-        },
-        {
-          "id": "software-ai-c76199b8d875",
-          "title": "The DISTINCT in your COUNT",
-          "excerpt": "Here is a query that shows up in every analytics workload: SELECT count ( DISTINCT user_id) FROM events; It looks like the cheapest possible thing: count the distinct users. On a machine with cores to spare you would expect Postgres to throw a few parallel workers at it, the way it does for almost…",
-          "url": "https://boringsql.com/posts/distinct-in-your-count/",
-          "kind": "article"
-        },
-        {
-          "id": "software-ai-e50a58537850",
-          "title": "The safest way to store Bitcoin was just hacked...",
-          "excerpt": "As if last year hasn't been hard enough on the holdlers, last week what used to be the safest way to store Bitcoin turned out to be the fastest way to lose it when Cold Card, a securityobsessed airgapped Bitcoin hardware wallet, was hacked. The bad news is that a lot of people lost a lot of money…",
-          "url": "https://www.youtube.com/watch?v=2X2V3xv_jik",
+          "id": "software-ai-82bb13e606e8",
+          "title": "Anthropic's best model now comes with a very long naughty list...",
+          "excerpt": "Anthropic just dropped Opus and Sonnet 5.6, so let's look at what the new models can do, the growing list of things they refuse to do, and if it can build a horse.",
+          "url": "https://www.youtube.com/watch?v=aPqG5OIbiJo",
           "kind": "video",
           "source": "Fireship"
         },
         {
-          "id": "software-ai-eeefc66cb440",
-          "title": "Why smarter AI models could drive up compute prices 10x",
-          "excerpt": "Today I want to talk about what the compute situation for the labs will look like over the next few years. For the last three consecutive years, Anthropic's revenue has 10x'd year over year, and it's likely to do so again this year. They ended last year with nine billion in revenue. I think they'll…",
-          "url": "https://www.youtube.com/watch?v=oZBGAuANX6I",
+          "id": "software-ai-37e6a2073ceb",
+          "title": "Are the big labs about to eat robotics? – Sergey Levine",
+          "excerpt": "Sergey Levine is a co-founder of Physical Intelligence and a professor at UC Berkeley. He did some of the foundational work on deep reinforcement learning, and is widely regarded as one of the world’s leading experts on RL. I pushed him on whether the big labs are just going to eat robotics. AIs…",
+          "url": "https://www.youtube.com/watch?v=ZEheHVY89Iw",
           "kind": "video",
           "source": "Dwarkesh Patel"
         },
         {
-          "id": "software-ai-064f3c89661b",
-          "title": "How I Make Apps FEEL 10x Better (5 examples)",
-          "excerpt": "The number one question I've been getting is how do I make my apps feel so good to use? If you're new here, welcome to the video. My name is Chris and I build productivity apps. I've been doing this for years and I'm finally making the video that you guys have been asking for, which is everything I…",
-          "url": "https://www.youtube.com/watch?v=MXLF8b15GhQ",
+          "id": "software-ai-5ed460d845f1",
+          "title": "Deprecating webpack support as Next.js moves to Turbopack",
+          "excerpt": "Next.js 17 will remove webpack support in early 2027, making Turbopack the sole bundler in Next.js. Next.js 16 LTS is extended through late 2028.",
+          "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack",
+          "kind": "article"
+        },
+        {
+          "id": "software-ai-d3af3b9d37a2",
+          "title": "Architecture Decision Records: Code Is the What, Not the Why",
+          "excerpt": "I don’t care if we’re talking about AI agents or humans. You’re bound to make the same mistakes in your system that you did in the past because you don’t know the reasoning behind the decisions that were made. I’ve been reading a lot of posts recently where people feel like ADRs (Architecture…",
+          "url": "https://codeopinion.com/architecture-decision-records-ai-agents/",
+          "kind": "article"
+        },
+        {
+          "id": "software-ai-67cfa13093c2",
+          "title": "I FINALLY Built An Android App",
+          "excerpt": "I finally built my first Android app 👀 Here’s how I brought Ellie to Android and used Codex and Claude Code to get a working build in 15 hours.",
+          "url": "https://www.youtube.com/watch?v=fzi4iaoCyx8",
           "kind": "video",
           "source": "Chris Raroque"
         },
         {
-          "id": "software-ai-bf7280b6ee49",
-          "title": "Software Factories, Light and Dark",
-          "excerpt": "A software factory is harnessing loops at scale - the system that builds your software instead of you. You can run the loop with humans in it (light factory) or you can ignore the humans (dark factory) and let those agents scope, build and ship code, without anyone really reading the details. But…",
-          "url": "https://addyosmani.com/blog/software-factories/",
+          "id": "software-ai-1e7cbf675aa0",
+          "title": "Test/verification technique effectiveness with Astra",
+          "excerpt": "When we looked at how well agents used test/verification techniques in August 1 , we saw that GPT-5.6 Sol generally did what you might call a caricature of various techniques when asked to use a technique or library such as TDD, QuickCheck, Lean 4, etc.; not specifying any particular test method…",
+          "url": "https://danluu.com/astra-testing/",
+          "kind": "article"
+        },
+        {
+          "id": "software-ai-fccabe30e41d",
+          "title": "Brownfield Agentic Engineering",
+          "excerpt": "What it takes to run agents in a codebase older than the team",
+          "url": "https://addyosmani.com/blog/brownfield-agentic-engineering/",
+          "kind": "article"
+        }
+      ]
+    },
+    "llm-internals": {
+      "days_since_last_article": null,
+      "items": [
+        {
+          "id": "llm-internals-7e12399281ec",
+          "title": "unkernel",
+          "excerpt": "unkernel unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that…",
+          "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+          "kind": "article"
+        },
+        {
+          "id": "llm-internals-0e2fb3ce7262",
+          "title": "The State of LLMs 2026: What Changed, What Worked, and What’s Next - Ahead of AI | Sebastian Raschka, PhD",
+          "excerpt": "The State of LLMs 2026: What Changed, What Worked, and What’s Next &nbsp;&nbsp; Ahead of AI | Sebastian Raschka, PhD",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1GZ2s2b3hBcUw1enNfOGFFSWFrbnJjRkdwcmR2VzMzdlo0RGd3UXdVU1Jfd0haYzEyQTc5RTZnd1dLQnIwT1BEenU0S2d1QU1VTV9fbXVsYThUMEFRLTBmSzNncmhRN1pOSXFZc0ZvZw?oc=5",
+          "kind": "article"
+        },
+        {
+          "id": "llm-internals-6c7cbcec4d6b",
+          "title": "How many neurons does a model use to store someone’s birthday?",
+          "excerpt": "Some facts have an interpretable neuron, but many can’t be understood by looking at one neuron at a time.",
+          "url": "https://transformer-circuits.pub/2026/birthyears/index.html",
+          "kind": "article"
+        },
+        {
+          "id": "llm-internals-4ac99c3138c3",
+          "title": "This solution defies* expectations",
+          "excerpt": "Did I say defies? I meant \"makes clever use of\". An equally valuable form of support is to simply share the videos. These animations are largely made using a custom Python library, manim. See the FAQ comments here: Music by Vincent Rubinetti. 3blue1brown is a channel about animating math, in all…",
+          "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+          "kind": "video",
+          "source": "3Blue1Brown"
+        },
+        {
+          "id": "llm-internals-2bc4a920b1b3",
+          "title": "Harness Engineering for Self-Improvement",
+          "excerpt": "The concept of recursive self-improvement (RSI) dates back to I. J. Good (1965) , where he defined an &ldquo;ultraintelligent machine&rdquo; as a system that can surpass humans in all intellectual activities and design better machines to improve itself. Yudkowsky (2008) used the phrase…",
+          "url": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+          "kind": "article"
+        },
+        {
+          "id": "llm-internals-ef9bcbbf64ae",
+          "title": "After Orthogonality: Virtue-Ethical Agency and AI Alignment",
+          "excerpt": "Preface This essay argues that rational people don’t have goals, and that rational AIs shouldn’t have goals. Human actions are rational not because we direct them at some final ‘goals,’ but because we align actions to practices [1] : networks of actions, action-dispositions, action-evaluation…",
+          "url": "https://thegradient.pub/virtue-ethics-ai-alignment/",
+          "kind": "article"
+        },
+        {
+          "id": "llm-internals-68c476333683",
+          "title": "How I use LLMs",
+          "excerpt": "The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life. Links Educational Use Licensing This…",
+          "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+          "kind": "video",
+          "source": "Andrej Karpathy"
+        },
+        {
+          "id": "llm-internals-a1ca79cb7ea7",
+          "title": "Common pitfalls when building generative AI applications",
+          "excerpt": "As we’re still in the early days of building applications with foundation models, it’s normal to make mistakes. This is a quick note with examples of some of the most common pitfalls that I’ve seen, both from public case studies and from my personal experience. Because these pitfalls are common, if…",
+          "url": "https://huyenchip.com//2025/01/16/ai-engineering-pitfalls.html",
           "kind": "article"
         }
       ]
     },
     "design": {
-      "days_since_last_article": 6,
+      "days_since_last_article": 152,
       "items": [
         {
-          "id": "design-cca24c420fe1",
-          "title": "How to Decide When an AI Tool Is Worth Keeping",
-          "excerpt": "Pressure to adopt AI isn't evidence that a tool helps. The PROVE framework tests one tool against one task and produces a provisional decision you can defend.",
-          "url": "https://www.nngroup.com/articles/prove-framework/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-          "kind": "article"
-        },
-        {
-          "id": "design-7cf0d610a05c",
-          "title": "Dogfooding vs. QA vs. User Research",
-          "excerpt": "Dogfooding, or using your own products internally, helps catch bugs, but it can't replace user research: your team knows too much to represent real users.",
-          "url": "https://www.nngroup.com/articles/dogfooding/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-          "kind": "article"
-        },
-        {
-          "id": "design-56ea303de204",
-          "title": "How Baseline Can Help You Ship Less JavaScript",
-          "excerpt": "The gap between “you need a library for this” and “the browser does this” keeps closing. A practical guide to auditing your dependencies and finding what the web platform can now handle for you.",
-          "url": "https://smashingmagazine.com/2026/08/how-baseline-can-help-ship-less-javascript/",
-          "kind": "article"
-        },
-        {
-          "id": "design-265c66f9c3d1",
-          "title": "What Star Trek got wrong about AI (so far)",
+          "id": "design-6e4aeba187c6",
+          "title": "Gems, games and guilt: my year of Duolingo",
           "excerpt": "",
-          "url": "https://uxdesign.cc/what-star-trek-got-wrong-about-ai-so-far-a60029fa1f1c?source=rss----138adf9c44c---4",
+          "url": "https://uxdesign.cc/gems-games-and-guilt-my-year-of-duolingo-dbb677a000bb?source=rss----138adf9c44c---4",
           "kind": "article"
         },
         {
-          "id": "design-eb62bc5d20f2",
-          "title": "Small Joys And Big Adventures (August 2026 Wallpapers Edition)",
-          "excerpt": "Whether you’re enjoying some well-earned time off this August or are jumping headfirst into a new project, how about some new desktop wallpapers to accompany you on all those big and small adventures the month might bring? Well, we’ve got you covered!",
-          "url": "https://smashingmagazine.com/2026/07/desktop-wallpaper-calendars-august-2026/",
-          "kind": "article"
-        },
-        {
-          "id": "design-509c0f7939fa",
-          "title": "The Hard Path Everyone Avoids (That Leads to Success)",
-          "excerpt": "I have a huge challenge niching down. >> Most people try to serve too many people and when you serve too many people you serve no one. I find that almost everybody that I know with exception of a very small percent, the more specialized they become, the more successful they become. See, I like…",
-          "url": "https://www.youtube.com/watch?v=axkrL7UOxVw",
+          "id": "design-66f0b8c7fa0c",
+          "title": "The Childhood Skill That Makes You More Valuable",
+          "excerpt": "If you're feeling stuck in your business, it's probably not your skills. It's the way you were taught to think. Somewhere between childhood and adulthood, you learned there's only one right answer to every problem. That thinking gets you conventional results, and it limits the solutions you can…",
+          "url": "https://www.youtube.com/watch?v=eAzYeJsu56U",
           "kind": "video",
           "source": "The Futur"
         },
         {
-          "id": "design-1983b6f4a405",
-          "title": "Demo video of my most ambitious product",
-          "excerpt": "Everybody, what's up? In this video, I'm going to be showing you the software I've been working on for the past like 2 years or so called Fusion Q. And it's live ball tracking and projection all-in-one meant for home use and pool halls and all that good stuff. And it's for people who are serious…",
-          "url": "https://www.youtube.com/watch?v=_UYUAaAfvdA",
-          "kind": "video",
-          "source": "DesignCourse"
+          "id": "design-eb0a76b346a0",
+          "title": "Manual Vs. Automated Accessibility Testing: Where Each One Failed Me",
+          "excerpt": "Prioritizing accessibility benefits everyone, from people with and without disabilities to businesses and the wider community. Testing plays a key role in making that happen. Here’s what manual and automated accessibility testing can do, where each falls short, and why combining the two helps…",
+          "url": "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/",
+          "kind": "article"
         },
         {
-          "id": "design-57ce63087203",
-          "title": "The Twisted Psychology Behind Top 1% Apps",
-          "excerpt": "Not sure if you noticed, but some of today's most addictive [music] and explosively growing products make you feel seen. Like showing you the exact month you'll meet your soulmate. Or your face scored out of 10. Some even make you feel like they know who you really are. And while most of it is kind…",
-          "url": "https://www.youtube.com/watch?v=nQKWYmrixCU",
+          "id": "design-f2c17f9de4f6",
+          "title": "Top 10 UX Videos of 2026",
+          "excerpt": "The videos published in 2026 that were most popular at launch",
+          "url": "https://www.nngroup.com/articles/top-videos-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+          "kind": "article"
+        },
+        {
+          "id": "design-dbff95a1acb5",
+          "title": "How Good Apps Trick Your Brain Into Coming Back",
+          "excerpt": "If this is your first video: I'm Tim. What we do: we design full products end to end. New iOS and web apps built from scratch, redesigns of live products, and the onboarding, paywalls and retention flows that turn users into revenue. I also make videos here on how the best apps are designed and why…",
+          "url": "https://www.youtube.com/watch?v=7yFNQmlJlPc",
           "kind": "video",
           "source": "Tim Gabe"
+        },
+        {
+          "id": "design-983b8a8feae4",
+          "title": "Why You Should Hide Your Optional Form Fields",
+          "excerpt": "Do you have optional fields on your form? If so, consider hiding them. Optional fields are less important than required ones, so they shouldn’t distract users. However, they often steal the user’s focused attention and slow down their time to complete a form. Focused attention is the ability to…",
+          "url": "https://uxmovement.com/forms/why-you-should-hide-your-optional-form-fields/",
+          "kind": "article"
+        },
+        {
+          "id": "design-e9889fd8d740",
+          "title": "Creating Beveled Corners with “corner-shape”",
+          "excerpt": "The new “corner-shape” CSS property is incredibly useful, but if we really want to get the most out of it, we need to use some surprisingly-sophisticated tricks. In this post, I’ll share how I’ve used this new property to create a retro-sci-fi aesthetic with diagonal corners everywhere. 📐",
+          "url": "https://www.joshwcomeau.com/css/bevel-corners/",
+          "kind": "article"
+        },
+        {
+          "id": "design-2c00e7034edf",
+          "title": "FAST Video Voice Dubbing in Multiple Languages with ElevenCreative",
+          "excerpt": "In this video I take a FusionCue demo I'd already made and dub it into Spanish, Tagalog and Vietnamese with ElevenLabs Dubbing, still in my own voice. Then I: The music and sound effects were generated in ElevenCreative, so they're cleared for commercial use in every version. Voice, voice cloning…",
+          "url": "https://www.youtube.com/watch?v=plM_uqendqM",
+          "kind": "video",
+          "source": "DesignCourse"
         }
       ]
     },
     "indie-income": {
-      "days_since_last_article": 2,
+      "days_since_last_article": 148,
       "items": [
         {
-          "id": "indie-income-db10a63de5eb",
-          "title": "Why Robotics Still Isn't Solved - But Could Be Soon | YC Paper Club",
-          "excerpt": "This week's Paper Club is all about robotics. Every year for the last decade, someone has promised that the era of robotics is just around the corner. But we're still waiting. So we gathered a bunch of the top researchers working in AI and robotics to present the latest findings on where we are and…",
-          "url": "https://www.youtube.com/watch?v=myDCd0hNqQU",
+          "id": "indie-income-dbc9b6fa4e61",
+          "title": "A Big Year for SaaStr AI: What We Got Done in 2026. Revenue Up 60%, 30 Agents Cut to 21, and 81% New Sponsors",
+          "excerpt": "Last December I ended this post with “More AI agents. More automation. More leverage.” I got the first one wrong. Our agent count hit 30, and we finish 2026 with 21. Six of them carry most of the load. We got a lot more done with fewer. Here’s what we shipped, what worked, and what... Continue…",
+          "url": "https://www.saastr.com/a-big-year-for-saastr-ai-what-we-got-done-in-2026-revenue-up-60-30-agents-cut-to-21-and-81-new-sponsors/",
+          "kind": "article"
+        },
+        {
+          "id": "indie-income-09e57e8b52df",
+          "title": "Many of You Are Refounding Your Company in Early 2027. That’s Great. But You’re Very, Very Late.",
+          "excerpt": "In the past 60 days, more founders and CEOs have said they’re “refounding” their company than in the prior two years combined. Q1 2027 board decks have a new slide, a new strategy offsite, a new AI agent product, and new pricing. Good. It’s the right decision. But be honest about the calendar. You…",
+          "url": "https://www.saastr.com/many-of-you-are-refounding-your-company-in-early-2027-thats-great-but-youre-very-very-late/",
+          "kind": "article"
+        },
+        {
+          "id": "indie-income-5e82a23d67a9",
+          "title": "French founders are rich on paper but prefer not to spend their money because of taxes",
+          "excerpt": "",
+          "url": "https://levels.io/french-founders-prefer-not-spending",
+          "kind": "article"
+        },
+        {
+          "id": "indie-income-2931f00d32d0",
+          "title": "Solo founder generates 1.8 billion won in sales in one week…AI rewrites the rules of business success - 머니투데이",
+          "excerpt": "Solo founder generates 1.8 billion won in sales in one week…AI rewrites the rules of business success &nbsp;&nbsp; 머니투데이",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FVk9tZE1GcXh0ckVjbDlkVHBvdF9vTy1OOWMxcGZRaHhFdWFLYTAtd3NKS2lOVEg2V3dXUU9sYnVsU0R3d3lVeEJQM3RPV2ZjWVU3Ym1rLTZCZHFxWDRUczBVbG1KZllXZUZrZ1F3?oc=5",
+          "kind": "article"
+        },
+        {
+          "id": "indie-income-e4e00fa1cfa5",
+          "title": "3 Founder Journeys From Taipei To Silicon Valley",
+          "excerpt": "At Startup School Taipei, YC General Partner Jon Xu sat down with Adeel and Al Yang and Jeff Chang to talk about the three founder's paths that led them to go through Y Combinator and create successful businesses.",
+          "url": "https://www.youtube.com/watch?v=I0FtrWmzwQg",
           "kind": "video",
           "source": "Y Combinator"
         },
         {
-          "id": "indie-income-eb63118516f3",
-          "title": "Max Hodak: Average Is Not Good Enough",
-          "excerpt": "Science is building a retinal implant that restores vision to people who have gone blind. One patient has already used it to read a 300-page novel. Building a company like that requires a lot more than getting the technology right. At Startup School 2026, Science CEO Max Hodak explains how the…",
-          "url": "https://www.youtube.com/watch?v=Xc4klGbq8v8",
-          "kind": "video",
-          "source": "Y Combinator"
-        },
-        {
-          "id": "indie-income-aec2009da539",
-          "title": "Careem super app revenue rises but losses deepen - Arabian Gulf Business Insight | AGBI",
-          "excerpt": "Careem super app revenue rises but losses deepen &nbsp;&nbsp; Arabian Gulf Business Insight | AGBI",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdTNUNzk5QUQwSTNjRHliUkF4dzdhdjdXZ3oyUlQtTVpYaFZzUzNYeEJqSmNzaU5CX3kyeGVZNlc2TVlGOFppcm1uUEJNNGRxX1JSU0J1bjNUVm1nT2pxQ0hHZ3FXcVBKVFoxYlo0b1F0NndETGRsQlFqeXJsX2dfdm5jUlRwMDlXbUo0?oc=5",
+          "id": "indie-income-009d9537b391",
+          "title": "Holiday lets are no longer a side project - Bridging & Commercial",
+          "excerpt": "Holiday lets are no longer a side project &nbsp;&nbsp; Bridging & Commercial",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQaEZWREdfdXB0Y3JMcC1XdEw4N1hON2JFZVRhTFltUjB0MFp6bjZ4VmF2LTcySFNDRGxKZUFmZ1lYa05aaHlYWWtUbWRRVjhHSVdkTXdpeEdVMGltR2YycGEyYWZhcFhuYTVwNm9rWFNOdEFkbGdCcG5NM2lKa3J3eC0xNA?oc=5",
           "kind": "article"
         },
         {
-          "id": "indie-income-073a1fdd6d66",
-          "title": "APP: Revenue up 53% year-over-year, with strong growth in gaming and consumer verticals - TradingView",
-          "excerpt": "APP: Revenue up 53% year-over-year, with strong growth in gaming and consumer verticals &nbsp;&nbsp; TradingView",
-          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOR1lFTlVBOG9ueUVmZFpENlZtRGJVblM5cEF0OE1QcWVJSThZTkhfeXZYaXBPbVFMb0dlbGZTcHN4bkZqdmQ1cmw3SVpTRUlHUjVnLUhoWVRXS0ctMmhPYUdNc0ZSMFlEVEJxc0VJcENvTU5NMWZBS3RMNWs3cFk2RjRUcmNyR000alhlSkpLcDNvTmxZV3BMRmN3eWVDTGQ5VlA1ampxSGdndkM4RnFqelVCcTFKc3lOV0cxRjJ0QlV2aVhnRVlhNkp5Snp3Z0R6N0hFOFhhQ3U2bjR5VldWVXRsVHVIbF93TmVPMVlLTzZORExzVGg1YnZlTVBPYVli?oc=5",
-          "kind": "article"
-        },
-        {
-          "id": "indie-income-5c743fe80c99",
-          "title": "This CPO regrets that product management exists | Tom Verrilli (CPO of Whatnot)",
-          "excerpt": "As tech companies scaled, somewhere along the line, this HR ratio of a pod popped into being. Every time you hire six engineers, you add a designer, you add a PM. Hiring so many PMs infantilizes the engineers and the designers who are perfectly capable of making good decisions, but just never had…",
-          "url": "https://www.youtube.com/watch?v=ruvis-VWg2s",
+          "id": "indie-income-4d32fb26e7cd",
+          "title": "Why AI is silently making everyone a creator | Inside the next creator economy",
+          "excerpt": "Suno is one of the fastest-growing consumer businesses of all time and one of the most under-the-radar success stories in AI. Jack Brody is its chief product officer, leading product, design, growth, and data science. Before Suno, he spent a decade at Snap, starting as a product designer and going…",
+          "url": "https://www.youtube.com/watch?v=jYb8SDka3aw",
           "kind": "video",
           "source": "Lenny's Podcast"
         },
         {
-          "id": "indie-income-32b3cb9a9aa1",
-          "title": "How Anthropic builds products like Claude Code before the AI models are ready | Dianne Penn",
-          "excerpt": "In 2023 when I started, nobody said anthropic and claude and coding in the same sentence. >> I want to go back to the beginning of anthropic. I remember dealing, man, these guys have no chance. OpenAI is so far ahead. >> At the time, I saw people were starting to use these models not just for code…",
-          "url": "https://www.youtube.com/watch?v=tivaWTTVRhY",
-          "kind": "video",
-          "source": "Lenny's Podcast"
-        },
-        {
-          "id": "indie-income-4be1513a2e28",
-          "title": "I built a website that brings in 6 figures in passive income. Here are my best tips on getting started. - Business Insider",
-          "excerpt": "I built a website that brings in 6 figures in passive income. Here are my best tips on getting started. &nbsp;&nbsp; Business Insider",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcTNoOC04MTB4eEZVN0FKaEd6aEVBV0hZZlcydzlyS3RfZDE4ZW5jbGZQRXplVkdrbUY3QWF1VDAxSks3c2g5ZlhaRkhSbVh3VGVHTlo5NlBxRmRhaHNFVWVfZTNjN0toUnMzdkdaZ0pJNG1CZHNrLTVRYXRtU3BGSEI0Q3JLWVNjQ0E?oc=5",
-          "kind": "article"
-        },
-        {
-          "id": "indie-income-84564995da2d",
-          "title": "Patch Needs You Kingstowne And Rose Hill! Become A Newsletter Curator - Patch",
-          "excerpt": "Patch Needs You Kingstowne And Rose Hill! Become A Newsletter Curator &nbsp;&nbsp; Patch",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQemhlMUV1cFN2YjBISHYtZ3JrT3NvWG1BY0FsOWVTYjZaQ2xhOHk0aHcwNWFHZXBLNUdQbVRQUGJXaVppZUJCZk40THcyaF91ZlhYSjRkSktZb2psMksxVTR3S18zN1ZlWWNRMTRJRnhWay1DODZFeTgxQ1hXOUdGa0hPSHVTR0lSeV91SjFnYU5fLTAxZndCQ29rRFV0MFhsUkE?oc=5",
+          "id": "indie-income-43822508a950",
+          "title": "Multiagent coding is the future",
+          "excerpt": "Multiagent coding is as large an advance over agentic coding as agentic coding was over chatbots.",
+          "url": "https://www.kalzumeus.com/2026/11/25/multiagent-coding-is-the-future/",
           "kind": "article"
         }
       ]
     },
     "mortgage-broking": {
-      "days_since_last_article": 4,
+      "days_since_last_article": 150,
       "items": [
         {
-          "id": "mortgage-broking-d1313ee0dc67",
-          "title": "Auto Loan Refinancing: How to Lower Monthly Payments in 2026 - News and Statistics - IndexBox",
-          "excerpt": "Auto Loan Refinancing: How to Lower Monthly Payments in 2026 - News and Statistics &nbsp;&nbsp; IndexBox",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORGFabml0eDZNQ0YxLXVvNURoWF8zNVktUnQ5WjVmUEcwNGUtbFY2WUxkRXVTWUpXVmpsRW1FT1VBeGh2S051ZHQteGhCcF9DckhPRWlsWFVMajZXNDhnY3dSNG5RWDY3dlBqSEFPWU9jRUwzR2dRRExHaGpWWk4xYmV5dDI2bXVOS1B6MUZLNjRJQWIxdU1qMU8tcw?oc=5",
+          "id": "mortgage-broking-57b9f8a8d975",
+          "title": "Appointments to the Payments System Board",
+          "excerpt": "The Reserve Bank of Australia welcomes the announcement by the Treasurer of appointments to the Payments System Board.",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-35.html",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-45d448d21b13",
-          "title": "Auto loan refinancing: How it works and when it could save you money - Fox Business",
-          "excerpt": "Auto loan refinancing: How it works and when it could save you money &nbsp;&nbsp; Fox Business",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNN0kycUtQZzZCMl9HX0R6UGszSHhlVmhOMXI5ZHdkMkVqejJveVJjM09KZ0R2UjktRE9xXzd2Mjg5WTBkdVJjRHN0dTd2bm1CNjc5aVlIUzBRUi1Kd1pPRlRhSTNpWnk1d2c5bldjeVY3NldIcHU0VklwOHFIRGxqUlhlSXNfeGdwTnJ3UHp6LWNJTVNZaDZZRdIBngFBVV95cUxNS3lKUGVyb2llN3RnZ1hnYUd6UTVfRWxfLVpWTW1mZUxEdWk1SGJab1JoeWdSLTJCaHd0WFIzUmtwQW5QZlQ5dkNmUk9MNHhaTmtsWDFUTU9EUjJ2UlBCdGtoQy0xSEV5cW53cDJOQW9ya0tTRGFjc1diWkF1dU1lZlE3OUIzQkN3VXAxYTk4bFJBWWpjOVZSenpranpOUQ?oc=5",
+          "id": "mortgage-broking-bf0cfdf4df4b",
+          "title": "Criterium Energy Announces Agreements in Principle with New and Existing Lenders to Support Debt Refinancing - Yahoo! Finance Canada",
+          "excerpt": "Criterium Energy Announces Agreements in Principle with New and Existing Lenders to Support Debt Refinancing &nbsp;&nbsp; Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQXF2NEdVQ3g3RzNXeFRXcTVlQnZOM3IxMDdNSlRkbE1SMzR5UnJ2Z2F5b1pqcEszVTNvSlp2S040OWVQSVJGcjd1X1VHa1FsaUtnU0Zhckt3cTRNTF9vajBPZGdvUDk3MVBHdW1HZXZibFdQM1pIRWdZTFktcXRWSmR3WlV5ZFZ4TmNRVzFwNkhsTWZGMVk3c3hiN3o?oc=5",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-3c9184974442",
-          "title": "Three steps to protect your home loan from a falling market - SMH.com.au",
-          "excerpt": "Three steps to protect your home loan from a falling market &nbsp;&nbsp; SMH.com.au",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcDJOUTVyeEY1SlV3RGJmV3YtdDV0dzdabXF5ZXYyREhMWGJMSE45SVYtWG5EQm4xd2UxbG9wNEYzQTlueEx6eDIwZEZrMTFSV1VOMTc4OVlHeXRQMGpJN2I2d1dXVGFkNTgxOVZFcXA2VzNjWDhVNHZhVHlVVzNvbmVMSG1qcXBzVmtBanBGdnlVOUYxMGxaV0FXd0F3Qk5CQXowZGwwaFRiUDdCUVRuUndYZDIyMTZWQmZweW5vUnRuQXdoWmdvZ01nSUE?oc=5",
+          "id": "mortgage-broking-4d7173fe5c53",
+          "title": "Broker Details - MFAA | Mortgage and Finance Association of Australia - Mortgage and Finance Association of Australia",
+          "excerpt": "Broker Details - MFAA | Mortgage and Finance Association of Australia &nbsp;&nbsp; Mortgage and Finance Association of Australia",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1fWEQ4dVN0aWVDTFNkSkxMVzZtSEE2dEtJcmNqZG96akt5Q1hfR3Zlc2VRYVd6ZGlSSHdPMnE0Tk5Yb2pJUXZkVzk3eHk2aGdLMk43eEJVQXFFU05DQkRIcTlYZ010QQ?oc=5",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-dc7a4a08ba1f",
-          "title": "Olympian and HGP's Centre Court PBSA refinancing revealed at £75m - PBSA News",
-          "excerpt": "Olympian and HGP's Centre Court PBSA refinancing revealed at £75m &nbsp;&nbsp; PBSA News",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObDltVEd0LVBrYjE5RUVRUXRxSGoxLUxaRno2STFCcXMzbjdmbG5kZzRSU3psTi1heDB4aHB2bFFHQ0hBc3dOWkttSE1oaDl2WlJvQ1F3eFVhVmt1ZC0wekxPTzhuOEVBSDJzY29zOHN6MWhRLXc4eVNJQUxJd29DZnRWX083Qjd4ZTZWLW5pb0huZHZFb19QQUp1bw?oc=5",
+          "id": "mortgage-broking-7550634c7daa",
+          "title": "Close the Loop (ASX:CLG) Completes Its Citi Refinancing After a Business Reset - Kalkine",
+          "excerpt": "Close the Loop (ASX:CLG) Completes Its Citi Refinancing After a Business Reset &nbsp;&nbsp; Kalkine",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeEZfWFVvVzVFc3dfenJhS0VaMnR1Qmt5WEdJZzk4QzgyeXltTTcwRWhTaE1vRFNwUXNEdUhwZDc1bWlBdTdlV3FOdHROTHhtZTZaTmgydVZtNG81SEV3MkhsX0VFY0lwb3ozV3NmSVpfSFp2ZFdnbVdRbHBybWllS2pMcVJqaTdSTUhtRzh4YTNSNjNKb2dMSnVhZk1zeEhJblBCWF9veGVobjIyVmkwRTgwMUVpdlE?oc=5",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-d067edf29873",
-          "title": "Settlements swell for Mortgage Choice as REA pushes AI - Broker Daily",
-          "excerpt": "Settlements swell for Mortgage Choice as REA pushes AI &nbsp;&nbsp; Broker Daily",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUjZucHZFbG16UWlpZEtkdm5xVGtzdDEyZlFjR2VpYThVVzlMVUVBRXhGb19IdkZzd2diZ1NYd0tQWGhFdmZ2Vm5qR2pQU0xTUFNTVzdtZVhOZDc0Y0NOX2RDdUZERzYyUGtoNDA2X1BCWTVkU1lQajM4MVVndlluZTdIQjhDcXM1NHFyX1BGNFlLanYtZ3pEYmhB?oc=5",
+          "id": "mortgage-broking-9a373b549363",
+          "title": "Cyber breach compromises almost 5k people’s data as loan platform shuts down - Broker Daily",
+          "excerpt": "Cyber breach compromises almost 5k people’s data as loan platform shuts down &nbsp;&nbsp; Broker Daily",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTHFRQjNYa1pSdXZzTUpHcmx1TkI5ZnpNd2ZFQkI2WjZVTkF3VUphX211UU1ZX3ljX1dSSjdhUWlSdDd2dXI4azc0YmVGM3dEUDhPdGhlVXpvbFZNSXRVWGFReU01MmUwek15djlQbGR0cTlkYzA0YlM2QWNVWFZfdEVodVE3Y1ZYbXlKX2VqWUdqRTdVUlkzQUpadDhOV3V1eElvVWxmQnhwU1ZyYUNncWpKTVFVR00?oc=5",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-6b3afffe27e1",
-          "title": "RedZed launches EasyRefi as SMSF lending enters new era - Broker Daily",
-          "excerpt": "RedZed launches EasyRefi as SMSF lending enters new era &nbsp;&nbsp; Broker Daily",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQR2lTcTdCUEw1QlZjZ3RLdlJrbzNpWnV4QkR5SDl5QzltMW5zSFN3cXIxby1uMVhtQXFDXzJkbnVmZUJ0VFRNNXRNUi11dndOZlV6RHIybTVWaWNLQ0RCRkhEbTBualk0UHlHZ216N3kyZjBiVFRlQ0E4cEFSdFVmQjcxUG5HOW91VndISjB2Y01FNUtwMl9WSFplUQ?oc=5",
+          "id": "mortgage-broking-a3a53754db8f",
+          "title": "Major banks step up lending outside serviceability buffer - The Adviser",
+          "excerpt": "Major banks step up lending outside serviceability buffer &nbsp;&nbsp; The Adviser",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS3A3aVZSTGdmbF9VaEVwWllSU0RQakdic3E4VHp4NWJoWWh6ZVRtcGxFbGpuaTc0Rmwtc2xkdkl2V0FNT2xQMmtQWndpaUNRTkVpWUlBRnpEX1oyMlV4UC1EWWN1Zzg5b01MOWxqNl9Lb0h3SzNZQ0QzempVUXpEdXdFd1hwNno2RmhsN25nOHR6RE1iRUxtbVBrVHZLczBIenlVZndpZ0k1Z2Z3LVV5SzQxQ052QWhneXR5QU5MUXl4VUwwamlF?oc=5",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-2d4502aaad96",
-          "title": "The policy round-up: Lender changes at a glance 31 July–7 August - Broker Daily",
-          "excerpt": "The policy round-up: Lender changes at a glance 31 July–7 August &nbsp;&nbsp; Broker Daily",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQRkthcW9xWXdkUzZGbFFjZ0pCSE4xSTRfNmpaTGxRaWlyUzhPSFJ6ZVFySnVQNmF6SVk0QVFsMWdHNVI4cjhrYk92dnVwSFM2N2RFR0IxSE5rOVotTWw5LV96MGt2dGhmZUVlNkdmWlkyMUxjQTYtVW9RZW9MZHNQSzhhMENubWo0VmdFWjRDQWZ4MEs3VG9idGI0LTE4Z1BFaVlWQVJR?oc=5",
+          "id": "mortgage-broking-89c4d9c125ec",
+          "title": "Home values post steepest fall in 40 years - Australian Broker",
+          "excerpt": "Home values post steepest fall in 40 years &nbsp;&nbsp; Australian Broker",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHRvb2IyVm5hcHVCWF8zQnEwQWl1a2FHZWs0TDJGZGJYWDFTamxaMGd1cE4tT09hemZib3I4S2hxdWZFVHc1dU5lUC13N0ViM3FKZzczRmdSLUFoSXhsWDAtdVBZemR4WktDbDVXb0VOMzZmRWtsaW9GdUR4eGxFRzFVTUItOVU3UEgxcFBvaXh5ZUlENkU1N0tqS005cmsxSnNPNTFR?oc=5",
           "kind": "article"
         },
         {
-          "id": "mortgage-broking-5337066a8c16",
-          "title": "The policy round-up: Lender changes at a glance 31 July–7 August - Broker Daily",
-          "excerpt": "The policy round-up: Lender changes at a glance 31 July–7 August &nbsp;&nbsp; Broker Daily",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZGpZOGdwOWg5RmNueWNNWWR2YlVILXlwMG0tT3RYTlEyR1I2SFVpZFV1TmM5Qkl1Zi1jY3d1WmJSSWgwYjFUTHpEZGQ0V3VaSm5oaUY0eUNkTklKOWE4ZFg4Sk9TYlNWRFFzbXh6clhmZnFWaFlYNG9sS0ZRckNmd2hLVkw5SXUxY2x4aHZTM1NOWGNleERKQWxBN1JEQWs?oc=5",
+          "id": "mortgage-broking-9982d9e0b49b",
+          "title": "Service availability - ASIC",
+          "excerpt": "Service availability &nbsp;&nbsp; ASIC",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeWdKdjUxZzVpaG5RMEVvU2xKTGZicHZfbE5iYWdPQVEwYnBuMWVVcEo3ckw4aTdLRHVkbEppb095Ml94MnpJd1BzTTR0bk5XQXNBenJMMzZPSVJhNFpXM1VVRDhubnlwTXhfVm53RUpkYkZCTlJaalJodEctTUxHYVV5VnRLZ1ZERHZ5cWJWaUlXVGxwWHRWYUFXTEVuZW5aTFE?oc=5",
           "kind": "article"
         }
       ]
     },
     "property": {
-      "days_since_last_article": 9,
+      "days_since_last_article": 155,
       "items": [
         {
-          "id": "property-15e52ded6754",
-          "title": "The tax change making one job the hottest in Australia - The Australian",
-          "excerpt": "The tax change making one job the hottest in Australia &nbsp;&nbsp; The Australian",
-          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQc3lqQ0lIci16dy1ISHFUY3pGUl9PRFlWdjFpUWVyemFkejNKX29zTWdHdFlQTTFVbnF3Y0V2WExUcjh5alFpU0tnZC11SUNjSldUZkU4YkNXQ1NXa1h2bk1jTkxVMk5nclBiLUJqVmpDTE9qaFZSV2MtN1FhQ1lzOVBfMlJtaWlLTzI4cWpMalVTT1FTcWZ6T2lGZHZrYms4UzAyZ0JqZXRPZnQ4TGI0cThJbU5rMU82NzFRU2liZXJrN241VER0T0ltY2hqZmljMktYWVM3RFNXZXVHaWNmeVF4STA0bmNvTzAwOFNUa3llTUpQM1NaV2tOOFRWZ9IBgwJBVV95cUxNenREalJCeko5ZjFHbm1Jd01MNUZFaXMtenk1Y0pubDZoR09OVmIzU0xGd05TX19KeUdKSkppMy10OERUQ2hFM2ZyTEp1X2hQdU5fYUtwa19zckhGTXBhSkpRbDJoSG9JMmFkX2x6QWdQZmhXV3FJNmEyTFEwU0ZjTHJ2Z1B6Wm1KU2ZRQzBLa2NiVUtuWWg0ekN4ak51V0pqMlhWcmN4clFKQmphcE1SdzAtdGREandQaEI4aDBGWXZLYm1MRDg0VHM0UWNLWkpMUENtbFVkaDNrdWJWTVNuTnQtYTd4NVZNUlRQZ253amdBRUNVSzl5M3E2angtNk9BVlAw?oc=5",
+          "id": "property-53b83bfdaa68",
+          "title": "Everything You Need to Know About Becoming a Multi-Millionaire",
+          "excerpt": "Since 2004, I’ve been immersed in studying what to do and what not to do in order to become wealthy and avoid poverty. Thanks to my Rich Habits Study and my ongoing Rich Habits research, I’ve learned an enormous amount about what it takes to become wealthy. Here are the most important things I’ve…",
+          "url": "https://propertyupdate.com.au/everything-you-need-to-know-about-becoming-a-multi-millionaire/?utm_source=rss&utm_medium=rss&utm_campaign=everything-you-need-to-know-about-becoming-a-multi-millionaire",
           "kind": "article"
         },
         {
-          "id": "property-f39026e6504b",
-          "title": "No More Rate Hikes?! | Inflation Is Falling",
-          "excerpt": "No more rate hikes. Apparently, the rate hiking cycle is over. The latest inflation data's come out supporting that interest rates will not go higher any further. That means it's a matter of time before we start the rate cutting cycle. I think we're in a pausing structure, so we're not going to see…",
-          "url": "https://www.youtube.com/watch?v=_zkuXp9SVPU",
+          "id": "property-e2dd78ca8642",
+          "title": "Land tax relief for tycoons? Moroccan councils face scrutiny - H-NEWS",
+          "excerpt": "Land tax relief for tycoons? Moroccan councils face scrutiny &nbsp;&nbsp; H-NEWS",
+          "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBlTGtvejZXcW82Qm1iOGlkVFB4YUtwV0NXTDBCNWVRYnVSRDVrd3VzTE9jQWRaU2hRRVRBQk5RaTXSAUhBVV95cUxQV3hMa2xzckNjWm5Lb1pmcl9fZnFUYmkteTZSTHdjWUd4THZxZ2xSQzExWWVWbmdwTTlhal9yeVhoM1lfNnQ5SjM?oc=5",
+          "kind": "article"
+        },
+        {
+          "id": "property-eb4a25fff3c8",
+          "title": "The 50% capital gains tax discount ends in July. What ASX investors need to know - The Motley Fool Australia",
+          "excerpt": "The 50% capital gains tax discount ends in July. What ASX investors need to know &nbsp;&nbsp; The Motley Fool Australia",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVFdHeWVLVHY2ZVZBNVlPa0o5dFM5dTdQdlFiRUNUa21saHh4QVIzT3RwR1h5YjRrTU90TjhCR1RTczVBN1IwNk1rbmxINzBsVDNXenNxQ2l6LVZaaWd3end0ZktnUUFZQ0FYR3hVcXVqNW8wN01DNGtZZUtWN0IyU0dYVEw5R0xvUWEtekRTODZnUEJjV0hPdWNPQ1RVUEVJejR3cExBMkU4WjVUSlROa19JZi0?oc=5",
+          "kind": "article"
+        },
+        {
+          "id": "property-d8810feab2e7",
+          "title": "Is Property Investing Dead?! (LIVE) | Ben Nash, Chris Gray, Chris Bates",
+          "excerpt": "📱 Free Sign Up (Wealthstacker) 👉 https://bit.ly/49WEkyp 🏠 Free Assessment Call 👉 https://bit.ly/4Dk9TiY 💰 Mortgage Brokers 👉 https://bit.ly/4ksVqtz",
+          "url": "https://www.youtube.com/watch?v=YK4DSfoU0wM",
           "kind": "video",
           "source": "Personal Finance with Ravi Sharma"
         },
         {
-          "id": "property-3ff8fc20c1f9",
-          "title": "Treasury’s $88k CGT error exposes tax ‘rush’ by Chalmers - AFR",
-          "excerpt": "Treasury’s $88k CGT error exposes tax ‘rush’ by Chalmers &nbsp;&nbsp; AFR",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORDhKMjc3aU9US1k0bVRPSnA4QWZtY1RZZW9ySDFZdHRoUWRNT3VhX09KTkNUZ0FSVXVlcHdXeWpyNEtZaTNXZllZZFJSOTA5cUlIXzdqWmdSaWx5VU45dTFqRVR2Ul9sUlhwaTlVbElld3FDT1FGOHhWLUxNN2tnOVdybENKZFdyaC1DSEhJakJPZGdRVmhoQ0p3Q05MSFFCUk9pZmhfbGNMVTg?oc=5",
-          "kind": "article"
-        },
-        {
-          "id": "property-7ab75289ffa7",
-          "title": "How Much Further Will House Prices Fall — and When Should You Buy?",
-          "excerpt": "How much is the housing market going to continue to fall and when is the right time for property investors to get back in to start buying? We're going to go through six objective charts in this episode. We're also going to talk about how the banks are completely changing the game. AMP has just done…",
-          "url": "https://www.youtube.com/watch?v=bGgoLV8rWmA",
+          "id": "property-32aa6905e5fb",
+          "title": "Will AI Crash Stocks & Property in 2027? How I’m Preparing",
+          "excerpt": "2027 could mark a fundamental shift in the global economy, and the investment strategies that worked over the past decade may no longer deliver the same results. I sit down with financial analyst David Bird to unpack what lies ahead for the Australian property market, global stock markets, interest…",
+          "url": "https://www.youtube.com/watch?v=ph1c_Ri2Fpc",
           "kind": "video",
           "source": "Australian Property Mastery with PK Gupta"
         },
         {
-          "id": "property-f3f03c3e0862",
-          "title": "Major Bank Announces 40 Year Mortgages! | Boost Your Borrowing Capacity",
-          "excerpt": "There we have it. 40-year mortgage loans. This is what one of the banks have come out and suggested is the right move forward. And I think it's the first step of many banks starting to make this move. Now, I'm going to go through exactly what this change is. What does a 40-year loan mean for you?…",
-          "url": "https://www.youtube.com/watch?v=yd2VRbxlF6A",
-          "kind": "video",
-          "source": "Personal Finance with Ravi Sharma"
-        },
-        {
-          "id": "property-c0c7d558dd72",
-          "title": "Brisbane, Adelaide join housing downturn - Your Investment Property Magazine",
-          "excerpt": "Brisbane, Adelaide join housing downturn &nbsp;&nbsp; Your Investment Property Magazine",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUjktMTVRZGQ4NDFhZjNZaHVGSkYtVjB5cXdlSVpocXBvM2t4N0VrM2hzSHFCeWNsUzFVU050RVlMekZYc3VRUWxTd2l6Q1dnc3VhVU1OWExGUmp5WS1mM25vSWZjX2NDVGctWDl0cm55RFEwY2NqQmZQMlhTQTR5V3cybHl3QUxuOW1BakMtSjBIUQ?oc=5",
+          "id": "property-c6c7656acce3",
+          "title": "Why Investors are Shifting from Residential to Commercial Property - Your Investment Property Magazine",
+          "excerpt": "Why Investors are Shifting from Residential to Commercial Property &nbsp;&nbsp; Your Investment Property Magazine",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRkxMQnNCMWEwSUNJTExWaTRYYXlTTWdENEhwMldGWW1EV0JPSmhUeTE0bzlaLXAta0J0b0x4T05sR0lwTWRVOENSdFY5OGlDbmEydTJ0UFNUMWZHNmxCSUFNdFQxd0otSkRzaExhRXdMR2x5TVowVWFSNTdBUl9iRWRSd1Q2bndGOTR6Mm9SQTNMaDZQbHhpVzFRR1gwT1ZMTUtwTnExUnJkX0V1V2l0NE9KUlZscWc4V3o5V2wzMjNWb2JmLS1jMFdqUUM?oc=5",
           "kind": "article"
         },
         {
-          "id": "property-6dd5d3d65df8",
-          "title": "I Give Up, Property Investing Does NOT Work Anymore",
-          "excerpt": "Hey guys, I give up on property investing. Seriously, there are so many reasons not to invest in Australian property. This episode, I'm going to be going through a bunch of these. I put this question out in my Facebook group, 70,000 people there. Whole bunch of people, 170 people replied as to why…",
-          "url": "https://www.youtube.com/watch?v=a5Di-5wUKl4",
-          "kind": "video",
-          "source": "Australian Property Mastery with PK Gupta"
+          "id": "property-5b35a32e016a",
+          "title": "Parents face $50k guarantor hit as property prices slide - Smart Property Investment",
+          "excerpt": "Parents face $50k guarantor hit as property prices slide &nbsp;&nbsp; Smart Property Investment",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUlV3OUhuTm94WWs2eFhqT3AzakZkbXpZdTJBMndoQU5aRlBtMHEtQ0l1MjJ1U1VyRlh4Y0xydDk2YmdCMXlISWFmT1JFdldfam9pZ25Kal8tcmUwX2gwNWI1TW0zNkVKOTEwWjNOc2I1WFBhUnRPaGNtQUNkdDJVUGltcjVLbzRUV3lIRzk1YTQ1cW5BVnM1ZURadVVHcUVHMW1TOGFCbHFndEZaQ3FIR3BYTm1RWEZyOUVfeDJMNA?oc=5",
+          "kind": "article"
         },
         {
-          "id": "property-0bb843d52d36",
-          "title": "10 tax return mistakes property investors make in 2026 - Your Investment Property Magazine",
-          "excerpt": "10 tax return mistakes property investors make in 2026 &nbsp;&nbsp; Your Investment Property Magazine",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNGdNeFg1Xy1sNWZMbzFzZEt5RmUyMXRCV09JaXhEQWZKRE5HSElaa2U0MnlxMUhLcnZMUkJHS2w0YTRkc2h3N3BiUlV1OC1nUVl4dGdYdlJMelUzdU8yNWlTYjBKZGg4YUZldWdzOHpULS15c3AzM2llYjlsMElTazlzVENRd2VTc2hycVA5bXBydUsyc1Q5VkFRS0xCWk15X3ljUUtHOExuQXQyd1dmMHF3aVRBRDdxN05aWXBMZkhIV190SUtN?oc=5",
+          "id": "property-f15b996e61ea",
+          "title": "Property Confidence Report - Cotality",
+          "excerpt": "Property Confidence Report &nbsp;&nbsp; Cotality",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5HekNqRGdGcmhxQTYtcGFTRGRPOHlKMUctTjZFU0k0eG1tUWktOVhLYi12N3RZdFpwUThoR0JzS3dhS0JHRmpUWm1TSDBjdTJpODlqNGJ4MnlkbHlhRmZNei1VLTg1YV9IYkZj?oc=5",
           "kind": "article"
         }
       ]
     },
     "actuarial": {
-      "days_since_last_article": 1,
+      "days_since_last_article": 147,
       "items": [
         {
-          "id": "actuarial-94cb88975a77",
-          "title": "Homeowner’s insurance tips from an Indiana actuary - nwitimes.com",
-          "excerpt": "Homeowner’s insurance tips from an Indiana actuary &nbsp;&nbsp; nwitimes.com",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTFFCRTg5MkFwWWhCVXRWNXRyVjYyRXJid1pYMElDMzRDN1hiSlNDR0hsZmVhR2dVa2JmalpHcFRyWHRsSXBmcUM1OHFIYS1qaWVMenJ0VGo2NHZJekhJazF6SUl6VmtldnZLWDd4MVkyekU3clA0Ujg3OXZkMzVFcEtPSERJMzloN05XZ2ljUjJuWjZ2RVYtYjl1WU5TaXJEalZaUQ?oc=5",
+          "id": "actuarial-5e9d238ea6d3",
+          "title": "Articles - What's driving non-life insurance? - Actuarial Post",
+          "excerpt": "Articles - What's driving non-life insurance? &nbsp;&nbsp; Actuarial Post",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORkJGOTUwSTZRMDJGQzlxY2w5b25CWmlFNkZTMk1jWk9rZ0UwSndfYjRKakc5WjJtRklaeWcxbzdrcHpUQ0FsQWNyMEVubjdzaUdrSnNoanhXMGdLNF9SeWZKU25JR2tEYnVhcEdDeXpmWXZ4UGJnRlNMaWFFaTlwWUhZSjhySC1lZlVOU0I4aXdic3c?oc=5",
           "kind": "article"
         },
         {
-          "id": "actuarial-869cb1671240",
-          "title": "‘Court isn’t a claims handler’: judges reject class action over BI row",
-          "excerpt": "Federal Court appeal judges have ruled covid-related business interruption claims involving QBE and Lloyd&rsquo;s policyholders should not be heard as a class action, leaving the individual matters to the insurers...",
-          "url": "https://www.insurancenews.com.au/daily/court-isn-t-a-claims-handler-judges-reject-class-action-over-bi-row",
+          "id": "actuarial-e465a04f1d7d",
+          "title": "Another Piece Of The Puzzle: Solvency II Guidelines Under Consultation - Legal 500",
+          "excerpt": "Another Piece Of The Puzzle: Solvency II Guidelines Under Consultation &nbsp;&nbsp; Legal 500",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQT2hfODdkNDgzdVAycGFMWHUzWG54bWJWd2hVM1F6S05NcVFIUFEzS2h3V1VMLVV3MlVQQlFxcnpVVDI4cmZVeDN4WFh3U2t4OHA1QzMwZ1VuYkN0WklRME5DZ2V2ZUpBS0RzR3ZkUzhnQWRDLVAwM3pBcENCM3RRRmg4RzN5cHNZbkk2MERNZThpYTQxeTh4TUJuckhjS1YzYThrdndfdzliWlB0aEE5cll6cVl4MENWQ21ueHd5dEFHNjRKQXcydkdPU1g4ZGVGZzllcFRn?oc=5",
           "kind": "article"
         },
         {
-          "id": "actuarial-207da2f59f68",
-          "title": "Code committee warns of threat to broker self-regulation",
-          "excerpt": "The broking code compliance committee has warned the continued legitimacy of self-regulation depends on the industry&rsquo;s willingness to ensure its code of practice is an effective tool for consumer protection and accountability...",
-          "url": "https://www.insurancenews.com.au/daily/code-committee-warns-of-threat-to-broker-self-regulation",
-          "kind": "article"
-        },
-        {
-          "id": "actuarial-cabfb798a755",
-          "title": "TPR uses anti-avoidance powers to protect plumbers’ pensions - The Actuary",
-          "excerpt": "TPR uses anti-avoidance powers to protect plumbers’ pensions &nbsp;&nbsp; The Actuary",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeW1NVlplVVZMSlkwZVdmdXJ2QnFxalRaV1JQOUpkMExPbkpZcEREQ0xlcWQ2bHFIZU1NWE5RNUFKTXFqZHRVZUdQQ05KREYwYmg4OFd2UW9OSU1RQ2pueE1nM0dFcWp1ZGJ3dERvRkN2d1k4akxBaE55V0Y3UFRQS00zNUMzRHJnVE1EQ1lnWldhajN5UjhCVkFR?oc=5",
-          "kind": "article"
-        },
-        {
-          "id": "actuarial-915218308671",
-          "title": "It must be nice being the government",
-          "excerpt": "Over the past few years, several Australian states have introduced significant reforms to workers’ compensation schemes, particularly around psychological injury claims. Although the reforms differ by jurisdiction, the direction has been remarkably consistent. Governments have tightened…",
-          "url": "https://invisiblebalancesheet.substack.com/p/it-must-be-nice-being-the-government",
-          "kind": "article"
-        },
-        {
-          "id": "actuarial-8424371f7efc",
-          "title": "Actuaries Built to Pivot: The seat, the mode and the cycle",
-          "excerpt": "At the 2026 All Actuaries Summit, Karan Anand argued AI is unbundling actuarial work, and that abductive reasoning is the mode of thinking that keeps actuaries essential as routine analysis becomes automated quickly.",
-          "url": "https://www.actuaries.asn.au/research-analysis/abductive-reasoning-actuaries",
+          "id": "actuarial-512bf75ee9f1",
+          "title": "Actuaries Anomalous: A Critical Line Activity Outcome",
+          "excerpt": "Seventeen actuaries entered the Actuaries Anomalous quiz, where rare answers scored higher. Douglas Isles won by 7/64 of a point from Garvin Tso. The results show which questions clashed most, how powerups fared and why Sinatra proved a common trap.",
+          "url": "https://www.actuaries.asn.au/research-analysis/actuaries-anomalous-a-critical-line-activity-outcome",
           "kind": "article",
-          "source": "Actuaries Digital (Actuaries Institute)",
+          "source": "Actuaries Digital (Actuaries Institute)"
+        },
+        {
+          "id": "actuarial-a72c8194f664",
+          "title": "Steadfast deal ‘legally effective’ after court approval",
+          "excerpt": "The NSW Supreme Court has given final approval to a consortium&rsquo;s $7.7 billion acquisition of Steadfast after all regulatory clearances went through...",
+          "url": "https://www.insurancenews.com.au/corporate/steadfast-deal-legally-effective-after-court-approval",
+          "kind": "article"
+        },
+        {
+          "id": "actuarial-f382d32d319e",
+          "title": "What’s the Worst That Can Happen?",
+          "excerpt": "I’m not entirely sure why I started writing this year. I had a few ideas about the insurance industry, a few frustrations and a growing feeling that collectively we weren’t doing a particularly good job of telling our side of the story. So I started writing. I wasn’t sure who would read the…",
+          "url": "https://invisiblebalancesheet.substack.com/p/whats-the-worst-that-can-happen",
+          "kind": "article"
+        },
+        {
+          "id": "actuarial-fdcfe199032b",
+          "title": "Annual superannuation bulletin",
+          "excerpt": "Annual superannuation bulletin - highlights The highlights provide an overall view of industry performance and insights into observed trends. Annual superannuation bulletin June 2015 to June 2026 - Superannuation entities XLSX 769.46 KB ‧ 16 December 2026 Annual superannuation bulletin…",
+          "url": "https://www.apra.gov.au/news-and-publications/annual-superannuation-bulletin",
+          "kind": "article"
+        },
+        {
+          "id": "actuarial-a1870ef14a3d",
+          "title": "Australian Mortality Experience in 2025",
+          "excerpt": "A Report examining mortality in Australia in 2025 and reviewing trends by cause of death from 2015 to 2025.",
+          "url": "https://content.actuaries.asn.au/resources/resource-ce6yyqn64sx3-2093352434-61518",
+          "kind": "policy",
+          "source": "Actuaries Institute",
           "topics": [
-            "Career and Leadership",
-            "Data Science and AI"
+            "Report",
+            "Life Insurance"
           ]
         },
         {
-          "id": "actuarial-678475dcdb77",
-          "title": "Private Health Insurance Annual Coverage Survey",
-          "excerpt": "Private Health Insurance Annual Coverage Survey report provides a snapshot at December each year of the number of people, by age, gender and state of residence, with hospital insurance. Private health insurance annual coverage survey December 2025 XLSX 3.09 MB ‧ 30 July 2026 Next release The…",
-          "url": "https://www.apra.gov.au/news-and-publications/private-health-insurance-annual-coverage-survey",
-          "kind": "article"
-        },
-        {
-          "id": "actuarial-3f4f55af5f82",
-          "title": "Call to subsidise property cover to keep owners insured - AFR",
-          "excerpt": "Call to subsidise property cover to keep owners insured &nbsp;&nbsp; AFR",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbXBiZWxxbndjdW1CNXZxNS1kMHR0ZmM3NzlEakNlb0lud3JNN0Fob1N1NGpGMzljT2Nvalkzd1hpUWR1T1ZtaGNrQk54MF8zSGZCSHBkZEFYTVZ0Z3lGMXd1OWx0MFVvSW9FcnZ4QzFGdnFYekdVOXpKRXZyRXVuUDd2SmdCV3pKYmJ2elJCN0ZwS2ZYT194NGFDTHBvZm4yRnRleTRZV0liektpVnlxU0RjZzFURnA1aklKZg?oc=5",
+          "id": "actuarial-c0bd7a36c015",
+          "title": "Actuaries Institute proposes ‘roadmap’ for AI-enabled advice - ifa",
+          "excerpt": "Actuaries Institute proposes ‘roadmap’ for AI-enabled advice &nbsp;&nbsp; ifa",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQby1ySlUycXI4SjBPdlRXVzFRSTEwOXlKOS1LTWpFaGFVa2V3a0o5NS1vRzZMdkROczNkakowSnhWUkk4amxhZVdiRXRuS1h1aXdrTFVoRXlpOEpHTUNHVTJIYkRTVUJQSk5FVVNONkRzNjVHZWllRFliQjBsclNPS2s2cngtUERrV2c?oc=5",
           "kind": "article"
         }
       ]
     },
     "finance": {
-      "days_since_last_article": 11,
+      "days_since_last_article": 145,
       "items": [
         {
-          "id": "finance-b08b0ae79076",
-          "title": "Stock Market Research & Investor Analysis Tools - TIKR - TIKR.com",
-          "excerpt": "Stock Market Research & Investor Analysis Tools - TIKR &nbsp;&nbsp; TIKR.com",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZDY4cmllcHVIWDNCbVRMeHpvZmhCZnQxZlZScWxFVUw1d0FFNW1mODh1NzJYVlA2R1IwSWRhY09kUjJuRjM0LTUwcWtYUnBMbUtGY3JsdlVqaGljUEVmYXhtajRIQk91MlpVOEdqRWtyQWM5OUVuY2hOTWxHRmFMaVlwQlJiNnNVenItbFRxRTRhNjRHWjJUVDNkUkQ2akRtVVhpcnc2WHg1OVM4?oc=5",
+          "id": "finance-41c50095c839",
+          "title": "Jim Rogers made a fortune buying the unwanted. Here’s where he’s looking now. - Livewire Markets",
+          "excerpt": "Jim Rogers made a fortune buying the unwanted. Here’s where he’s looking now. &nbsp;&nbsp; Livewire Markets",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeHJCRW9IRjVhY1NOM2lDUWFQX09KYTRGM21XMFdrS1FqVEppVnIyd2RXamJudVFaRmpmZG1pOHZuamxPLW5qeG9qZEpHUHY5MG0wcHVaT1l4WXZLbm5uSjJ2bndFRDFhenJodFp5UzZIMFI3NTg5al9HX01PWjM0d0NVS21UWDk0Z3FacGg0aUlNcC1rdXIwMjFyYTdXTnQyR0kybXp0dk1Ja19DOG1PQThOZw?oc=5",
           "kind": "article"
         },
         {
-          "id": "finance-81147ac23b3e",
-          "title": "Iran sets conditions for opening Strait of Hormuz after UAE says one of its ships was targeted by airstrike",
-          "excerpt": "Iran's military stressed that the crucial waterway would only be reopened when the U.S. accepts Iran's conditions.",
-          "url": "https://www.cnbc.com/2026/08/08/uae-ship-targeted-missile-us-iran-tensions-stay-high.html",
+          "id": "finance-0e49946eb50a",
+          "title": "Nirmal Bastola buys $20,000 in SRX Global stock By Investing.com - Investing.com Australia",
+          "excerpt": "Nirmal Bastola buys $20,000 in SRX Global stock By Investing.com &nbsp;&nbsp; Investing.com Australia",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORjVJNWlJbHROQUU5US1UVXI4b1o0ME9oYWxKS3VxM2hTd0xfRnhWVVdPRVpMeWdob29qLTI5ZWY5TUQxQXpiUE9qYzhGXzk5T2FXX2NtUUNiUU9lVkdzYmZvMlpJNHR6bGQzeXBoclZQY0FYbUE1bUp5bWI1NkRDN2x6eWNleHI2a1lDUzFyYVktZzhGQUktdllpVzJBT21kUlF4cjhvM1pzQQ?oc=5",
           "kind": "article"
         },
         {
-          "id": "finance-64a1834cea29",
-          "title": "AGNC’s Premium Valuation And Dividend Debate Might Change The Case For Investing In AGNC (AGNC) - simplywall.st",
-          "excerpt": "AGNC’s Premium Valuation And Dividend Debate Might Change The Case For Investing In AGNC (AGNC) &nbsp;&nbsp; simplywall.st",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQbG1wMTRlQ1RadTJxSFpLNHlPZ0luQlZjNzJHZURiRGpER2I3RWtUU2FkWl9nVW9FQXlIUV91amZIYWplT0JkMTlQLVNNcFVjOXBGUlpCNzVXUm5QenlPNzJSVEcyNlIxMmFBVGp0Qm1xUDE1RzZScUp3RG15UHM3Nk12Y0dzcHN2UDdaVnE3cUVkSGVMSmJwZ3BZcmVyRGpJUUxGVFNTT2I4NG1lM3lFU01NWHJ4Nmg5SG9KZ09Tc284TWt5Sll0ZERvZnFiZzJMOVlKUTF6REltbzA1VV81c2ZR0gHnAUFVX3lxTE1yMXFudEcySXlYWUcwWUwtQmhSbm1tWlJUdkJHX2VhQWxyTHBKckdmczBQU29aTTMyMmpNTzhqVURxYmtFUXBRTkNvX0xWSFNpdElETkoybGZPTWRxeFZsbHRleF9BNmJXb0dBRUp3aEFGeHhMRVhxcWJtaEVBM3FodlV5bkdzcVRMbE1FM1JUb19OS1NGM19yYWlNSm90TVIxcmttdVl1eWt0dEtKajczbndTd0ZXVS1OQjM3Rmd2cGpSWC0zMENPRWRfcFRHc0JMTGpvaTNhR1BDTjA5M2tJUmJqb2h5Zw?oc=5",
+          "id": "finance-ff9cab8758bc",
+          "title": "Trump hikes Canada auto tariffs to 35%",
+          "excerpt": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
+          "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
           "kind": "article"
         },
         {
-          "id": "finance-246e738d7dce",
-          "title": "Hunter Biden says Joe Biden’s cancer has spread further and is ‘very painful’",
-          "excerpt": "\"The cancer has spread, is metastasized into his bones and further. It's very painful. It's very debilitating in many respects,\" Hunter Biden said.",
-          "url": "https://www.cnbc.com/2026/08/08/hunter-biden-says-joe-bidens-cancer-has-spread-is-very-debilitating.html",
+          "id": "finance-327b0bb97557",
+          "title": "Mideast war risk spikes on speculation over new Iran strikes - AFR",
+          "excerpt": "Mideast war risk spikes on speculation over new Iran strikes &nbsp;&nbsp; AFR",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNS2FKSEtuN25MTm9OSnVqb1BidWo5aDlSeW91NkNGd0xybDJRbzNhN3l6MTdsS2U0bU4yU0lPRE5yTVlqN1pDVmdGMnYzbW56aHpoZ3pmYmFobENGUUltbFBPN2poNjlOWi02ZG9SYkZtRkdBT3UtdWgxUkVMOU5VVEcxejB4dWEyZ3lGUGdWX3M4TWpaN1B6NGxuRThoSGctaUUyYnQ3aF9SWjZMaFA1TzlUNS0?oc=5",
           "kind": "article"
         },
         {
-          "id": "finance-93b365363bdc",
-          "title": "Google’s AI Brain Drain, SpaceX's Huge Quarter, Airtable’s 90% Collapse, US Data Fuels China AI",
-          "excerpt": "(0:00) Bestie intros! Brad Gerstner fills in for Chamath (2:16) Major shakeups at Google: AI brain drain or better strategy? (20:39) SpaceX's big quarter: Terafab, AI Capex, $1T revenue projection? (45:44) All-In Summit Speaker Announcements! (48:01) Airtable sells for a 90% discount…",
-          "url": "https://www.youtube.com/watch?v=muRIXCDw-k0",
+          "id": "finance-dbeede69ccb1",
+          "title": "Australian housing ends 2026 deep underwater",
+          "excerpt": "Cotality’s daily dwelling values index has ended 2026 deep underwater, with values down 12.2% from their early April peak across the five major capital city markets. As the chart below shows, record declines have been recorded across Sydney (-13.9%), Brisbane (-13.4%), Adelaide (-9.0%), and the…",
+          "url": "https://www.macrobusiness.com.au/2026/12/australian-housing-ends-2026-deep-underwater/",
+          "kind": "article"
+        },
+        {
+          "id": "finance-935b7f8a4a3f",
+          "title": "All-In's 2026 Bestie Awards and Reactions to the US bombing Cuba",
+          "excerpt": "(0:00) Friedberg's objection (2:44) US bombs Cuba (8:18) Biggest Winner: Business (10:56) Biggest Loser: Business (15:35) Biggest Surprise: Business (20:30) Biggest Winner: Politics (24:36) Biggest Loser: Politics (28:04) Biggest Surprise: Politics (31:45) Biggest Breakthrough (46:30) Best CEO (Not…",
+          "url": "https://www.youtube.com/watch?v=jCzAQb0EQgE",
           "kind": "video",
           "source": "All-In Podcast"
         },
         {
-          "id": "finance-26af25421e8a",
-          "title": "Sunrise CEO reveals next steps after securing $566m Trump loan - AFR",
-          "excerpt": "Sunrise CEO reveals next steps after securing $566m Trump loan &nbsp;&nbsp; AFR",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdkM2TnFCU3dBcllUNFVPVWRTVXR6RDZVSWpaOEo2czlhN2VIaVhZLWNzN2ZBMzB2Q2NmUGY0YWZ1c3Bqb3hiV0cwN1JFWHI5R281cjNHVUhHeFo4elJLOXlGMGdyUS1Oakk4N21reFVTVU1KRFR6Mm90ajhEMmtmaGhkaHVLWlpjeW9qaGw3b045YUh0NmU5T2s4am9ZamFkMXh0b1dwX1E2QjFGTHpF?oc=5",
+          "id": "finance-0de7ec67e633",
+          "title": "For personal use only - Australian Securities Exchange | ASX",
+          "excerpt": "For personal use only &nbsp;&nbsp; Australian Securities Exchange | ASX",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TTllScE8yMElVS0p1cTJKYW1qWFgxX1I2ZUVjcWRhRXAzQUNZb1R5UFZQd2tPZVZKZ2NRcWQwc0prQ2FzMjhtYjFmRHllcDVpQ1ZLM040VVF3aGVsdGpJbWJXU1BnRW9neXJiTk9PcEQyMG4zdWtjY0RTdw?oc=5",
           "kind": "article"
         },
         {
-          "id": "finance-c3ce4bc9a117",
-          "title": "China Outbuilds America 230-to-1. Saronic Has a Plan",
-          "excerpt": "All right everybody, welcome back to the allin interview series. I am thrilled really thrilled because Seronic is a defense company that has been doing amazing work and we are so lucky to have the co-founders here on the program. Welcome to the program Dino Mavukus. How are you sir? >> Doing well…",
-          "url": "https://www.youtube.com/watch?v=jfxHHglA5Eo",
-          "kind": "video",
-          "source": "All-In Podcast"
-        },
-        {
-          "id": "finance-d031faa938e8",
-          "title": "What Founding Members See That Nobody Else Does - Boredom Baron",
-          "excerpt": "What Founding Members See That Nobody Else Does &nbsp;&nbsp; Boredom Baron",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5tTzB4ZzczZGJjcFhNRDFrX0QwYVk2U2p5M2hFUFhFS01Dc0tobER0eHZYM3ZiTXZSV1RBTlB3MllZcUowVGoyYVIxYTZEWkJPQTZrNkVoTTVLWFZfajlkVW1HSVppZjVXYVdqdTJFdVpRX1IwWkhDVmZ3dEpVdw?oc=5",
+          "id": "finance-5345efc51030",
+          "title": "Tristel: Paying Twenty-Four Times Earnings to Wipe Down a Hospital Probe - Boredom Baron",
+          "excerpt": "Tristel: Paying Twenty-Four Times Earnings to Wipe Down a Hospital Probe &nbsp;&nbsp; Boredom Baron",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1RQWo0bTF1UFh5Y1Ffd2I0UFd0ZDdoejY1TGZ5UFJ4NmxKM1haU1JybnhYNDRtTGxGalJ0dTRIakloZWprYVJ4QlJHS0h6c1c3UEswM0tveTFadWs0NnpNVzNtLWx2b3EwTEJOdmVEYWdwV1paVXIw?oc=5",
           "kind": "article"
         }
       ]
     },
     "health": {
-      "days_since_last_article": 7,
+      "days_since_last_article": 153,
       "items": [
         {
-          "id": "health-a922410564e9",
-          "title": "A Wearable Ultrasound Patch That Supercharges REM Sleep - Hackster.io",
-          "excerpt": "A Wearable Ultrasound Patch That Supercharges REM Sleep &nbsp;&nbsp; Hackster.io",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNT1RQSUNleDI1WHNPc0hVLWR1NDFkd3diYUhoU29FbHFqNGJaM0FyZDJ0Z21LVXRtZ2JkNlBrdG1TemhZaXpNQ1VQNnBFVjlscmxSMjktb3I3V25XTHBpT3NBb3hJVThhRDQtdnV1em5wdkZpc1pwUElaLWVoOTdJMmJpZC1PQmRKbnlCTjNSbHFlVjQ5WXdIQ0hDT3VrUQ?oc=5",
+          "id": "health-c4fc7867a4b7",
+          "title": "Should You Walk in the Morning or the Evening? Here’s What Experts Say - Good Housekeeping",
+          "excerpt": "Should You Walk in the Morning or the Evening? Here’s What Experts Say &nbsp;&nbsp; Good Housekeeping",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPNnFva1dlYjZCWkdRVWZwRTVoVU5OSjFVWGI4ZjRKMlJRSnJ3X2x6elpfVDhlNU83RGVMNWNUYktsdGIxM3BBQWtBTVcwdDFOb052ajRvWkdBcmdPSllRSnFNcmZ1WTdBaHo1OW9YMGdNcG1DT3JJUGNOQ2tCZzAtelpyOTFtTkN6Umc?oc=5",
           "kind": "article"
         },
         {
-          "id": "health-246e10623566",
-          "title": "Adelaide Football Club names Anytime Fitness as official and exclusive gym partner - Australasian Leisure Management Magazine",
-          "excerpt": "Adelaide Football Club names Anytime Fitness as official and exclusive gym partner &nbsp;&nbsp; Australasian Leisure Management Magazine",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNaEtYVVBRVXlWX2ZfQlRVeXFDcmdaRURqOGhmODdNTllXRmhxdUJ2UHd5SzgtSHNSaFI0eFY2N2NUVWcyS1hZam5LRUhjRXdyOGZwRDZhV2M4OVhhNEVzcVYyaFdMYUlTWUQtazhzekppWnJzV3RSSkdlN0p6M0xwbWNUcVJhR0JEaVRWXzhObFUyc1Q2SmJYZmdId1lPTjZ4RzVmNGNrM2tMay0wVjNqRWVMS00tQkFj?oc=5",
+          "id": "health-17f50f772ab4",
+          "title": "Real Madrid confirm Thibaut Courtois ankle sprain, out for weeks as Lunin steps in - 懂球帝",
+          "excerpt": "Real Madrid confirm Thibaut Courtois ankle sprain, out for weeks as Lunin steps in &nbsp;&nbsp; 懂球帝",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1oaXdSWlN2Vzk2VzVDQWhIM0k5SkZ3aTlwNDRJMlV6a3E5WERib1N3WXVxR3I5cUc0OERiMERaWm91QVBFS0kxZVczWXViemM?oc=5",
           "kind": "article"
         },
         {
-          "id": "health-30efc4ecf20b",
-          "title": "The Mental Toll of Being Obsessed With Living Longer - Robb Report",
-          "excerpt": "The Mental Toll of Being Obsessed With Living Longer &nbsp;&nbsp; Robb Report",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQjJPSVVDcjE0cnBuOEQzeTNfSmRvN0xkR3o0UC1ORVA1OWRvMWl3bFlGUVpLM2NtX0plaVUtc2dhSUtuUjFCMWh0NWxXek1jTFRjWHM0LXBJX1NuYzZtZnpqM2EtTGNiZ0YtWDhXQmMwN01pQ0twcmR4cDVBTWwxU0JmZnlVWVhNd0JiSTBpbXBvcktsWFp0XzAzYUE2eW1zM2F3WDViN3doRVNS?oc=5",
+          "id": "health-e59a9fabb748",
+          "title": "Scientists identify nearly 500 chemicals in pesticides that may increase breast cancer risk",
+          "excerpt": "Scientists have identified nearly 500 chemicals used in pesticide products that may increase breast cancer risk, many of which receive limited safety scrutiny. The discovery raises troubling questions about everyday chemical exposures as breast cancer rates climb, particularly among younger women.",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261219011225.htm",
           "kind": "article"
         },
         {
-          "id": "health-4247080bd15a",
-          "title": "Scientists reveal how much exercise you really need to protect your heart",
-          "excerpt": "Getting the recommended 150 minutes of moderate-to-vigorous exercise each week may offer only modest protection against heart attacks and strokes. A large study suggests that substantially greater benefits may require roughly 560 to 610 minutes a week—nearly 9 to 10 hours of brisk walking, running…",
-          "url": "https://www.sciencedaily.com/releases/2026/08/260806050724.htm",
-          "kind": "article"
-        },
-        {
-          "id": "health-e8dcb4ff1097",
-          "title": "A protein older than blood circulation could transform cancer immunotherapy",
-          "excerpt": "A protein that evolved long before the human circulatory system may help unlock stronger cancer treatments. When C3 is produced inside tumors, it blocks immune-suppressing cells and gives immunotherapy a better chance to work. Researchers were even able to recreate this effect in resistant tumors…",
-          "url": "https://www.sciencedaily.com/releases/2026/08/260806050702.htm",
-          "kind": "article"
-        },
-        {
-          "id": "health-2ebdcdb17236",
-          "title": "Control Your Brain Chemistry for Focus, Motivation & Well-Being | Huberman Lab Essentials",
-          "excerpt": "Welcome to Huberman Lab Essentials, [music] where we revisit past episodes for the most potent and actionable science-based tools for mental health, physical health, and performance. I'm Andrew Huberman, and I'm a professor of neurobiology and opthalmology at Stanford School of Medicine. Today we…",
-          "url": "https://www.youtube.com/watch?v=xKvlK7OqZso",
+          "id": "health-ed43996e50e1",
+          "title": "Essentials: Fitness Toolkit for Improved Physical Health",
+          "excerpt": "In this episode of Huberman Lab Essentials, I explain a foundational weekly fitness protocol designed to build strength, hypertrophy, endurance and overall cardiovascular health. I describe how to structure each day of the week, including long endurance work, resistance training for the legs…",
+          "url": "https://www.youtube.com/watch?v=LGcT228mV1Y",
           "kind": "video",
           "source": "Andrew Huberman"
         },
         {
-          "id": "health-d8e55543aba4",
-          "title": "How Your Immune System Works & How to Improve It | Dr. Max Krummel",
-          "excerpt": "a famous um marinologist in the 1970s drew this parallel in wartime and said in World War II submarines had two sets of books. One of them was a book that gave them the sound profile of all the US submarines and so they could listen to the were of the engines and if they heard a were of the engine…",
-          "url": "https://www.youtube.com/watch?v=s_tkMm5U9aY",
-          "kind": "video",
-          "source": "Andrew Huberman"
+          "id": "health-8014ecf70857",
+          "title": "Smallest worthwhile effect of anterior cruciate ligament reconstruction",
+          "excerpt": "This blog summarises the findings of a recent and first study of its kind that estimated the minimum improvement patients require from anterior cruciate ligament (ACL) reconstruction for them to consider //worthwhile. Why is this study important? This study is the first to estimate the smallest…",
+          "url": "https://blogs.bmj.com/bjsm/2026/12/23/smallest-worthwhile-effect-of-anterior-cruciate-ligament-reconstruction/",
+          "kind": "article"
         },
         {
-          "id": "health-760a07799a48",
-          "title": "How Ripped Can I Get My Brother In 100 Days?",
-          "excerpt": "This is my brother Brad at 36% body fat when [music] he first started his fitness journey a year ago. Here he's struggling with confidence, anxiety, [music] and joint pain. He doesn't do any physical activity, and he has pre-diabetes at 28 years old. >> Eat two bags of them and then uh hit the…",
-          "url": "https://www.youtube.com/watch?v=TBrlPpviaqY",
+          "id": "health-bb6707c5ac70",
+          "title": "Cancer Cannot Stop Lindsey Vonn as Olympic Champion Declares Intention to Return to Sport - EssentiallySports",
+          "excerpt": "Cancer Cannot Stop Lindsey Vonn as Olympic Champion Declares Intention to Return to Sport &nbsp;&nbsp; EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNQVBEaEJ1Zy1wdkg5TnZGOFV4RGR6NkUzUzFWcjlpdG5HaENDOTFsNnJ2RWtneWxZUWNkLTNvNExjMEE4S1dXTHNkQ1M4bGF6ZHgxMFJWMUpEZGhDOTBvcldMQ1VDZUVva2xnNDFfRC12UmtjRkw5VXl2RlZmUWthMjdHeE5NeUxVYWdzaF9kYjkwb0twN3p0c2stb2tLTjhqay1vOURsZzZvZTI2TDZHOXlpcm15WU9MZDVhUm9WYXkxaGFpZ0hvQm04Q2dtVkF6TzczTE5kZkV4R0E2WlE?oc=5",
+          "kind": "article"
+        },
+        {
+          "id": "health-22e5d8948677",
+          "title": "How I Gained (Almost) 1 Inch On My Arms In 30 Days",
+          "excerpt": "How to Get the Free Arm Program In MacroFactor Workouts: Step 2. Open the MacroFactor Workouts app. Step 3. In the MacroFactor Workouts app, go to the More tab and tap Bonus Programs from the Other section at the bottom. Step 4: Tap 30-Day Daily Arm Program Step 5: Select Save to Library or…",
+          "url": "https://www.youtube.com/watch?v=UCUSDXJLTEM",
           "kind": "video",
           "source": "Jeff Nippard"
+        },
+        {
+          "id": "health-fcbd64906dc1",
+          "title": "Is the Correlation Between Hypertrophy and Strength Gains Stronger Than We Realized?",
+          "excerpt": "Hypertrophy probably contributes more to strength gains in new lifters than prior studies suggested … but the relationship is nowhere near as strong as it appears at first glance. The post Is the Correlation Between Hypertrophy and Strength Gains Stronger Than We Realized? appeared first on…",
+          "url": "https://www.strongerbyscience.com/correlation-strength-hypertrophy/",
+          "kind": "article"
         }
       ]
     },
     "videography": {
-      "days_since_last_article": 0,
+      "days_since_last_article": 146,
       "items": [
         {
-          "id": "videography-c9e6b22f03f6",
-          "title": "From YouTube to the Big Screen: How ‘Simon Says’ Signals the Next Evolution of Digital Filmmaking - Time Magazine",
-          "excerpt": "From YouTube to the Big Screen: How ‘Simon Says’ Signals the Next Evolution of Digital Filmmaking &nbsp;&nbsp; Time Magazine",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSzVyOXZ5cTAwZFI2LXliVDFEcjZnbDhSaHNWZ1NxWnpuOXl1TDN1ZkdVc2dWSndHV3NoVko1S3dISXdSc3NyMlRFTFM4NWtUWXlMU3FnWDhRRVNnQWRIclU3ekxZYnZhV0hGellsTV9paHVUcVI1MFo1UUhBQl9PTDZFc2h1U2pBbVM3ZzFFdkExbkpyMlBTRjJGX3RKTWJqaDRtd2lfVnFhMVRZQ21vZlVhLUFvUmNaNEdINHRTcHBqbGxIOC1FRjdNdHg?oc=5",
+          "id": "videography-7d44a9f813c4",
+          "title": "▶️ Bem, un lémur en fuga | Animation Cinematography - IMDb",
+          "excerpt": "▶️ Bem, un lémur en fuga | Animation Cinematography &nbsp;&nbsp; IMDb",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAtZVc3OXlieGdCbDVFM09kaDJhQWtBVnRWdnpFZWJOeGRPM1VsWjFaMXdNalFPWjRFUHRnbnZGTzdaeEhCTmNKTnNLd1FWSlhpWWc?oc=5",
           "kind": "article"
         },
         {
-          "id": "videography-df67b0c9d803",
-          "title": "Rare ‘Mighty Joe Young’ puppet surfaces after 70 years: ‘One of the most historically significant filmmaking artifacts’ - Gold Derby",
-          "excerpt": "Rare ‘Mighty Joe Young’ puppet surfaces after 70 years: ‘One of the most historically significant filmmaking artifacts’ &nbsp;&nbsp; Gold Derby",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOFBDRTBGY3VNWmNJYU5XZkstanlEcWtucWlycVlGejVmLWttdXdhSEZUdlc1YmtzbnN6ZllpOURZXzBzRFFTdy1mc2thazlzT285VzVvb3lwanV2RU5YX2xrVlRFY18yVEpMMnV6R2lOaGdmNjdmMkNJdVBUaTlnYU5wdER5ZURHLUdVZUdadHdIWWs?oc=5",
+          "id": "videography-e589e5203a92",
+          "title": "All 6 ‘Hunger Games’ Movies, Ranked",
+          "excerpt": "The Hunger Games: Sunrise on the Reaping (2026) is the newest entry in the Hunger Games franchise that has adapted each book in the YA series by author Suzanne Collins, beginning with Katniss Everdeen ( Jennifer Lawrence ) trying to stay alive in a televised fight to the death until it turned into…",
+          "url": "https://nofilmschool.com/hunger-games-movies-ranked",
           "kind": "article"
         },
         {
-          "id": "videography-736516badacc",
-          "title": "Ready to Add One of These On-Sale Tilta Matte Boxes to Your Camera Setups?",
-          "excerpt": "Think you're ready to upgrade your camera setups with a tough and rugged, yet lightweight and compact, matte box? Well, you're in luck, as these Tilta Matte Box options are on sale and ready for your cameras. For this week's \" Deals of the Week \" roundup, we have several variations of this popular…",
-          "url": "https://nofilmschool.com/tilta-matte-box-deals",
+          "id": "videography-c8edb42c5295",
+          "title": "Camera Lab Tests 2026: The Best, the Worst and a 16-Stop Surprise – Focus Check ep149",
+          "excerpt": "Every year, Nino asks Gunther to lab test a new device with a small sensor and a fixed lens, and every year Gunther says no. But this year, he finally said yes, and the DJI Osmo Pocket 4P showed 16 stops above the noise floor. We had never seen that before, not even from the ARRI ALEXA 35. We go…",
+          "url": "https://www.cined.com/camera-lab-tests-2026-the-best-the-worst-and-a-16-stop-surprise-focus-check-ep149/",
           "kind": "article"
         },
         {
-          "id": "videography-0faa5255282a",
-          "title": "How to Write a Romance Built on Character, Not Beats",
-          "excerpt": "There are no real shortcuts to writing something good, especially since there are so many ways to attack story. The closest you can probably get if you're writing in a specific genre is to look at that genre's story tropes and just copy the steps. I'm thinking in this case specifically of Lifetime…",
-          "url": "https://nofilmschool.com/heart-framework-writing-romance",
-          "kind": "article"
-        },
-        {
-          "id": "videography-826e8a8e78a0",
-          "title": "Give me 10 minutes. I’ll change the way you color.",
-          "excerpt": "I like to think I have integrity and I'm honest with the people that watch my videos. The truth of the matter is for the entirety of the time that I've been making videos since 2017 [music] to now, I've not really been good at coloring. I'm an adjustment layer guy. I just stack them and stack them…",
-          "url": "https://www.youtube.com/watch?v=cVuvWegi9jI",
+          "id": "videography-934f65bd53aa",
+          "title": "Ranking the worlds most popular pens pt 2",
+          "excerpt": "What's in my camera bag?! : MY 2023 UPDATED KIT!! Collaborations",
+          "url": "https://www.youtube.com/watch?v=WOKSgSPW1YM",
           "kind": "video",
           "source": "Peter McKinnon"
         },
         {
-          "id": "videography-1771e0b70364",
-          "title": "Kodak Released A New Film Stock: Kodak Verita 200D",
-          "excerpt": "This video is sponsored by Squarespace: the all-in-one platform to build your website. In 2007, Kodak released what was, without a doubt, their most technically proficient 35mm negative cinema film stock ever created. They called it Kodak Vision 3. This formulation wasn’t just a minor tweak; it was…",
-          "url": "https://www.youtube.com/watch?v=7iLJNsee3B8",
+          "id": "videography-68bae584e80a",
+          "title": "5 Ways To Shoot Car Scenes",
+          "excerpt": "Let's break down 5 options for shooting car scenes, how each is done and what gear and crew is required. We will rank them by budget, from a low-cost solo-operator method, scaling up to high-end industry workflows. GEAR: MUSIC: Dyalla - 'Fred On The Fritz' Sara, The Instrumentalist - 'Yellow…",
+          "url": "https://www.youtube.com/watch?v=tDdsZpeDLdQ",
           "kind": "video",
           "source": "In Depth Cine"
         },
         {
-          "id": "videography-e1734f267876",
-          "title": "Did Instagram kill photography?",
-          "excerpt": "I was talking with my friend Peter Andrew recently, who is an amazing photographer. We actually feature a ton of his work here in the cafe. His work is all over Toronto. It's in the homes of celebrities. It's on billboards. It's everywhere. He's a real photographer. And that that comment right…",
-          "url": "https://www.youtube.com/watch?v=fA3pFXwTnKw",
-          "kind": "video",
-          "source": "Peter McKinnon"
+          "id": "videography-a061b35c1b63",
+          "title": "DaVinci Resolve 21.2 Goes Touchscreen on MacBook Pro - Y.M.Cinema",
+          "excerpt": "DaVinci Resolve 21.2 Goes Touchscreen on MacBook Pro &nbsp;&nbsp; Y.M.Cinema",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOamRwM1F2UmRVdHRkYjlXVnNiamM1RzFrSkg5dy1BUk9ScmNmaWk3RnpBWVBVRElPWjR0Y2ZLeWxaNElkUFlwaS1HNDJWMW1hd0NtOG1xTW91eEhoaFJ6LTVLVkpSdnUyRG16RjUzZldMT1hZbl8yWEwtdXJpQWdmNkFFQQ?oc=5",
+          "kind": "article"
         },
         {
-          "id": "videography-c7c1ebd1d499",
-          "title": "How Cinematographers Choose Their Grip Packages",
-          "excerpt": "This video is sponsored by Squarespace: the all-in-one platform to build your website. From the largest swopping crane movements to the subtlest tracking shot, or even a shot mounted directly onto a vehicle, grips are responsible. Grip gear is the backbone of executing any safe and efficient camera…",
-          "url": "https://www.youtube.com/watch?v=mtT6fNnAeOE",
-          "kind": "video",
-          "source": "In Depth Cine"
+          "id": "videography-d482da2c2296",
+          "title": "New in Frame.io: InDesign Previews, Spacebar Quicklook, and IBC 2026",
+          "excerpt": "Three updates and a heads-up. From full multi-page InDesign previews to a spacebar shortcut that flies through your assets, plus a simpler way to buy Frame.io. And if you’re headed to IBC this September, come...",
+          "url": "https://blog.frame.io/2026/09/08/new-in-frame-io-indesign-previews-spacebar-quicklook-and-ibc-2026/",
+          "kind": "article"
+        },
+        {
+          "id": "videography-8e9903cb99c7",
+          "title": "Which PremiumBeat Subscription Plan is Right For You?",
+          "excerpt": "Finding the perfect music for your video or creative project can be a heavy load for artists, creators, and agencies. Between licensing complexities around where you can …",
+          "url": "https://www.premiumbeat.com/blog/which-premiumbeat-subscription-plan-is-right-for-you/",
+          "kind": "article"
         }
       ]
     },
     "science": {
-      "days_since_last_article": 3,
+      "days_since_last_article": 149,
       "items": [
         {
-          "id": "science-e48291ffb2ad",
-          "title": "Underground gases may explain Earth’s most devastating climate changes and mass extinctions - The Brighter Side of News",
-          "excerpt": "Underground gases may explain Earth’s most devastating climate changes and mass extinctions &nbsp;&nbsp; The Brighter Side of News",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYm1BeXRYN2xmanNvbHBycFZlMTlsd0o2cHc4VEFnaVQ0cmxlR21PdlByZzFCVVMxU2lRQV92X3dHWkdkYTZUWEtYc0wydC1DVGNGUjVxa3hzSW9Kd1NXbmJPcEdvckl0UWZMN0I3Rk5xZVdpVWFRLUJpTzY4OVNFMkRCSW9IX285RTEzTXEtMUZlNUJNQS1pbmN2WkZtOEpCTXhEZVFIdklGZFhzei1OWW5qM2FlR2ctZk1zRU1zVjhlaFRsY3BXTA?oc=5",
+          "id": "science-09fbf4660bd7",
+          "title": "Squeaky sneakers and a big Schrödinger’s cat — the Nature Podcast highlights of 2026",
+          "excerpt": "",
+          "url": "https://www.nature.com/articles/d41586-026-03924-0",
           "kind": "article"
         },
         {
-          "id": "science-957b8eddcea9",
-          "title": "'Flying focus' laser overcomes key limitation in plasma-based particle accelerators",
-          "excerpt": "In a new Nature Physics study, researchers accelerated electrons to more than twice the energy predicted by the traditional dephasing limit for laser-plasma accelerators operating over the same distance. This was made possible by a specially engineered laser pulse called a flying focus, which…",
-          "url": "https://phys.org/news/2026-08-flying-focus-laser-key-limitation.html",
+          "id": "science-f4b2863588b2",
+          "title": "The growing problem of fabricated scientific research - PBS",
+          "excerpt": "The growing problem of fabricated scientific research &nbsp;&nbsp; PBS",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNUZpVG83VTVKUVNhYXJHR2J3enhDVVpaUm1hTndRX0pHVXJ0UHFMZjB0TEl5NjM1YWw0NExuQ0pxd0JjT2lGS0ZmbGtFZVRBVlVodXBIYWw3VS1TV0RXYUZqQk9XRWVVbncyU3dpS21VUmtHbmJ5aU1PVGhyOERBMFBvYmJxWkxIU181ZHNKVnI?oc=5",
           "kind": "article"
         },
         {
-          "id": "science-adeac27270b8",
-          "title": "‘Super El Niño’ could bring wet winter and flooding to western US, climate scientists warn - The Guardian",
-          "excerpt": "‘Super El Niño’ could bring wet winter and flooding to western US, climate scientists warn &nbsp;&nbsp; The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORHdnSkREV1FFeHlrdnY1YlU4aVQwTlE4bEJGRi1QWXlvSHRhSGgzSkw2eFkxT1EwSS1XS0x5YUItRmFEMkJKbEwtYXhrOVFFYW5MY3hVS2hvQVllcVl6Wi1EM041aDlMVFZIQUdVbkZFMUpxVFFuRGZiV3BkeWFsV2NaWQ?oc=5",
+          "id": "science-2afa5e6c6f75",
+          "title": "Turning plants into efficient biofactories",
+          "excerpt": "One major advantage of chloroplast genetic engineering is the ability to introduce several synthetic genes into chloroplasts at once as a single piece of DNA. This offers considerable potential for using plants as production platforms for biomaterials, high-value proteins and pharmaceuticals.",
+          "url": "https://phys.org/news/2026-12-efficient-biofactories.html",
           "kind": "article"
         },
         {
-          "id": "science-c7ac87aaf50c",
-          "title": "Butterfly ranges shift worldwide amid climate change, with most species expanding their reach",
-          "excerpt": "A global analysis of range-shift records for 1,758 butterfly species—10% of known butterfly species—found that 80% had expanded their range and that 79% of all recorded range shifts were linked to climate change and extreme weather events. The new study, published in Nature Ecology & Evolution…",
-          "url": "https://phys.org/news/2026-08-butterfly-ranges-shift-worldwide-climate.html",
+          "id": "science-32b8cd412efe",
+          "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
+          "excerpt": "Misidentified as fungus, humans apparently prepared them and stored them in the soil.",
+          "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
           "kind": "article"
         },
         {
-          "id": "science-29d6fe1f1f48",
-          "title": "Meteorite that smashed through a New Jersey roof reveals clues to life’s origins",
-          "excerpt": "A rare meteorite that crashed through a New Jersey roof contains evidence of ancient salty fluids, organic compounds, and amino acids from a primitive asteroid. Its pristine chemistry could offer new clues about how space rocks helped supply early Earth with some of the ingredients needed for life.",
-          "url": "https://www.sciencedaily.com/releases/2026/08/260807035145.htm",
+          "id": "science-695000c0a345",
+          "title": "Bizarre crocodiles ruled Australia for 50 million years. What happened to them?",
+          "excerpt": "Australasia was once dominated by a bizarre family of crocodilians that included giant aquatic predators, dwarf island species, and formidable hunters that stalked prey on land. Fossil and archaeological evidence suggests humans may have played a role in wiping out some of the last survivors of…",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261222065132.htm",
           "kind": "article"
         },
         {
-          "id": "science-65183b6b8f12",
-          "title": "This tiny gold crystal could bring quantum technology out of the deep freeze",
-          "excerpt": "Scientists have created the first quantum material that can sort and transport different quantum states of light at room temperature, potentially removing the need for bulky, ultra-cold refrigeration systems. Built from a gold film carved with hundreds of microscopic structures, the ultrathin…",
-          "url": "https://www.sciencedaily.com/releases/2026/08/260806050706.htm",
+          "id": "science-d90aea43b4b8",
+          "title": "This year’s fossil finds make us glad we’re living in 2026",
+          "excerpt": "A massive series of T. rex ’s footprints is just one of the exciting artifacts researchers dug up this year.",
+          "url": "https://www.sciencenews.org/article/2026-fossil-finds-artifacts-digs",
           "kind": "article"
         },
         {
-          "id": "science-5c8367fe1def",
-          "title": "Neutrinos From Deep Inside Earth Provide a New Picture of the Mantle",
-          "excerpt": "A global constellation of neutrino detectors is creating a never-before-seen view of the radioactive elements that power Earth’s tectonic heat engine. The post Neutrinos From Deep Inside Earth Provide a New Picture of the Mantle first appeared on Quanta Magazine",
-          "url": "https://www.quantamagazine.org/neutrinos-from-deep-inside-earth-provide-a-new-picture-of-the-mantle-20260807/",
+          "id": "science-ee44fd70204a",
+          "title": "The Year Mathematics Changed Forever",
+          "excerpt": "This year’s video recapping the biggest breakthroughs in mathematics had to race to keep up with a torrent of groundbreaking AI-powered proofs. The post The Year Mathematics Changed Forever first appeared on Quanta Magazine",
+          "url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
           "kind": "article"
         },
         {
-          "id": "science-e5f79693a520",
-          "title": "Why Humanity Will Never Leave The Solar System",
-          "excerpt": "The latest limited Edition Pin is here. Now available on the kurzgesagt Shop. You will never leave the solar system. Nobody alive today will. And maybe no human ever. Locked in by an invisible barrier, impossible to overcome for carbon based animals like us. And not just us – there may be millions…",
-          "url": "https://www.youtube.com/watch?v=Cyl3X88KEgg",
+          "id": "science-1d82ff596593",
+          "title": "The Most Terrifying Virus on Earth",
+          "excerpt": "Sources & further reading: This video was made possible through a grant by Gates Ventures. Mupedzanyika is also known as \"The one who wipes out the land\". This retrovirus is one of the most effective killers, and unlike most other viruses, which try to avoid your immune system, it does the…",
+          "url": "https://www.youtube.com/watch?v=h_eoe--f5Jk",
           "kind": "video",
           "source": "Kurzgesagt – In a Nutshell"
         }

@@ -274,6 +274,354 @@
         ],
         "correct": 1
       }
+    ],
+    "rba-cash-rate": [
+      {
+        "q": "The RBA raises the cash rate by 0.25 points. What happens first in the chain that follows?",
+        "options": [
+          "House prices fall straight away",
+          "Banks usually lift variable lending rates within weeks",
+          "The inflation rate drops the next day",
+          "The AUD always weakens"
+        ],
+        "correct": 1
+      }
+    ],
+    "monetary-policy-transmission": [
+      {
+        "q": "Which path best describes how a cash rate rise slows inflation?",
+        "options": [
+          "Higher borrowing costs cut household spending, which cools demand and price pressure",
+          "Higher rates directly cut the price of imported goods",
+          "Higher rates raise wages, which lowers prices",
+          "Higher rates raise government spending, which cools demand"
+        ],
+        "correct": 0
+      }
+    ],
+    "inflation-targeting": [
+      {
+        "q": "The RBA targets 2–3% inflation over time. Inflation runs at 4.5% and the labour market is tight. What does the target imply?",
+        "options": [
+          "The target is met, because 4.5% is near 3%",
+          "The RBA should cut rates to help growth",
+          "The RBA should drop the target for a year",
+          "Policy should stay tight until inflation heads back toward the band"
+        ],
+        "correct": 3
+      }
+    ],
+    "trimmed-mean-inflation": [
+      {
+        "q": "Why does the RBA watch trimmed mean inflation as well as headline CPI?",
+        "options": [
+          "It adds energy prices to the headline figure",
+          "It only counts goods made in Australia",
+          "It removes the largest price swings, so it shows the underlying trend",
+          "It is published earlier than the CPI"
+        ],
+        "correct": 2
+      }
+    ],
+    "rag": [
+      {
+        "q": "An app answers questions about a company's changing policy documents. Which design fits retrieval-augmented generation?",
+        "options": [
+          "Retrain the model each night on all documents",
+          "Fetch the relevant policy passages at question time and give them to the model",
+          "Ask the model to recall the policies from training",
+          "Store every answer and reuse it forever"
+        ],
+        "correct": 1
+      }
+    ],
+    "app-monetisation-models": [
+      {
+        "q": "A solo developer has a niche utility app with a small, loyal audience. Which first choice fits best?",
+        "options": [
+          "Test one simple model, such as a paid upgrade, and measure conversion",
+          "Launch ads, subscriptions and in-app purchases together",
+          "Charge nothing and never add revenue",
+          "Copy the largest competitor's model without testing"
+        ],
+        "correct": 0
+      }
+    ],
+    "freemium-conversion": [
+      {
+        "q": "An app has 20,000 free users and 2% convert to paid. The price is $30 a year. What is the yearly revenue?",
+        "options": [
+          "$6,000",
+          "$600,000",
+          "$1,200",
+          "$12,000"
+        ],
+        "correct": 3
+      }
+    ],
+    "subscription-vs-one-time": [
+      {
+        "q": "A tool has steady running costs for servers and AI calls each month. Which model suits it best?",
+        "options": [
+          "A one-time fee, because users prefer it",
+          "A one-time fee, because costs stop after purchase",
+          "A subscription, because income then matches ongoing cost",
+          "Free, because costs fall over time"
+        ],
+        "correct": 2
+      }
+    ],
+    "color-theory-basics": [
+      {
+        "q": "A designer mixes red and green light on a screen. What colour does the eye see?",
+        "options": [
+          "Brown, because screens mix pigments",
+          "Yellow, because screens add light (RGB)",
+          "Purple, because red dominates",
+          "Grey, because the colours cancel"
+        ],
+        "correct": 1
+      }
+    ],
+    "color-harmony-schemes": [
+      {
+        "q": "You want a calm interface with low contrast between hues. Which scheme fits?",
+        "options": [
+          "Analogous colours, which sit next to each other on the wheel",
+          "Complementary colours, which sit opposite",
+          "Triadic colours spread evenly around the wheel",
+          "Pure black and white only"
+        ],
+        "correct": 0
+      }
+    ],
+    "semantic-color-mapping": [
+      {
+        "q": "A form shows errors in red and success in green. Some users are colour-blind. What should you add?",
+        "options": [
+          "A brighter red",
+          "A second shade of green",
+          "Nothing, as colour is enough",
+          "An icon or text label so meaning does not rely on colour alone"
+        ],
+        "correct": 3
+      }
+    ],
+    "ankle-sprain-grading": [
+      {
+        "q": "After a sprain, a person cannot bear weight and the joint is unstable with a complete ligament tear. Which grade is this?",
+        "options": [
+          "Grade 1",
+          "Grade 2, a mild stretch",
+          "Grade 3",
+          "No grade, as a tear is not a sprain"
+        ],
+        "correct": 2
+      }
+    ],
+    "functional-rehab-progression": [
+      {
+        "q": "Which order best fits the return to sport after an ankle sprain?",
+        "options": [
+          "Sport drills first, then strength",
+          "Pain control, range of motion, strength, balance, then sport-specific drills",
+          "Full rest until all pain ends, then match play",
+          "Balance work only, with no strength work"
+        ],
+        "correct": 1
+      }
+    ],
+    "proprioception-training": [
+      {
+        "q": "Why do single-leg balance drills help after an ankle sprain?",
+        "options": [
+          "They retrain the joint's position sense, which lowers re-injury risk",
+          "They stretch the ligament back to its old length",
+          "They replace the need for strength work",
+          "They only build the calf muscle"
+        ],
+        "correct": 0
+      }
+    ],
+    "life-insurance-ai-applications": [
+      {
+        "q": "An insurer uses AI to triage claims. Which safeguard matters most?",
+        "options": [
+          "Removing all audit logs to save cost",
+          "Letting the model set premiums without checks",
+          "Using only the newest model",
+          "A human review path for declined or unclear claims"
+        ],
+        "correct": 3
+      }
+    ],
+    "insurance-protection-gap": [
+      {
+        "q": "What does the insurance protection gap measure?",
+        "options": [
+          "The gap between premiums and claims",
+          "The gap between two insurers' prices",
+          "The shortfall between cover people hold and the cover they need",
+          "The delay before a claim is paid"
+        ],
+        "correct": 2
+      }
+    ],
+    "risk-cycle-compression": [
+      {
+        "q": "An insurer sees the shift from soft pricing to hard pricing happen in months, not years. What does this describe?",
+        "options": [
+          "A longer cycle with more stable pricing",
+          "A compressed risk cycle",
+          "A fixed-rate period",
+          "A reserve release"
+        ],
+        "correct": 1
+      }
+    ],
+    "cold-exposure-adaptation": [
+      {
+        "q": "A person takes short cold showers for several weeks and feels the cold less. What is the best description?",
+        "options": [
+          "Adaptation, because the body's response to the same cold weakens",
+          "Permanent damage to the nerves",
+          "The water is warmer than before",
+          "A loss of the ability to sense temperature"
+        ],
+        "correct": 0
+      }
+    ],
+    "hrv-recovery-tracking": [
+      {
+        "q": "Your resting HRV drops well below your own baseline for several days. What does this suggest?",
+        "options": [
+          "You should train harder",
+          "Your heart is perfectly fit",
+          "The device is broken",
+          "More recovery may be needed, based on your own trend"
+        ],
+        "correct": 3
+      }
+    ],
+    "design-tokens": [
+      {
+        "q": "A brand colour changes. The team used design tokens. What is the benefit?",
+        "options": [
+          "They must edit each screen by hand",
+          "Designers must redraw all components",
+          "They change one token value and every place that uses it updates",
+          "Nothing changes until the next release"
+        ],
+        "correct": 2
+      }
+    ],
+    "design-system-governance": [
+      {
+        "q": "Two teams add near-identical buttons to a shared design system. What does good governance do?",
+        "options": [
+          "Keep both and add a third",
+          "Use a clear review process that merges them into one component",
+          "Delete the system",
+          "Let each team keep its own copy"
+        ],
+        "correct": 1
+      }
+    ],
+    "carbon-capture-and-storage": [
+      {
+        "q": "Which step describes carbon capture and storage?",
+        "options": [
+          "Capture CO2 from a source and inject it underground for long-term storage",
+          "Plant trees next to a power plant",
+          "Burn CO2 to release its energy",
+          "Dissolve CO2 in fuel tanks"
+        ],
+        "correct": 0
+      }
+    ],
+    "revenue-per-install": [
+      {
+        "q": "An app has 50,000 installs in a month and earns $15,000 from those users. What is its revenue per install?",
+        "options": [
+          "$3.33",
+          "$0.03",
+          "$30",
+          "$0.30"
+        ],
+        "correct": 3
+      }
+    ],
+    "paywall-strategy": [
+      {
+        "q": "A user hits a paywall before seeing any value. Conversion is low. Which change best fits the paywall strategy?",
+        "options": [
+          "Make the paywall larger",
+          "Remove the price",
+          "Show the value first, then ask for payment at a moment of need",
+          "Add a second paywall"
+        ],
+        "correct": 2
+      }
+    ],
+    "cohort-retention-curve": [
+      {
+        "q": "A cohort's retention curve falls steeply, then flattens at 20%. What does the flat part show?",
+        "options": [
+          "Everyone has left",
+          "A stable core of users who keep using the app",
+          "The app has no users",
+          "The curve is a data error"
+        ],
+        "correct": 1
+      }
+    ],
+    "user-resurrection": [
+      {
+        "q": "An app wants to bring back users who stopped opening it 60 days ago. Which approach fits best?",
+        "options": [
+          "Send a targeted message tied to a new feature that matters to them",
+          "Send the same message to every user daily",
+          "Delete their accounts",
+          "Ignore them"
+        ],
+        "correct": 0
+      }
+    ],
+    "opt-in-adverse-selection": [
+      {
+        "q": "A cover is opt-in, and healthy people skip it. What happens to the risk pool?",
+        "options": [
+          "It gets safer, so premiums fall",
+          "Nothing changes",
+          "Claims stop",
+          "It gets riskier, so premiums rise"
+        ],
+        "correct": 3
+      }
+    ],
+    "transitory-supply-shock": [
+      {
+        "q": "A storm closes a port for two weeks and prices jump, then fall back. How should a central bank treat this?",
+        "options": [
+          "Raise rates sharply at once",
+          "Cut rates to zero",
+          "Usually look through it, because the effect fades",
+          "Change the inflation target"
+        ],
+        "correct": 2
+      }
+    ],
+    "marginal-barrel-pricing": [
+      {
+        "q": "Demand needs the last, most costly barrel to be produced. What sets the market price?",
+        "options": [
+          "The average cost of all barrels",
+          "The cost of that marginal barrel",
+          "The cheapest barrel's cost",
+          "The cost set by the central bank"
+        ],
+        "correct": 1
+      }
     ]
   }
 }

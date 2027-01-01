@@ -1,8 +1,39 @@
 {
   "version": 1,
-  "generatedAt": "2026-08-11T06:31:46.798Z",
-  "count": 70,
+  "generatedAt": "2027-01-01T01:04:50.347Z",
+  "count": 71,
   "articles": [
+    {
+      "id": "2027-01-01-a-model-hides-most-facts-in-shared-neurons",
+      "slug": "a-model-hides-most-facts-in-shared-neurons",
+      "interest": "llm-internals",
+      "interests": [
+        "llm-internals"
+      ],
+      "mode": "learn",
+      "title": "A language model hides most facts across many neurons, and only famous ones get a tidy home",
+      "summary": "In a 550B-parameter model, about half of famous people's birth years sit in one neuron, but obscure people's years are spread over dozens or hundreds. Here is why.",
+      "tags": [
+        "interpretability",
+        "superposition",
+        "neurons",
+        "llm-internals"
+      ],
+      "created_at": "2027-01-01",
+      "expire_at": null,
+      "concepts_taught": [
+        "superposition",
+        "polysemantic-neuron",
+        "feature-sparsity"
+      ],
+      "concepts_assumed": [],
+      "concepts_reinforced": [],
+      "source_count": 2,
+      "word_count": 882,
+      "merged_from": [],
+      "merged_into": null,
+      "path": "articles/2027-01-01/a-model-hides-most-facts-in-shared-neurons.html"
+    },
     {
       "id": "2026-08-09-oil-stopped-pricing-the-hormuz-war-months-ago",
       "slug": "oil-stopped-pricing-the-hormuz-war-months-ago",

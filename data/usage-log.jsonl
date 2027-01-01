@@ -50,3 +50,4 @@
 {"date":"2026-08-07","articles":1,"cost_usd":null,"input":null,"output":null,"cache_read":null,"cache_creation":null,"turns":null,"model":"sonnet"}
 {"date":"2026-08-07","articles":1,"cost_usd":3.099044,"input":5157,"output":45178,"cache_read":5070340,"cache_creation":131248,"turns":48,"model":"sonnet"}
 {"date":"2026-08-08","articles":1,"cost_usd":null,"input":null,"output":null,"cache_read":null,"cache_creation":null,"turns":null,"model":"sonnet"}
+{"date":"2027-01-01","articles":1,"cost_usd":0.5422874,"input":38,"output":14940,"cache_read":697939,"cache_creation":71720,"turns":24,"model":"sonnet","phases":{"research":{"cost_usd":0.2350688,"turns":12,"input":16,"output":3799,"cache_read":254344,"cache_creation":33905},"author":{"cost_usd":0.30721859999999995,"turns":12,"input":22,"output":11141,"cache_read":443595,"cache_creation":37815}}}

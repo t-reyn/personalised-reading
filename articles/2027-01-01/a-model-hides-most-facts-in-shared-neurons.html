@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A language model hides most facts across many neurons, and only famous ones get a tidy home</title>
+  <meta name="description" content="In a 550B-parameter model, about half of famous people's birth years sit in one neuron, but obscure people's years are spread over dozens or hundreds. Here is why." />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@100..900&family=VT323&display=swap" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script>window.PR_BASE = "../../";</script>
+</head>
+<body data-page="article" data-interest="llm-internals">
+  <main class="doc-wrap">
+    <a class="doc-back" href="../../index.html?article=2027-01-01-a-model-hides-most-facts-in-shared-neurons">← Back to reading</a>
+
+    <article class="doc">
+      <header class="doc-head">
+        <p class="eyebrow"><span class="dot"></span>🧠 How LLMs Work</p>
+        <h1>A language model hides most facts across many neurons, and only famous ones get a tidy home</h1>
+        <p class="doc-meta">1 January 2027 · synthesised from 2 sources</p>
+        <p class="doc-summary">In a 550B-parameter model, about half of famous people's birth years sit in one neuron, but obscure people's years are spread over dozens or hundreds. Here is why.</p>
+      </header>
+
+      <div class="doc-body">
+        <p>A language model stores far more facts than it has neurons. So it cannot give each fact its own neuron. A December 2026 study shows what it does instead, and the answer changes how you should think about "looking inside" a model.</p>
+
+<h2>The test: where does a birth year live?</h2>
+<p>Researchers at Transformer Circuits studied Nemotron 3 Ultra, a 550B-parameter mixture-of-experts model. They took 768,474 people born in the last millennium. The model completed each person's birth year correctly. The people came from a set of 1.8 million Wikipedia people.</p>
+<p>For each person, the team gave the model the first three digits of the year. They then switched off the routed experts in layers 34 to 42. The last digit got worse. Next, they added back that person's most active neurons one at a time. They stopped when 80% of the damage was undone. The exact years were readable only in those layers.</p>
+<p>First, a plain definition. A neuron is one number that the network computes. A "feature" is a direction of meaning: a pattern across many such numbers that stands for one idea, such as "born in the 1950s".</p>
+
+<h2>Fame decides how tidy the storage is</h2>
+<p>The count of neurons needed depended on how famous the person was. For people with 100 or more Wikipedia pages, about half needed only one neuron. For people with one to four pages, most needed dozens or hundreds.</p>
+<p>The authors give one obscure person as an example. The top 200 neurons together undid 93% of the damage. Yet each of those neurons, alone, pointed toward many different years. No single neuron held the answer. The answer appeared when the neurons combined.</p>
+<p>Ablating the top neuron of a famous person changed the predicted year only 1% of the time. This is a surprise. Even when one neuron does the main job, the model does not depend on it alone. The authors also report a wider pattern. Across many fact types, obscure subjects needed about 10 times as many neurons as famous ones to recover half the answers.</p>
+
+<h2>Two terms for the two cases</h2>
+<p>A neuron that fires for several unrelated ideas is <strong>polysemantic</strong>. A neuron that fires for one idea is <strong>monosemantic</strong>. The famous people's years are the near-monosemantic case. The obscure people's years are the polysemantic case. Each neuron in the group of 200 points toward many years, so each one is polysemantic.</p>
+<p>A 2022 paper, <em>Toy Models of Superposition</em> (Elhage and colleagues), gave the reason. The abstract says neural networks "often pack many unrelated concepts into a single neuron". Its small models show that this packing, called <strong>superposition</strong>, fully explains polysemanticity in that simplified setting. The network stores extra features in shared space, and the neurons pay the price by meaning several things.</p>
+
+<h2>Why the packing works: sparsity</h2>
+<p>Think of a hotel with 100 rooms and 1,000 guests on the books. This plan fails if all guests arrive on the same night. It works if each guest arrives on a rare, different night. Features behave like these guests. Most facts are unused in most sentences. A sentence about a cricket match does not need the birth year of an obscure 1890s clerk.</p>
+<p>This property is <strong>feature sparsity</strong>: each feature is active only rarely. Because features seldom appear together, the model can let them overlap in the same neurons. It accepts a little interference in the rare case when two collide. Without sparsity, the overlap would cause constant errors, and the packing would not pay off.</p>
+<p>Fame is a kind of frequency. A famous person appears in the training text thousands of times, so the model has strong reason to give the fact a clean, dedicated place. An obscure person appears a handful of times. The model stores that fact cheaply, spread across shared neurons. The authors link this to computation in superposition: facts are hashed across shared neurons, and the answer emerges from their combined output.</p>
+
+<h2>What this means when you build with AI</h2>
+<p>You cannot check what a model knows by finding "the neuron for X". For common facts it may work. For the long tail, which is most facts, it fails. The study's authors say there may be "an irreducible limit to how much of a model we can understand one neuron at a time."</p>
+<p>The authors add two cautions. Birth years are unusually clean. For most other fact types, even famous subjects need more than one neuron. Also, the toy models in the 2022 paper are small networks trained on synthetic data, so how far they transfer to real models is uncertain.</p>
+<p>The practical lesson is about the long tail. A model is most likely to be wrong about obscure people, places and details, and those are also the facts you cannot inspect. When your app depends on such a fact, put the fact in the prompt or fetch it from a source. Do not trust the model's memory of it.</p>
+
+<h2>Next time a model surprises you</h2>
+<p>Ask one question: did the model see this fact thousands of times, or a handful? The answer predicts how solid the memory is. When you read the next interpretability result, check whether it studies one neuron or a group. A claim about one neuron may describe only the famous cases.</p>
+      </div>
+
+      <footer class="doc-foot">
+        <h2 class="doc-foot-title">Sources</h2>
+        <ul class="doc-sources">
+          <li><a href="https://transformer-circuits.pub/2026/birthyears/index.html" rel="noopener" target="_blank">How many neurons does a model use to store someone's birthday? — Transformer Circuits</a></li>
+          <li><a href="https://arxiv.org/abs/2209.10652" rel="noopener" target="_blank">Toy Models of Superposition — Elhage et al.</a></li>
+        </ul>
+        <p class="doc-poweredby">Written for you by Claude · this article adapts to what you've learnt.</p>
+      </footer>
+    </article>
+  </main>
+
+  <script type="application/json" id="meta">
+{
+  "id": "2027-01-01-a-model-hides-most-facts-in-shared-neurons",
+  "slug": "a-model-hides-most-facts-in-shared-neurons",
+  "interest": "llm-internals",
+  "interests": [
+    "llm-internals"
+  ],
+  "mode": "learn",
+  "title": "A language model hides most facts across many neurons, and only famous ones get a tidy home",
+  "summary": "In a 550B-parameter model, about half of famous people's birth years sit in one neuron, but obscure people's years are spread over dozens or hundreds. Here is why.",
+  "tags": [
+    "interpretability",
+    "superposition",
+    "neurons",
+    "llm-internals"
+  ],
+  "created_at": "2027-01-01",
+  "concepts_taught": [
+    "superposition",
+    "polysemantic-neuron",
+    "feature-sparsity"
+  ],
+  "concepts_assumed": [],
+  "concepts_reinforced": [],
+  "sources": [
+    {
+      "title": "How many neurons does a model use to store someone's birthday? — Transformer Circuits",
+      "url": "https://transformer-circuits.pub/2026/birthyears/index.html"
+    },
+    {
+      "title": "Toy Models of Superposition — Elhage et al.",
+      "url": "https://arxiv.org/abs/2209.10652"
+    }
+  ],
+  "merged_from": [],
+  "merged_into": null,
+  "quick_check": [
+    {
+      "q": "A model stores more facts than it has neurons. Which mechanism does the article say makes this possible?",
+      "options": [
+        "Each fact gets its own private neuron in a much larger hidden layer",
+        "The model keeps most facts outside the network and looks them up later",
+        "Neurons are added during inference whenever a new fact is needed",
+        "Facts share neurons, and each answer comes from many neurons together"
+      ],
+      "correct": 3,
+      "concept": "superposition"
+    },
+    {
+      "q": "You probe a model and find one neuron that fires for a Roman emperor, a brand of tea and a chess opening. What does this show?",
+      "options": [
+        "The neuron is polysemantic, because it responds to unrelated ideas",
+        "The neuron is monosemantic, because it stores all three facts in one place",
+        "The model has a fault that more training would normally remove",
+        "The neuron stores only the most famous of the three ideas it fires for"
+      ],
+      "correct": 0,
+      "concept": "polysemantic-neuron"
+    },
+    {
+      "q": "You must ask a model about a household name and about a local councillor with two Wikipedia pages. Which plan follows from the study?",
+      "options": [
+        "Trust the model equally on both, because it answered both once",
+        "Check the household name first, because famous facts are the most spread out",
+        "Put the councillor's details in the prompt, because obscure facts are tangled",
+        "Trust the councillor more, because fewer pages means less noise in storage"
+      ],
+      "correct": 2,
+      "concept": "feature-sparsity"
+    }
+  ]
+}
+  </script>
+</body>
+</html>
