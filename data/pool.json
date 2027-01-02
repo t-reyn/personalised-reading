@@ -706,11 +706,14 @@
       "title": "This algorithm changed how I think about compression | Compression is Intelligence, part 3",
       "url": "https://www.youtube.com/watch?v=qbsb9DpdZ6s",
       "source": "3Blue1Brown",
-      "excerpt": "Arithmetic codes and what they reflect about compression & intelligence On Arithmetic Codes: On Asymmetric numeral systems: Ilya Sutskever, An Observation on Generalization A bit on prequential coding: These animations are largely made using a custom Python library, manim. See the FAQ comments here: Music by Vincent Rubinetti. 3blue1brown is a channel about animating math, in all senses of the wor",
+      "excerpt": "This animation is previewing an algorithm that can compress large pieces of text down to less than just one bit per character, which is kind of mind-boggling if you think about it. There's actually an open cash prize for text compression (it's known as the Hutter prize) available to anyone who can beat the current best record for compressing a gigabyte of Wikipedia as small as possible. I promise we'll build up to what exactly this animation is showing in due time, the core idea that it conveys This underlies well I was going to say it underlies several of the winning submissions here but that's not true it's actually the backbone for all of them every single one and the method is not even specific to text it is a fully general technique that you could use to compress images or videos audio really any data type and this algorithm also got me thinking differently about that phrase compression is intelligence but I'll save the discussion for that until the end As with any compression algorithm, you can think of this as two complementary programs: one used by a sender to encode text into ones and zeros (preferably as few as possible), and the other used by the receiver to decode that bit stream back into text. And the goal here is lossless compression, meaning that output needs to be an exact replica of the original input, and winners for that Hutter Prize are not just determined based on the size of this this compressed representation, it also takes into account the size of the decoding program. So imagine yourself right now setting out to win this prize. Where would you start? How would you even begin to concoct such an algorithm? One option would be to think deeply about the fundamental limit of compressibility; after all, understanding the nature of that limit might inform how to get close to it. We've covered this in a previous chapter, but it's worth a quick recap. Back in the nineteen forties, Claude Shannon showed that the number of bits used for an optimal compression of a message should be approximately the negative log base two of the probability of seeing that message. This negative log quantity is what he dubbed What he defined as the information of an",
       "published_at": "2026-11-17T16:43:16+00:00",
       "added_at": "2027-01-01T01:01:28.777Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "manual"
     },
     {
       "id": "llm-internals-2bc4a920b1b3",
@@ -785,11 +788,14 @@
       "title": "How I use LLMs",
       "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
       "source": "Andrej Karpathy",
-      "excerpt": "The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life. Links Educational Use Licensing This video is freely available for educational and internal training purposes. Educators, students, schools, u",
+      "excerpt": "hi everyone so in this video I would like to continue our general audience series on large language models like chpd now in the previous video deep dive into llms that you can find on my YouTube we went into a lot of the underhood fundamentals of how these models are trained and how you should think about their cognition or psychology now in this video I want to go into more practical applications of these tools I want to show you lots of examples I want to take you through all the different settings that are available and I want to show you how I use these tools and how you can also use them uh in your own life and work so let's dive in okay so first of all the web page that I have pulled up here is chp.com now as you might know chpt it was developed by openai and deployed in 2022 so this was the first time that people could actually just kind of like talk to a large language model through a text interface and this went viral and over all over the place on the internet and uh this was huge now since then though the ecosystem has grown a lot so I'm going to be showing you a lot of examples of Chachi PT specifically but now in 2025 uh there's many other apps that are kind of like Chachi PT like and this is now a much bigger and richer ecosystem so in particular I think Chachi PT by openai is this Original Gangster incumbent it's most popular and most featur rich also because it's been around the longest but there are many other kind of clones available I would say I don't think it's too unfair to say but in some cases there are kind of like unique experiences that are not found in chashi p and we're going to see examples of those so for example big Tech has followed with a lot of uh kind of chat GPT like experiences so for example Gemini met and co-pilot from Google meta and Microsoft respectively and there's also a number of startups so for example anthropic uh has Claud which is kind of like a chasht equivalent xai which is elon's company has Gro uh and there's many others so all of these here are from the United States um companies basically deep seek is a Chinese company and lchat is a French company Mistral now where can you find these and how can you keep t",
       "published_at": "2025-02-27T22:29:56+00:00",
       "added_at": "2027-01-01T01:01:28.759Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "llm-internals-85c92c7e552f",
@@ -799,11 +805,14 @@
       "title": "Deep Dive into LLMs like ChatGPT",
       "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
       "source": "Andrej Karpathy",
-      "excerpt": "This is a general audience deep dive into the Large Language Model (LLM) AI technology that powers ChatGPT and related products. It is covers the full training stack of how the models are developed, along with mental models of how to think about their \"psychology\", and how to get the best use them in practical applications. I have one \"Intro to LLMs\" video already from ~year ago, but that is just ",
+      "excerpt": "hi everyone so I've wanted to make this video for a while it is a comprehensive but General audience introduction to large language models like Chachi PT and what I'm hoping to achieve in this video is to give you kind of mental models for thinking through what it is that this tool is it is obviously magical and amazing in some respects it's uh really good at some things not very good at other things and there's also a lot of sharp edges to be aware of so what is behind this text box you can put anything in there and press enter but uh what should we be putting there and what are these words generated back how does this work and what what are you talking to exactly so I'm hoping to get at all those topics in this video we're going to go through the entire pipeline of how this stuff is built but I'm going to keep everything uh sort of accessible to a general audience so let's take a look at first how you build something like chpt and along the way I'm going to talk about um you know some of the sort of cognitive psychological implications of the tools okay so let's build Chachi PT so there's going to be multiple stages arranged sequentially the first stage is called the pre-training stage and the first step of the pre-training stage is to download and process the internet now to get a sense of what this roughly looks like I recommend looking at this URL here so um this company called hugging face uh collected and created and curated this data set called Fine web and they go into a lot of detail on this block post on how how they constructed the fine web data set and all of the major llm providers like open AI anthropic and Google and so on will have some equivalent internally of something like the fine web data set so roughly what are we trying to achieve here we're trying to get ton of text from the internet from publicly available sources so we're trying to have a huge quantity of very high quality documents and we also want very large diversity of documents because we want to have a lot of knowledge inside these models so we want large diversity of high quality documents and we want many many of them and achieving this is uh quite complicated and as you can se",
       "published_at": "2025-02-05T18:23:47+00:00",
       "added_at": "2027-01-01T01:01:28.759Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "llm-internals-a1ca79cb7ea7",
@@ -839,11 +848,14 @@
       "title": "Let's reproduce GPT-2 (124M)",
       "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
       "source": "Andrej Karpathy",
-      "excerpt": "We reproduce the GPT-2 (124M) from scratch. This video covers the whole process: First we build the GPT-2 network, then we optimize its training to be really fast, then we set up the training run following the GPT-2 and GPT-3 paper and their hyperparameters, then we hit run, and come back the next morning to see our results, and enjoy some amusing model generations. Keep in mind that in some place",
+      "excerpt": "hi everyone so today we are going to be continuing our Zero to Hero series and in particular today we are going to reproduce the gpt2 model the 124 million version of it so when openi released gpt2 this was 2019 and they released it with this blog post on top of that they released this paper and on top of that they released this code on GitHub so open a/ gpt2 now when we talk about reproducing gpt2 we have to be careful because in particular in this video we're going to be reproducing the 124 million parameter model so the thing to realize is that there's always a miniseries when these are releases are made so there are the gpt2 miniseries made up of models at different sizes and usually the biggest model is called the gpt2 but basically the reason we do that is because you can put the model sizes on the x-axis of plots like this and on the Y AIS you put a lot of uh Downstream metrics that you're interested in like translation summarization question answering and so on and you can chart out these scaling laws so basically as the model size increases you're getting better and better at Downstream metrics and so in particular for gpt2 if we scroll down in paper there are four models in the gpt2 miniseries starting at 124 million all the way up to 1558 million now the reason my numbers the way I say them disagree with this table is that this table is wrong if you actually go to the uh gpt2 uh GitHub repo they sort of say that um there was an error in how they added up the parameters but basically this is the 124 million parameter model Etc so the 124 million parameter had 12 layers in the Transformer and it had 768 channels in the Transformer 768 dimensions and I'm going to be assuming some familiarity with what these terms mean because I covered all of this in my previous video let's build gpt2 uh let's build GPT from scratch so I covered that in the previous video in this playlist now if we do everything correctly and everything works out well by the end of this video we're going to see something like this where we're looking at the validation loss which basically um measures how good we are at predicting the next token in a sequence on some validation data that ",
       "published_at": "2024-06-09T23:31:35+00:00",
       "added_at": "2027-01-01T01:01:28.759Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "design-6e4aeba187c6",
@@ -892,11 +904,14 @@
       "title": "The Childhood Skill That Makes You More Valuable",
       "url": "https://www.youtube.com/watch?v=eAzYeJsu56U",
       "source": "The Futur",
-      "excerpt": "If you're feeling stuck in your business, it's probably not your skills. It's the way you were taught to think. Somewhere between childhood and adulthood, you learned there's only one right answer to every problem. That thinking gets you conventional results, and it limits the solutions you can bring to your clients. In this clip from the Reframe masterclass, @ChrisDo shows you how to think differ",
+      "excerpt": "Sir Ken Robinson has this great TED Talk. I think it's the most viewed TED Talk. And he said that we don't grow into creativity, we grow out of creativity. That all of us are creative, but something happened on the way to adulthood that it was stripped away. So there's another quote that says the artist is the child who survived into adulthood. So it's like when you look at children, they're all creative. You can see it. You know as your kid, you get like a block of clay, some crayons, and a pair of scissors, and you were just so happy. And then as you get older, they take your crowns away, they take the clay away, and they say don't run with scissors. And so you don't do anything anymore. So I'm going to give you your crowns back, metaphorically and literally, okay? So here's what I want you to do. Before you do anything, I just want you to look at the other person, and I want you to draw a portrait of the person in front of you. Okay, the time starts now. Yeah, anybody feel really stressed out drawing the other person? Well, why are you so stressed out? So you felt a a sense of responsibility to accurately portray the other person and make them look flattering? Yes? >> Yes. >> Okay. Who said no? You're [laughter] like, what was your objective? >> I don't feel like there's any expectation. This isn't my expertise, so I'm just going to do the best I can and it is what it is. >> There's no expectations. How could you fail with something when you're doing it for the first time? Why do we do this first? I just want you to slowly let go of all your old ideas. Take all the worries, expectations, and judgment. See how much lighter you feel? See how much more freeing it is? What is the realization that you had about this? >> Let go of perfection. >> Let go of the need for perfection, and then why? What is the result of that when you let go? >> I don't have to even try to do the her likeness. It's just an expression of my own creativity. >> Perfection is one of those uh suitcase words. Have you heard that term before? Okay, a suitcase word when you open it has a lot of meaning. If we were to unpack what perfection means to you, what would you say it is? >> That I needed",
       "published_at": "2026-12-29T13:44:33+00:00",
       "added_at": "2027-01-01T01:01:32.802Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "design-eb0a76b346a0",
@@ -945,11 +960,14 @@
       "title": "Why Smart People Fail at Personal Branding",
       "url": "https://www.youtube.com/watch?v=Ymry9IDhxtY",
       "source": "The Futur",
-      "excerpt": "Stop waiting for perfect conditions to start. Learn how to define your authentic brand voice and stop chasing trends. Many creatives stall their growth by waiting for the right moment or the perfect set of circumstances to launch their work. This paralysis keeps you from connecting with the people who actually need your perspective. Instead of mimicking what is popular, you need a clear brand stra",
+      "excerpt": "You're waiting for perfection to happen, the perfect plan, the right moment, the right timing, the right partner, the right amount of money, the right runway, and that's the wrong [music] plan. Between whatever the latest content hack is, the latest trend, and you're not getting any closer to discovering who you are. So I want to help you find your brand voice. And this is really important because I think when you post, you don't know how to write, you don't know what to say, and you don't understand the tone in which you write. But I want to tell you the greatest cheat code, the secret sauce, and the greatest ROI that you ever have is this thing I'm about to tell you. There are stupid people and there are smart people, and we have to ask ourselves which of the two are you. Okay, before you answer, there are benefits to being stupid. Stupid people Stupid people take action, stupid people are fearless, but the negative part is they're kind of reckless and they don't really have a plan. So sometimes my my business coach would say this, don't mistake good luck with having a good plan. But stupid people get stuff done. Stupid people are generally happier. They generally are. They don't know enough to be upset. That's just a part of it. So like who how many people here are stupid? Yeah, see you look around the room. [laughter] Okay, smart people have a lot of advantages. They know all the words, they know ideas, they're really intelligent. What's the problem with smart people? They just freaking think too much. They don't do anything. They're over analyzing. It's It's paralysis by analysis. So which one are you? Are you stupid? How many smart people are here? The ones I just described. Yeah, you're waiting for perfection to happen, the perfect plan, the right moment, the right timing, the right partner, the right amount of money, the right runway, and that's the wrong plan. Have we made a lot of progress, everybody, in our personal branding, in our content game? Some of you have. I know that cuz I see you. The rest of you say big things and then the day goes, the week goes, the month go, and then nothing happens. But I want to tell you greatest cheat code, the secret",
       "published_at": "2026-12-21T15:38:59+00:00",
       "added_at": "2027-01-01T01:01:32.802Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "auto"
     },
     {
       "id": "design-dfe85c14a981",
@@ -985,11 +1003,14 @@
       "title": "How Good Apps Trick Your Brain Into Coming Back",
       "url": "https://www.youtube.com/watch?v=7yFNQmlJlPc",
       "source": "Tim Gabe",
-      "excerpt": "If this is your first video: I'm Tim. What we do: we design full products end to end. New iOS and web apps built from scratch, redesigns of live products, and the onboarding, paywalls and retention flows that turn users into revenue. I also make videos here on how the best apps are designed and why they win. Over 170,000 people have learned design from this channel. Zipzap works with funded founde",
+      "excerpt": "Your app doesn't have to be the best, but it should be the first one people think of. The last few years, the hype has been about points, badges, and streaks, but those only work once you've got the user. The apps that make themselves the obvious pick use a handful of well-studied mental shortcuts. One makes you easy to recall. In 1990, that alone got brands picked over ones people rated the same. One ties you to a moment in someone's day. When offices closed in 2020, podcast plays during commute time fell 23%, even though the shows stayed the same. And then we have one that keeps you from blending in. When two brands look alike, people remember less about both. And in this video, I'll show you how Opal, Suno, and others use these mental shortcuts to force the pick, and how you can use them to make your app the one brains reach for first. By the way, I'm Tim. I've spent the last decade designing products for anything from early-stage startups to big tech companies like Spotify. And here's what most teams skip when they try to be the one people pick first. When someone has a need, they only look at the few solutions that come to mind, and they usually grab the one they link most strongly to that need. Marketing researchers call it mental availability. There are three ways to keep that link strong, and we'll get to them in a little bit. But first, you need to understand how that link forms in the first place. Chapter one: Own one job in their head. The link forms in memory, and researchers have measured how much that changes what people pick. In 1990, a researcher made some brands easier to recall, and that changed which brands people considered and picked, Even though they rated those brands the same as before. In another test, people mostly picked the brand they already knew, even when a better one sat right next to it. And then in 2000, a bigger group tried it with a different product, and it held again. That ease of recall is why some brands get picked even when people rate two of them the same And the best products tend to build that link in the same way. They have one master use case, and they put so much into that one experience that you don't want anything",
       "published_at": "2026-12-14T15:58:07+00:00",
       "added_at": "2027-01-01T01:01:32.838Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "manual"
     },
     {
       "id": "design-1f4c623f7133",
@@ -1038,11 +1059,14 @@
       "title": "The Ridiculous System Behind World-Class Apps",
       "url": "https://www.youtube.com/watch?v=o9EhBbhe5CQ",
       "source": "Tim Gabe",
-      "excerpt": "If this is your first video: I'm Tim. What we do: we design full products end to end. New iOS and web apps built from scratch, redesigns of live products, and the onboarding, paywalls and retention flows that turn users into revenue. I also make videos here on how the best apps are designed and why they win. Over 170,000 people have learned design from this channel. Zipzap works with funded founde",
+      "excerpt": "You want AI speed and a product that still looks world-class. A lot of founders and teams assume quality is the price of going fast, but the best ones get both from one system. Ramp's brand team built a Slack tool that helps non-designers make on-brand decks automatically. And at Shopify, single employees build full detailed dashboard apps that look amazing in a few weeks. Both run on a well-oiled machine that keeps the quality up while they move fast. And in this video, I'm gonna show you the four-part system that makes a machine like that run, so a team your size ships faster and keeps that world-class level look across the whole product. And at the end, you get the eight-step checklist, so you can get going with it this week. By the way, I'm Tim. I've spent the last decade helping companies like Spotify and countless startups with product design. And what I've seen is that regardless of team size, the ones who keep speed and quality do the same few things underneath. Today, you can build 10 or even 100 times faster than you could before. You've probably felt it. Everything flies at first. Then screens start to slowly feel a little off. Every new feature takes a little longer, and you catch yourself wincing a little bit when you open your own app. Every new screen is a chance for that mess to get in, and you ship a lot of new screens. Screens that are built fast by different people or different AI tools, each making their own small little calls here and there. And the reason a design system by itself isn't the solution here is that it's just a library of parts in the end. On its own, nothing stops new screens from drifting away from that design system. The four parts that I'm gonna show you are made to keep this working so that every new screen looks like it belongs, and you never have to stop later to rebuild. And part one is the quality bar. Without it, this is where the slop is born. A team adds a button here and then a new card there. Nobody holds a vision for the whole thing, and the parts pile up into a Frankenstein. Pieces glued together with no real reason to exist. And this is a big problem because AI amplifies whatever you're doing. Google's DORA rep",
       "published_at": "2026-12-07T14:00:08+00:00",
       "added_at": "2027-01-01T01:01:32.838Z",
       "status": "pending",
-      "used_in": []
+      "used_in": [],
+      "transcript_tried_at": "2027-01-02T18:27:33.671Z",
+      "transcript_at": "2027-01-02T18:27:33.671Z",
+      "transcript_kind": "manual"
     },
     {
       "id": "design-e9889fd8d740",
@@ -2959,5 +2983,5 @@
       "used_in": []
     }
   ],
-  "updatedAt": "2027-01-01T18:26:58.997Z"
+  "updatedAt": "2027-01-02T18:27:44.854Z"
 }
